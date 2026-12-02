@@ -132,6 +132,14 @@
   .m small{display:block;color:var(--muted);font-size:.75rem;margin-bottom:2px}
   .m ul{margin:6px 0 0;padding-left:20px}
 
+  main a{color:#1f6fb2}
+  .obs{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;align-items:stretch}
+  @media(max-width:760px){.obs{grid-template-columns:1fr}}
+  .obs ul{margin:8px 0 0;padding-left:20px}
+  .obs-btn{display:inline-block;margin-top:12px;background:#7c5cd6;color:#fff!important;text-decoration:none;font-weight:700;padding:9px 20px;border-radius:999px;transition:.25s}
+  .obs-btn:hover{transform:translateY(-3px)}
+  table.split td:first-child{width:46%}
+  .say{background:#eefaf3;border:2px dashed var(--leaf);border-radius:14px;padding:12px 16px;margin:8px 0;font-size:.95rem}
   .dl-btn{position:relative;z-index:2;display:inline-block;background:var(--leaf);color:#fff;text-decoration:none;font-weight:700;padding:11px 24px;border-radius:999px;box-shadow:0 6px 16px rgba(62,166,127,.35);transition:.25s}
   .dl-btn:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(62,166,127,.4)}
   .dlbox{text-align:center;background:linear-gradient(120deg,#d9f3e6,#d6ebfb,#fff3c4);border-radius:24px;padding:34px 24px}
@@ -203,6 +211,31 @@
     <div class="card"><h3>🚪 入口：AGENTS.md</h3>所有 AI 工具都認得的檔名，是 AI 進到資料夾後讀的第一份說明書。</div>
   </div>
 
+  <h3 class="rv" style="margin-top:30px">你會用到的工具：Obsidian</h3>
+  <div class="obs rv">
+    <div class="card">
+      <h3>📓 Obsidian 是什麼？</h3>
+      一套<b>免費</b>的筆記軟體，筆記就是你電腦裡一個個 <code>.md</code> 純文字檔，存在你自己選的資料夾（稱為「筆記庫 Vault」）。沒有帳號綁定、不怕服務關閉，AI 也能直接讀寫同一批檔案。
+      <ul>
+        <li><b>雙向連結</b>：輸入 <code>[[筆記名稱]]</code> 就能連到另一篇，被連到的筆記會自動出現「反向連結」。</li>
+        <li><b>關係圖（Graph view）</b>：把所有筆記的連結畫成一張地圖，看出想法之間的關聯。</li>
+        <li><b>跨平台</b>：Windows、Mac、Linux、手機都有，用雲端硬碟或同步工具就能多裝置使用。</li>
+        <li><b>分工</b>：Obsidian 負責「你看、你寫」，AI 負責「整理、搬運、維護」，兩者共用同一個資料夾。</li>
+      </ul>
+      <a class="obs-btn" href="https://obsidian.md/" target="_blank" rel="noopener">前往 Obsidian 官網 ↗</a>
+      <a class="obs-btn" style="background:var(--leaf)" href="https://obsidian.md/download" target="_blank" rel="noopener">下載安裝 ↗</a>
+    </div>
+    <div class="card">
+      <h3>🚀 第一次使用 3 步</h3>
+      <ol class="small">
+        <li>到官網下載並安裝 Obsidian。</li>
+        <li>啟動後選「<b>開啟資料夾作為筆記庫</b>」，選解壓縮後的 <code>SecondBrain-Starter</code>。</li>
+        <li>看到左側的 <code>00_Inbox</code>～<code>90_Core</code> 資料夾，就代表成功。</li>
+      </ol>
+      <div class="note" style="margin-top:12px">不必學會所有功能。先當「資料夾瀏覽器」用，之後再慢慢探索連結與關係圖。</div>
+    </div>
+  </div>
+
   <div class="note rv"><b>跨工具相容：</b>規則與記憶一律寫在 <code>90_Core/</code>，技能同時放 <code>.agents/skills/</code> 與 <code>.claude/skills/</code>，這樣 Claude Code、Codex、Antigravity 都能用同一套。</div>
 </section>
 
@@ -264,7 +297,7 @@
   <div class="card rv">
   <ol class="steps">
     <li><h3>複製框架</h3>把整個 <code>SecondBrain-Starter</code> 資料夾複製到你要放的位置（例如文件夾或雲端硬碟），可以改成自己喜歡的名字。</li>
-    <li><h3>用 Obsidian 開啟</h3>Obsidian →「開啟資料夾作為筆記庫」→ 選剛複製的資料夾。左邊會看到 00～90 的資料夾。</li>
+    <li><h3>用 Obsidian 開啟</h3>還沒安裝的話，先到 <a href="https://obsidian.md/download" target="_blank" rel="noopener">Obsidian 官網下載</a>（免費）。Obsidian →「開啟資料夾作為筆記庫」→ 選剛複製的資料夾。左邊會看到 00～90 的資料夾。</li>
     <li><h3>啟動 AI Agent</h3>在該資料夾開啟終端機，啟動 Claude Code（或 Codex、Antigravity），然後輸入：<code>開始</code></li>
     <li><h3>回答 onboarding 的問題</h3>AI 讀到 <code>profile.md</code> 的 <code>onboarded: false</code>，會自動分 6 組問你：身分、工作、日常、工具與目標、協作偏好與隱私、語氣與助理名字。不想答的可以跳過，之後隨時能改。</li>
     <li><h3>確認摘要，AI 才寫檔</h3>問完後 AI 先給你看摘要與建議的 <code>20_Areas</code> 資料夾，你說「可以」，它才寫入 90_Core、建立資料夾、更新 index 與 log，並建立第一份日誌。</li>
@@ -313,6 +346,24 @@
     </ol>
   </div>
   <div class="warn rv"><b>安全提醒：</b>Client Secret、憑證 JSON 與 token 都是密碼等級的資料。<b>不要貼進筆記、不要貼給 AI、不要推到 GitHub。</b>只放在設定檔或環境變數，並確認 <code>.gitignore</code> 已排除。</div>
+
+  <h3 class="rv" style="margin-top:30px">🗣 授權可以用「說的」嗎？可以一半</h3>
+  <div class="card rv">
+    <p style="margin:0 0 10px"><b>可以請 AI 代勞的部分</b>：註冊 MCP、改設定檔、檢查有沒有連線、出錯時排錯。這些都是指令，你用口語交代，AI 會自己選對的指令並執行（執行前它會請你按「允許」，請看清楚再按）。<br>
+    <b>一定要你自己做的部分</b>：在 Google 網頁建立憑證、登入 Google 帳號、按「允許」授權。這是你的帳號安全，AI 不能也不該代替你。</p>
+    <table class="split">
+      <tr><th>交給 AI（用說的）</th><th>你自己來（用手點）</th></tr>
+      <tr><td>註冊 Google 行事曆 MCP<br>編輯 <code>config.toml</code>／<code>mcp_config.json</code><br>執行 <code>mcp list</code> 檢查連線<br>出現錯誤時查原因、換寫法</td><td>在 Google Cloud 建立專案、啟用 API、建立 OAuth 用戶端<br>下載憑證 JSON 並放到指定資料夾<br>在瀏覽器登入 Google、按「允許」<br>（網頁應用程式類型才需）把 Client ID／Secret 填進設定</td></tr>
+    </table>
+    <h4 style="margin:16px 0 6px;color:var(--leaf)">可以直接對 AI 說的話</h4>
+    <div class="say">① 「我已經把 Google 憑證檔放在 <code>C:\Users\我的帳號\.google-calendar-mcp\gcp-oauth.keys.json</code>，請幫我把 Google 行事曆 MCP 加到 <b>Claude Code</b>（或 Codex／Antigravity），然後確認有連線。」</div>
+    <div class="say">② 「請檢查我現在已經設定哪些 MCP，哪一個沒連上，並告訴我原因。」</div>
+    <div class="say">③ 「剛才設定時出現 <i>（貼上錯誤訊息）</i>，請幫我排除。」</div>
+    <div class="say">④ 「請列出我明天的行程，測試行事曆是不是真的接通了。」</div>
+    <div class="say">⑤ 「授權過期了，請告訴我要怎麼重新授權。」</div>
+    <div class="warn"><b>千萬不要這樣說：</b>「這是我的 Client Secret：xxxx，幫我填進去」。金鑰貼進對話框，就可能被記錄下來。正確做法是<b>把憑證檔放在你的電腦裡</b>，只告訴 AI「檔案放在哪個路徑」，讓它在設定中引用路徑，而不是看到內容。</div>
+    <div class="note">授權的最後一步（瀏覽器跳出 Google 登入與「允許」按鈕）需要你本人點選；完成後再回到 AI 說「授權好了，請測試」即可。講師已實測：AI 可依口語指令完成 MCP 的新增、列出與移除；Google 登入授權畫面不在 AI 代勞範圍。</div>
+  </div>
 
   <div class="rv" style="margin-top:24px">
   <div class="tabs" id="tabs1">
