@@ -298,7 +298,15 @@
   <ol class="steps">
     <li><h3>複製框架</h3>把整個 <code>SecondBrain-Starter</code> 資料夾複製到你要放的位置（例如文件夾或雲端硬碟），可以改成自己喜歡的名字。</li>
     <li><h3>用 Obsidian 開啟</h3>還沒安裝的話，先到 <a href="https://obsidian.md/download" target="_blank" rel="noopener">Obsidian 官網下載</a>（免費）。Obsidian →「開啟資料夾作為筆記庫」→ 選剛複製的資料夾。左邊會看到 00～90 的資料夾。</li>
-    <li><h3>啟動 AI Agent</h3>在該資料夾開啟終端機，啟動 Claude Code（或 Codex、Antigravity），然後輸入：<code>開始</code></li>
+    <li><h3>在這個資料夾啟動 AI Agent</h3>
+      <b>AI 的工作資料夾必須是 <code>SecondBrain-Starter</code> 本身</b>（不是它的上一層），否則讀不到 <code>AGENTS.md</code>。
+      <ul style="margin:6px 0 8px;padding-left:20px">
+        <li><b>Claude Code</b>：在資料夾開終端機（檔案總管網址列輸入 <code>cmd</code>），輸入 <code>claude</code>；第一次問是否信任此資料夾，選信任。</li>
+        <li><b>Codex</b>：在該資料夾輸入 <code>codex</code>；桌面版用「開啟資料夾／專案」選這個資料夾。</li>
+        <li><b>Antigravity</b>：用它開啟這個資料夾（File → Open Folder），或在該資料夾輸入 <code>agy</code>。</li>
+      </ul>
+      接著對 AI 說這一句（比單說「開始」穩，因為各工具自動讀 <code>AGENTS.md</code> 的程度不一）：
+      <div class="say">「請先閱讀這個資料夾的 AGENTS.md，照裡面的指示開始第一次設定（onboarding）。」</div></li>
     <li><h3>回答 onboarding 的問題</h3>AI 讀到 <code>profile.md</code> 的 <code>onboarded: false</code>，會自動分 6 組問你：身分、工作、日常、工具與目標、協作偏好與隱私、語氣與助理名字。不想答的可以跳過，之後隨時能改。</li>
     <li><h3>確認摘要，AI 才寫檔</h3>問完後 AI 先給你看摘要與建議的 <code>20_Areas</code> 資料夾，你說「可以」，它才寫入 90_Core、建立資料夾、更新 index 與 log，並建立第一份日誌。</li>
     <li><h3>開始每天用</h3>每天第一句話說「<b>開工</b>」，之後有事就丟給它。見下表。</li>
@@ -540,7 +548,7 @@ description: 把開會通知單（照片或文字）轉成 Google 行事曆事�
   <h2><small>DOWNLOAD</small>下載空白框架</h2>
   <div class="dlbox rv">
     <h3>🍃 SecondBrain-Starter.zip</h3>
-    <p style="margin:0 0 16px">含資料夾、核心設定、5 個內建技能與 8 個範本。解壓縮後用 Obsidian 開啟，再在資料夾啟動 AI，輸入「開始」即可。</p>
+    <p style="margin:0 0 16px">含資料夾、核心設定、5 個內建技能與 8 個範本。解壓縮後用 Obsidian 開啟，再在資料夾啟動 AI，對它說「請先閱讀這個資料夾的 AGENTS.md，照裡面的指示開始第一次設定（onboarding）」即可。</p>
     <a class="dl-btn" href="SecondBrain-Starter.zip" download>⬇ 下載 SecondBrain-Starter.zip</a>
     <p style="margin:14px 0 0;font-size:.88rem;color:var(--muted)">框架內沒有任何個人資料；個人資訊會在你第一次接上 AI 時，由你自己回答後存在自己的電腦。</p>
   </div>
