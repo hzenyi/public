@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>116 學年度四技二專考招重大變革｜動態簡報</title>
+<style>
+:root{
+  --ink:#1f3d3a; --ink2:#4b6a66; --mint:#2bb594; --mint-d:#1b8f74; --mint-l:#dff6ee;
+  --sky:#3b9de0; --sky-l:#e1f1fd; --leaf:#8bd17c; --leaf-l:#eaf8e4;
+  --sun:#f6c453; --sun-l:#fff4d6; --coral:#ff8a7a; --coral-l:#ffe9e5; --line:#d6ebe5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#e9f6f2;font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC","Heiti TC",sans-serif;color:var(--ink)}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#e8f7f1,#e6f2fc)}
+#stage{width:1280px;height:720px;position:relative;transform-origin:center center;flex:none;background:linear-gradient(160deg,#f8fdfb 0%,#f1f9fe 100%);border-radius:28px;overflow:hidden;box-shadow:0 20px 60px rgba(43,181,148,.18)}
+/* decorative blobs */
+.blob{position:absolute;border-radius:50%;filter:blur(40px);opacity:.55;pointer-events:none;animation:float 14s ease-in-out infinite}
+.b1{width:380px;height:380px;background:#bdeedd;left:-110px;top:-120px}
+.b2{width:320px;height:320px;background:#c9e6fb;right:-80px;bottom:-110px;animation-delay:-5s}
+.b3{width:200px;height:200px;background:#fbeaa8;right:140px;top:-70px;animation-delay:-9s;opacity:.45}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(26px,18px)}}
+
+.slide{position:absolute;inset:0;padding:54px 72px 64px;opacity:0;visibility:hidden;transform:translateX(40px);transition:opacity .5s ease,transform .5s ease,visibility 0s .5s}
+.slide.active{opacity:1;visibility:visible;transform:none;transition:opacity .5s ease,transform .5s ease}
+.slide.past{transform:translateX(-40px)}
+/* staggered entrance */
+.slide .rise{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.slide.active .rise{opacity:1;transform:none;transition-delay:calc(var(--i,0)*110ms + 150ms)}
+
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:18px;font-weight:700;color:var(--mint-d);background:var(--mint-l);padding:6px 16px;border-radius:99px;letter-spacing:.06em}
+.eyebrow .num{background:var(--mint);color:#fff;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:15px}
+h1{font-size:60px;line-height:1.25;font-weight:800;letter-spacing:.02em}
+h2{font-size:38px;line-height:1.3;font-weight:800;margin:14px 0 22px}
+h2 em,h1 em{font-style:normal;color:var(--mint-d);background:linear-gradient(transparent 62%,#bff0df 62%)}
+p.lead{font-size:22px;line-height:1.7;color:var(--ink2)}
+.foot{position:absolute;left:72px;right:72px;bottom:22px;display:flex;justify-content:space-between;font-size:14px;color:#8aa8a2}
+
+/* cover */
+.cover{display:flex;flex-direction:column;justify-content:center;gap:26px}
+.cover .tag{font-size:22px;font-weight:700;color:var(--sky)}
+.cover .chips{display:flex;gap:14px;flex-wrap:wrap}
+.chip{font-size:20px;font-weight:700;padding:10px 20px;border-radius:99px;background:#fff;border:2px solid var(--line);color:var(--ink)}
+.chip:nth-child(1){border-color:#a8e6d2;background:var(--mint-l)}
+.chip:nth-child(2){border-color:#b9defa;background:var(--sky-l)}
+.chip:nth-child(3){border-color:#fbe3a0;background:var(--sun-l)}
+.leafdeco{position:absolute;right:70px;top:120px;width:320px;height:320px}
+
+/* change cards */
+.hdr{display:grid;grid-template-columns:170px 1fr 1.25fr 1fr;gap:14px;font-size:16px;font-weight:700;color:var(--ink2);padding:0 8px 8px}
+.row{display:grid;grid-template-columns:170px 1fr 1.25fr 1fr;gap:14px;align-items:stretch;margin-bottom:16px}
+.row>div{border-radius:18px;padding:18px 20px;font-size:19px;line-height:1.55;display:flex;align-items:center}
+.row .k{background:var(--ink);color:#fff;font-weight:800;font-size:20px;justify-content:center;text-align:center}
+.row .o{background:#eef3f2;color:#5d7773}
+.row .n{background:var(--mint-l);border:2px solid #a8e6d2;font-weight:700;position:relative}
+.row .n::before{content:"→";position:absolute;left:-19px;top:50%;transform:translateY(-50%);color:var(--mint-d);font-weight:800;font-size:22px;background:#f4fbf9;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;z-index:2}
+.row .f{background:var(--sky-l);color:#2d5878}
+.row.tall>div{padding:26px 22px}
+
+/* two columns */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.card{background:#fff;border-radius:24px;padding:28px 30px;box-shadow:0 8px 28px rgba(43,181,148,.1);border:2px solid var(--line)}
+.card h3{font-size:26px;font-weight:800;display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.card .code{font-size:16px;font-weight:700;padding:3px 12px;border-radius:99px;background:var(--mint-l);color:var(--mint-d)}
+.card.sky .code{background:var(--sky-l);color:#2377b4}
+.card ul{list-style:none;margin-top:14px}
+.card li{font-size:20px;line-height:1.6;padding:12px 0 12px 0;border-top:1px dashed var(--line);display:flex;gap:12px}
+.card li b{flex:none;color:var(--mint-d);min-width:84px}
+.card.sky li b{color:#2377b4}
+.note{margin-top:20px;background:var(--sun-l);border-radius:16px;padding:16px 22px;font-size:19px;color:#7a5a08;line-height:1.6}
+
+/* bullets grid */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.tile{background:#fff;border:2px solid var(--line);border-radius:22px;padding:22px 26px;box-shadow:0 6px 20px rgba(59,157,224,.07)}
+.tile .ic{font-size:30px}
+.tile h4{font-size:23px;font-weight:800;margin:4px 0 6px}
+.tile p{font-size:18.5px;line-height:1.65;color:var(--ink2)}
+.tile:nth-child(1){border-top:6px solid var(--mint)}
+.tile:nth-child(2){border-top:6px solid var(--sky)}
+.tile:nth-child(3){border-top:6px solid var(--leaf)}
+.tile:nth-child(4){border-top:6px solid var(--sun)}
+
+/* warning */
+.warn-t{display:flex;align-items:center;gap:14px;background:var(--coral-l);color:#b4443a;border-radius:18px;padding:14px 24px;font-size:24px;font-weight:800;margin-bottom:20px}
+.red{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.red .it{background:#fff;border:2px solid #ffd2cb;border-radius:22px;padding:26px 24px;position:relative}
+.red .it .n{position:absolute;top:-18px;left:22px;width:40px;height:40px;border-radius:50%;background:var(--coral);color:#fff;font-weight:800;font-size:22px;display:grid;place-items:center;box-shadow:0 4px 10px rgba(255,138,122,.4)}
+.red h4{font-size:24px;font-weight:800;margin:10px 0 8px;color:#b4443a}
+.red p{font-size:19px;line-height:1.65;color:#5b4a47}
+.red .it.pulse{animation:none}
+.slide.active .red .it .n{animation:pop .7s ease both;animation-delay:calc(var(--i,0)*120ms + 500ms)}
+@keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+
+/* 3 cards */
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.three .tile h4{font-size:23px}
+.three .tile p{font-size:18px}
+.three .tile:nth-child(3){border-top-color:var(--sun)}
+
+/* steps */
+.steps{display:flex;flex-direction:column;gap:18px;position:relative}
+.step{display:grid;grid-template-columns:130px 1fr;gap:20px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:22px;padding:20px 26px;box-shadow:0 6px 20px rgba(43,181,148,.08)}
+.step .s{font-size:22px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--mint),var(--sky));padding:12px 0;border-radius:16px;text-align:center}
+.step p{font-size:21px;line-height:1.65}
+.step p b{color:var(--mint-d)}
+
+/* stats */
+.bars{display:flex;flex-direction:column;gap:16px;margin-top:6px}
+.bar{display:grid;grid-template-columns:110px 1fr 170px;gap:16px;align-items:center}
+.bar .l{font-size:23px;font-weight:800;text-align:right}
+.bar .l small{display:block;font-size:13px;font-weight:600;color:#8aa8a2}
+.track{height:40px;background:#e9f2f0;border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--mint),#6fd9bb);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.fill.sky{background:linear-gradient(90deg,var(--sky),#84c5f2)}
+.fill.leaf{background:linear-gradient(90deg,#6cc15b,var(--leaf))}
+.fill.sun{background:linear-gradient(90deg,#efb52b,var(--sun))}
+.slide.active .fill{width:var(--w);transition-delay:calc(var(--i,0)*140ms + 400ms)}
+.bar .v{font-size:22px;font-weight:800}
+.bar .v span{font-size:16px;font-weight:600;color:var(--ink2);margin-left:6px}
+.insight{margin-top:22px;display:flex;gap:16px}
+.insight .pill{flex:1;background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px 20px;font-size:19px;line-height:1.55}
+.insight .pill b{color:var(--mint-d)}
+.method{position:absolute;left:72px;right:72px;bottom:50px;font-size:14.5px;color:#7d9a94;line-height:1.5}
+.big4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}
+.big4 .b{background:#fff;border:2px solid var(--line);border-radius:22px;padding:18px 10px 16px;text-align:center}
+.big4 .b .n{font-size:52px;font-weight:800;line-height:1.1;color:var(--mint-d)}
+.big4 .b:nth-child(2) .n{color:#2377b4}
+.big4 .b:nth-child(3) .n{color:#6ba84d}
+.big4 .b:nth-child(4) .n{color:#c8921a}
+.big4 .b .t{font-size:19px;font-weight:700;margin-top:2px}
+.big4 .b .p{font-size:16px;color:var(--ink2)}
+.top5 h3{font-size:22px;font-weight:800;margin-bottom:12px}
+.bar.s{grid-template-columns:330px 1fr 150px;gap:14px}
+.bar.s .l{font-size:19px;text-align:left}
+.bar.s .track{height:26px}
+.bar.s .v{font-size:19px}
+
+
+/* school tables */
+table.st{width:100%;border-collapse:separate;border-spacing:0 5px;margin-top:16px;font-size:17px}
+table.st th{font-size:15px;color:var(--ink2);font-weight:700;padding:4px 8px;text-align:center}
+table.st td{background:#fff;padding:0 8px;height:44px;text-align:center;font-weight:800;font-size:23px;color:var(--ink);border-top:2px solid var(--line);border-bottom:2px solid var(--line)}
+table.st td span{display:block;font-size:12.5px;font-weight:600;color:var(--ink2);line-height:1}
+table.st td.r{width:64px;border-left:2px solid var(--line);border-radius:14px 0 0 14px;color:#fff;background:var(--mint);font-size:19px}
+table.st td.nm{text-align:left;width:250px;font-size:18px}
+table.st td.c{width:80px;color:var(--ink2)}
+table.st td:last-child{border-right:2px solid var(--line);border-radius:0 14px 14px 0}
+
+
+/* advice strip */
+.lose{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:6px}
+.lose .b{background:#fff;border:2px solid var(--line);border-radius:18px;padding:12px 6px;text-align:center}
+.lose .b .n{font-size:40px;font-weight:800;line-height:1.15;color:var(--coral)}
+.lose .b .t{font-size:18px;font-weight:700}
+.lose .b .p{font-size:13.5px;color:var(--ink2)}
+.strip-t{font-size:20px;font-weight:800;margin:22px 0 10px}
+
+
+.quote{margin-top:18px;text-align:center;font-size:27px;font-weight:800;color:var(--mint-d);background:linear-gradient(90deg,var(--mint-l),var(--sky-l));border-radius:22px;padding:14px 24px}
+
+
+/* mini charts */
+.minis{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mc{background:#fff;border:2px solid var(--line);border-radius:22px;padding:12px 22px 12px;box-shadow:0 6px 20px rgba(43,181,148,.08)}
+.mc h4{font-size:21px;font-weight:800;display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+.mc h4 small{font-size:14px;font-weight:700;color:var(--mint-d);background:var(--mint-l);padding:2px 12px;border-radius:99px}
+.mb{display:grid;grid-template-columns:58px 1fr 128px;gap:10px;align-items:center;height:30px}
+.mb .l{font-size:17px;font-weight:800;text-align:right}
+.mb .track{height:18px}
+.mb .v{font-size:16px;font-weight:800;white-space:nowrap}
+.mb .v span{font-size:13px;font-weight:600;color:var(--ink2);margin-left:5px}
+
+/* controls */
+#progress{position:absolute;left:0;top:0;height:6px;background:linear-gradient(90deg,var(--mint),var(--sky));width:0;transition:width .4s ease;z-index:20}
+#nav{position:absolute;right:30px;bottom:14px;display:flex;gap:8px;z-index:20}
+#nav button{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:#fff;color:var(--mint-d);font-size:18px;cursor:pointer;transition:.2s}
+#nav button:hover{background:var(--mint);color:#fff;border-color:var(--mint)}
+#count{position:absolute;right:136px;bottom:23px;white-space:nowrap;font-size:14px;color:#8aa8a2;z-index:20}
+#hint{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);font-size:13px;color:#7d9a94;opacity:.8}
+@media print{#nav,#hint{display:none}}
+</style>
+</head>
+<body>
+<div id="wrap">
+<div id="stage">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div id="progress"></div>
+
+  <!-- 1 封面 -->
+  <section class="slide cover">
+    <svg class="leafdeco rise" style="--i:3" viewBox="0 0 320 320" aria-hidden="true">
+      <circle cx="160" cy="160" r="140" fill="#dff6ee"/>
+      <circle cx="160" cy="160" r="96" fill="#e1f1fd"/>
+      <path d="M160 250 C160 170 160 130 160 80" stroke="#2bb594" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <path d="M160 190 C110 190 90 150 100 118 C140 120 160 150 160 190Z" fill="#8bd17c"/>
+      <path d="M160 160 C210 160 232 120 222 88 C182 90 160 120 160 160Z" fill="#2bb594"/>
+      <path d="M160 110 C140 100 138 78 160 56 C182 78 180 100 160 110Z" fill="#f6c453"/>
+    </svg>
+    <div class="tag rise" style="--i:0">116 學年度升學考招新制懶人包</div>
+    <h1 class="rise" style="--i:1">四技二專<br><em>考招重大變革</em>彙整</h1>
+    <div class="chips rise" style="--i:2">
+      <span class="chip">統測全面改為「自主選考」</span>
+      <span class="chip">甄選與分發採計科目鬆綁</span>
+      <span class="chip">APCS 納入超額篩選</span>
+    </div>
+    <p class="lead rise" style="--i:3;font-size:18px">招生簡章已於 115 年 12 月 3 日公告</p>
+  </section>
+
+  <!-- 2 核心變革 1 -->
+  <section class="slide">
+    <div class="eyebrow rise" style="--i:0"><span class="num">01</span>核心變革一覽表（新舊制快速對照）</div>
+    <h2 class="rise" style="--i:1">考試與入學方式，<em>這幾件事變了</em></h2>
+    <div class="hdr rise" style="--i:1"><span></span><span>舊制做法</span><span>116 學年度新制</span><span>對考生的主要影響</span></div>
+    <div class="row tall rise" style="--i:2"><div class="k">統測應考科目</div><div class="o">5 科全考<br>（國、英、數、專一、專二）</div><div class="n">全面改為「自主選考」：單群至少 2 科、跨群至少 3 科</div><div class="f">可依目標校系減輕非採計科目負擔；但須嚴防漏考</div></div>
+    <div class="row tall rise" style="--i:3"><div class="k">統測考試群類</div><div class="o">含「08 工程與管理類」</div><div class="n">取消「08 工程與管理類」考試及甄選群別</div><div class="f">原相關校系名額調整至機械、商管等對應群別</div></div>
+    <div class="row tall rise" style="--i:4"><div class="k">甄選入學<br>（一般組）</div><div class="o">一階篩選採計 1～5 科</div><div class="n">一階改為 1～4 科（含至少 1 科專業）；一、二階合計至多 4 項不同科目</div><div class="f">新增 APCS 納入一階超額篩選；資訊電資專長生更具優勢</div></div>
+    <div class="foot"><span>116 學年度四技二專考招新制</span><span></span></div>
+  </section>
+
+  <!-- 3 核心變革 2 -->
+  <section class="slide">
+    <div class="eyebrow rise" style="--i:0"><span class="num">01</span>核心變革一覽表（續）</div>
+    <h2 class="rise" style="--i:1">分發與技優、特殊選才，<em>機會變多了</em></h2>
+    <div class="hdr rise" style="--i:1"><span></span><span>舊制做法</span><span>116 學年度新制</span><span>對考生的主要影響</span></div>
+    <div class="row tall rise" style="--i:2"><div class="k">聯合登記分發</div><div class="o">5 科全部採計</div><div class="n">彈性採計 2～5 科（須含至少 1 科專業科目）</div><div class="f">降低單科偏弱影響，維持專業總權重大於共同科目原則</div></div>
+    <div class="row tall rise" style="--i:3"><div class="k">技優與<br>特殊選才</div><div class="o">技優甄審／特殊選才志願數較少；青少年組加分較寬</div><div class="n">技優甄審及特殊選才志願數提高為 6 個；調整青少年組競賽優待</div><div class="f">擴大技優及特殊專長選填機會；國際／亞洲賽青少年組不予甄選優待加分及技優保送</div></div>
+    <div class="foot"><span>116 學年度四技二專考招新制</span><span></span></div>
+  </section>
+
+  <!-- 4 自主選考 -->
+  <section class="slide">
+    <div class="eyebrow rise" style="--i:0"><span class="num">02</span>統測重大變革</div>
+    <h2 class="rise" style="--i:1">「自主選考」：<em>單群與跨群</em>規定不同</h2>
+    <div class="cols">
+      <div class="card rise" style="--i:2">
+        <h3>報考「單群（類）」<span class="code">代碼 01～20</span></h3>
+        <ul>
+          <li><b>選考下限</b>至少選考 2 科。</li>
+          <li><b>必含科目</b>必須包含至少 1 科專業科目。</li>
+          <li><b>選考限制</b>僅可在所報考群類別內選考，不得只考國、英、數而不考專業科目。</li>
+        </ul>
+      </div>
+      <div class="card sky rise" style="--i:3">
+        <h3>報考「跨群（類）」<span class="code">代碼 51～56</span></h3>
+        <ul>
+          <li><b>選考下限</b>至少選考 3 科。</li>
+          <li><b>必考科目</b>各群（類）之「專業科目（二）」為必考科目。</li>
+          <li><b>注意事項</b>未選考之科目，於准考證與成績單均加註「未選考」。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot"><span>116 學年度四技二專考招新制</span><span></span></div>
+  </section>
+
+  <!-- 5 甄選入學變革 -->
+  <section class="slide">
+    <div class="eyebrow rise" style="--i:0"><span class="num">03</span>甄選入學（一般組）變革</div>
+    <h2 class="rise" style="--i:1">一階採計縮減，<em>APCS 首度納入</em></h2>
+    <div class="grid2">
+      <div class="tile rise" style="--i:2"><div class="ic">✂️</div><h4>第一階段採計科目縮減</h4><p>由原 1～5 科調降為 1～4 科，且必須包含至少 1 科專業科目（招策會 115.01.21 函）。</p></div>
+      <div class="tile rise" style="--i:3"><div class="ic">🧮</div><h4>一、二階總選採科目上限</h4><p>第一階段篩選科目與第二階段加權科目可不同，惟兩者合計至多選採 4 項不同科目；同級分超額篩選亦限從該範圍內至多選擇 4 項。</p></div>
+      <div class="tile rise" style="--i:4"><div class="ic">💻</div><h4>新增 APCS 成績超額篩選</h4><p>第一階段篩選首度新增「大學程式設計先修檢測（APCS）」成績作為同級分超額篩選機制（採計校系詳見甄選入學簡章附錄五）。</p></div>
+      <div class="tile rise" style="--i:5"><div class="ic">📝</div><h4>申請志願數與組別補充</h4><p>每位考生至多可申請 6 個校系科（組）、學程；「青年儲蓄帳戶組」須具備考生畢業當學年度之統測成績。（註：117 學年度起一階篩選倍率上限將再由 3 倍放寬至 4 倍。）</p></div>
+    </div>
+    <div class="foot"><span>116 學年度四技二專考招新制</span><span></span></div>
+  </section>
+
+  <!-- 6 資格紅線 -->
+  <section class="slide">
+    <div class="eyebrow rise" style="--i:0"><span class="num">03</span>資格紅線</div>
+    <div class="warn-t rise" style="--i:1;margin-top:18px">⚠ 重大資格門檻提醒（務必向高三師生宣導）</div>
+    <div class="red" style="margin-top:34px">
+      <div class="it rise" style="--i:2"><div class="n" style="--i:2">1</div><h4>漏考即失格</h4><p>招生校系科（組）、學程「所選採之統測科目」（包含第一、二階段選採科目）中，若有任 1 科目未報考，即不具該校系第一階段篩選資格（聯合登記分發亦同）。</p></div>
+      <div class="it rise" style="--i:3"><div class="n" style="--i:3">2</div><h4>零分／缺考限制</h4><p>選採之統測科目有 2 科目（含）以上為 0 分（缺考成績亦以 0 分計），不具一階篩選或分發資格。</p></div>
+      <div class="it rise" style="--i:4"><div class="n" style="--i:4">3</div><h4>單科採計規範</h4><p>若甄選入學第一階段僅選採 1 科目，該科目為 0 分（或缺考）即不具一階篩選資格。</p></div>
+    </div>
+    <div class="foot"><span>116 學年度四技二專考招新制</span><span></span></div>
+  </section>
+
+  <!-- 7 分發、技優、特選 -->
+  <section class="slide">
+    <div class="eyebrow rise" style="--i:0"><span class="num">04</span>聯合登記分發、技優入學與特殊選才調整</div>
+    <h2 class="rise" style="--i:1">三項調整，<em>一次看懂</em></h2>
+    <div class="three">
+      <div class="tile rise" style="--i:2"><div class="ic">🎯</div><h4>聯合登記分發彈性採計</h4><p>各校系採計統測科目由原本 5 科全採，改為自主採計 2～5 科，須含至少 1 科專業科目，且維持「專業科目總權重大於共同科目總權重」原則。</p></div>
+      <div class="tile rise" style="--i:3"><div class="ic">🌱</div><h4>技優甄審與特殊選才志願放寬</h4><p>為提升具備特殊專長與競賽表現學生的錄取機會，特殊選才及技優甄審之志願填報校系數皆調高為 6 個。</p></div>
+      <div class="tile rise" style="--i:4"><div class="ic">🏅</div><h4>技能競賽「青少年組」優待調整</h4><p>（招策會 113.09.30 函）取得全國技能競賽（含分區賽）各職類「青少年組」優勝名次者，調整其優待加分比率；取得國際、亞洲技能競賽各職類「青少年組」前 3 名、優勝或正備取國手資格者，自 116 學年度起不予參加甄選入學優待加分及技優保送入學。</p></div>
+    </div>
+    <div class="foot"><span>116 學年度四技二專考招新制</span><span></span></div>
+  </section>
+
+  <!-- 8 輔導三步驟 -->
+  <section class="slide">
+    <div class="eyebrow rise" style="--i:0"><span class="num">05</span>升學輔導建議</div>
+    <h2 class="rise" style="--i:1">💡 教務處輔導與學生<em>選考三步驟</em></h2>
+    <div class="steps">
+      <div class="step rise" style="--i:2"><div class="s">Step 1</div><p><b>查詢採計：</b>先至技專校院招生委員會聯合會官網（https://www.jctv.ntut.edu.tw/）使用「統測選採科目查詢系統」。</p></div>
+      <div class="step rise" style="--i:3"><div class="s">Step 2</div><p><b>核對一二階：</b>同時檢視目標校系在「甄選一階、甄選二階、聯合登記分發」三個面向所選採的所有科目，避免漏報。</p></div>
+      <div class="step rise" style="--i:4"><div class="s">Step 3</div><p><b>聚焦強項：</b>確認涵蓋心儀志願的最小必要考科組合後，再評估自身強項決定選考科目，集中火力備考。</p></div>
+    </div>
+    <div class="foot"><span>116 學年度四技二專考招新制</span><span></span></div>
+  </section>
+
+  <!-- 9 統計 1 -->
+  <section class="slide" data-stat>
+    <div class="eyebrow rise" style="--i:0"><span class="num">📊</span>統計資料｜公立校系第一階段「採計」的科目</div>
+    <h2 class="rise" style="--i:1">730 個公立校系中，<em>專業科目最常被採計</em></h2>
+    <div class="bars">
+      <div class="bar rise" style="--i:2"><div class="l">專業一<small>專業科目</small></div><div class="track"><div class="fill sun" style="--w:81.8%;--i:0"></div></div><div class="v">597 次<span>81.8%</span></div></div>
+      <div class="bar rise" style="--i:3"><div class="l">專業二<small>專業科目</small></div><div class="track"><div class="fill sun" style="--w:69.7%;--i:1"></div></div><div class="v">509 次<span>69.7%</span></div></div>
+      <div class="bar rise" style="--i:4"><div class="l">國文<small>共同科目</small></div><div class="track"><div class="fill leaf" style="--w:50.5%;--i:2"></div></div><div class="v">369 次<span>50.5%</span></div></div>
+      <div class="bar rise" style="--i:5"><div class="l">英文<small>共同科目</small></div><div class="track"><div class="fill sky" style="--w:49.6%;--i:3"></div></div><div class="v">362 次<span>49.6%</span></div></div>
+      <div class="bar rise" style="--i:6"><div class="l">數學<small>共同科目</small></div><div class="track"><div class="fill " style="--w:40.7%;--i:4"></div></div><div class="v">297 次<span>40.7%</span></div></div>
+    </div>
+    <div class="insight rise" style="--i:7">
+      <div class="pill">專業一有 <b>81.8%</b>、專業二有 <b>69.7%</b> 的公立校系採計，專業科目是主力。</div>
+      <div class="pill">共同科目約 <b>5 成</b>採計國文、英文；數學最少，僅 <b>40.7%</b> 的校系採計。</div>
+    </div>
+    <div class="method">統計範圍：技專校院招生委員會聯合會「考生志願申請輔助系統【練習版】」，公立 46 校共 730 個校系科（組）、學程；同一校系跨群別只算一次。「採計」＝第一階段篩選倍率不是「--」。百分比＝採計次數 ÷ 730，一個校系可同時採計多科，故總和不為 100%。</div>
+  </section>
+
+  <!-- 四校統計 -->
+  <section class="slide">
+    <div class="eyebrow rise" style="--i:0"><span class="num">📊</span>統計資料｜四所科大第一階段「採計」的科目</div>
+    <h2 class="rise" style="--i:1;font-size:32px;margin:10px 0 14px">臺灣科大、臺北科大、雲林科大、高雄科大<em>各有不同</em></h2>
+    <div class="minis"><div class="mc rise" style="--i:2"><h4>國立臺灣科技大學<small>21 個校系</small></h4><div class="mb"><div class="l">國文</div><div class="track"><div class="fill leaf" style="--w:33.3%;--i:0"></div></div><div class="v">7 次<span>33.3%</span></div></div><div class="mb"><div class="l">英文</div><div class="track"><div class="fill sky" style="--w:90.5%;--i:1"></div></div><div class="v">19 次<span>90.5%</span></div></div><div class="mb"><div class="l">數學</div><div class="track"><div class="fill " style="--w:95.2%;--i:2"></div></div><div class="v">20 次<span>95.2%</span></div></div><div class="mb"><div class="l">專業一</div><div class="track"><div class="fill sun" style="--w:81.0%;--i:3"></div></div><div class="v">17 次<span>81.0%</span></div></div><div class="mb"><div class="l">專業二</div><div class="track"><div class="fill sun" style="--w:100.0%;--i:4"></div></div><div class="v">21 次<span>100.0%</span></div></div></div><div class="mc rise" style="--i:3"><h4>國立臺北科技大學<small>37 個校系</small></h4><div class="mb"><div class="l">國文</div><div class="track"><div class="fill leaf" style="--w:18.9%;--i:0"></div></div><div class="v">7 次<span>18.9%</span></div></div><div class="mb"><div class="l">英文</div><div class="track"><div class="fill sky" style="--w:100.0%;--i:1"></div></div><div class="v">37 次<span>100.0%</span></div></div><div class="mb"><div class="l">數學</div><div class="track"><div class="fill " style="--w:43.2%;--i:2"></div></div><div class="v">16 次<span>43.2%</span></div></div><div class="mb"><div class="l">專業一</div><div class="track"><div class="fill sun" style="--w:70.3%;--i:3"></div></div><div class="v">26 次<span>70.3%</span></div></div><div class="mb"><div class="l">專業二</div><div class="track"><div class="fill sun" style="--w:83.8%;--i:4"></div></div><div class="v">31 次<span>83.8%</span></div></div></div><div class="mc rise" style="--i:4"><h4>國立雲林科技大學<small>54 個校系</small></h4><div class="mb"><div class="l">國文</div><div class="track"><div class="fill leaf" style="--w:63.0%;--i:0"></div></div><div class="v">34 次<span>63.0%</span></div></div><div class="mb"><div class="l">英文</div><div class="track"><div class="fill sky" style="--w:46.3%;--i:1"></div></div><div class="v">25 次<span>46.3%</span></div></div><div class="mb"><div class="l">數學</div><div class="track"><div class="fill " style="--w:50.0%;--i:2"></div></div><div class="v">27 次<span>50.0%</span></div></div><div class="mb"><div class="l">專業一</div><div class="track"><div class="fill sun" style="--w:79.6%;--i:3"></div></div><div class="v">43 次<span>79.6%</span></div></div><div class="mb"><div class="l">專業二</div><div class="track"><div class="fill sun" style="--w:81.5%;--i:4"></div></div><div class="v">44 次<span>81.5%</span></div></div></div><div class="mc rise" style="--i:5"><h4>國立高雄科技大學<small>128 個校系</small></h4><div class="mb"><div class="l">國文</div><div class="track"><div class="fill leaf" style="--w:45.3%;--i:0"></div></div><div class="v">58 次<span>45.3%</span></div></div><div class="mb"><div class="l">英文</div><div class="track"><div class="fill sky" style="--w:64.1%;--i:1"></div></div><div class="v">82 次<span>64.1%</span></div></div><div class="mb"><div class="l">數學</div><div class="track"><div class="fill " style="--w:50.0%;--i:2"></div></div><div class="v">64 次<span>50.0%</span></div></div><div class="mb"><div class="l">專業一</div><div class="track"><div class="fill sun" style="--w:78.1%;--i:3"></div></div><div class="v">100 次<span>78.1%</span></div></div><div class="mb"><div class="l">專業二</div><div class="track"><div class="fill sun" style="--w:53.1%;--i:4"></div></div><div class="v">68 次<span>53.1%</span></div></div></div></div>
+    <div class="method">統計範圍與定義同前頁：「採計」＝第一階段篩選倍率不是「--」；百分比＝採計次數 ÷ 該校校系數，一個校系可同時採計多科。</div>
+  </section>
+
+  <!-- 10 統計 2 -->
+  <section class="slide" data-stat>
+    <div class="eyebrow rise" style="--i:0"><span class="num">📊</span>統計資料｜採計科數與常見組合</div>
+    <h2 class="rise" style="--i:1">多數校系一階只採計 <em>2～3 科</em></h2>
+    <div class="big4">
+      <div class="b rise" style="--i:2"><div class="n" data-count="223">0</div><div class="t">採計 4 科</div><div class="p">30.5%</div></div>
+      <div class="b rise" style="--i:3"><div class="n" data-count="248">0</div><div class="t">採計 3 科</div><div class="p">34.0%</div></div>
+      <div class="b rise" style="--i:4"><div class="n" data-count="239">0</div><div class="t">採計 2 科</div><div class="p">32.7%</div></div>
+      <div class="b rise" style="--i:5"><div class="n" data-count="20">0</div><div class="t">採計 1 科</div><div class="p">2.7%</div></div>
+    </div>
+    <div class="top5">
+      <h3 class="rise" style="--i:6">最常見的「採計組合」前五名（佔 730 個校系的比例）</h3>
+      <div class="bars" style="gap:9px">
+        <div class="bar s rise" style="--i:7"><div class="l">英文＋數學＋專業一＋專業二</div><div class="track"><div class="fill " style="--w:100.0%;--i:0"></div></div><div class="v">113 個<span>15.5%</span></div></div>
+        <div class="bar s rise" style="--i:8"><div class="l">國文＋專業一</div><div class="track"><div class="fill sky" style="--w:73.5%;--i:1"></div></div><div class="v">83 個<span>11.4%</span></div></div>
+        <div class="bar s rise" style="--i:9"><div class="l">國文＋專業一＋專業二</div><div class="track"><div class="fill leaf" style="--w:59.3%;--i:2"></div></div><div class="v">67 個<span>9.2%</span></div></div>
+        <div class="bar s rise" style="--i:10"><div class="l">國文＋英文＋專業一＋專業二</div><div class="track"><div class="fill sun" style="--w:45.1%;--i:3"></div></div><div class="v">51 個<span>7.0%</span></div></div>
+        <div class="bar s rise" style="--i:11"><div class="l">專業一＋專業二</div><div class="track"><div class="fill " style="--w:36.3%;--i:4"></div></div><div class="v">41 個<span>5.6%</span></div></div>
+      </div>
+    </div>
+    <div class="method">資料來源與定義同前頁。採計組合＝第一階段實際採計的科目；最多只採計 4 科，符合「1～4 科且含至少 1 科專業」新制。長條長度以第 1 名（113 個）為 100% 作比較。</div>
+  </section>
+
+  
+  <!-- 學校統計 說明與亮點 -->
+  <section class="slide">
+    <div class="eyebrow rise" style="--i:0"><span class="num">📊</span>逐校統計｜國立學校 45 校、729 個校系</div>
+    <h2 class="rise" style="--i:1">各校做法差很大，<em>選校要看採計科目</em></h2>
+    <div class="grid2">
+      <div class="tile rise" style="--i:2"><div class="ic">🏫</div><h4>臺灣科技大學：英數專幾乎都採計</h4><p>21 個校系中，專業二 100% 採計、數學 20 系（95.2%）、英文 19 系（90.5%）採計；國文最少，僅 7 系（33.3%）採計。</p></div>
+      <div class="tile rise" style="--i:3"><div class="ic">🏫</div><h4>臺北科技大學：英文全採計</h4><p>37 個校系的英文 100% 採計，但國文僅 7 系（18.9%）採計。</p></div>
+      <div class="tile rise" style="--i:4"><div class="ic">🏫</div><h4>雲林科技大學：專業科目近 8 成採計</h4><p>54 個校系中，專業二 44 系（81.5%）、專業一 43 系（79.6%）採計；英文最少，25 系（46.3%）採計。</p></div>
+      <div class="tile rise" style="--i:5"><div class="ic">🏫</div><h4>高雄科技大學：專業一近 8 成採計</h4><p>128 個校系（全國最多）中，專業一 100 系（78.1%）採計；國文最少，58 系（45.3%）採計。</p></div>
+    </div>
+    <div class="method">逐校明細見第 14–18 頁，已排除「臺北市立大學」（市立，非國立）。志願序為依一般考生選填習慣的參考排序，可依你的看法調整。</div>
+  </section>
+
+  <!-- 建議：全部都考 -->
+  <section class="slide">
+    <div class="eyebrow rise" style="--i:0"><span class="num">💡</span>升學建議</div>
+    <h2 class="rise" style="--i:1">雖然可以自主選考，仍建議<em>五科全考</em></h2>
+    <div class="three">
+      <div class="tile rise" style="--i:2"><div class="ic">🔍</div><h4>各校採計科目不同</h4><p>考前很難確定最後會填哪些校系；放榜後才發現想填的學校要採計你沒考的科目，就來不及補救。</p></div>
+      <div class="tile rise" style="--i:3"><div class="ic">⚠️</div><h4>漏考一科就失去資格</h4><p>校系所選採的科目中，只要有 1 科沒報考，即不具該校系第一階段篩選資格（聯合登記分發亦同）。</p></div>
+      <div class="tile rise" style="--i:4"><div class="ic">🌿</div><h4>全考，保留所有選擇</h4><p>先把志願的選擇權留在手上，放榜後再依成績與興趣選填；專業科目必考，共同科目也不要輕易放棄。</p></div>
+    </div>
+    <div class="strip-t rise" style="--i:5">不考某一科，會失去多少公立校系？（以 730 個校系計算，佔比＝採計該科的校系）</div>
+    <div class="lose">
+      <div class="b rise" style="--i:6"><div class="n">40.7%</div><div class="t">不考數學</div><div class="p">失去 297 個校系</div></div>
+      <div class="b rise" style="--i:7"><div class="n">49.6%</div><div class="t">不考英文</div><div class="p">失去 362 個校系</div></div>
+      <div class="b rise" style="--i:8"><div class="n">50.5%</div><div class="t">不考國文</div><div class="p">失去 369 個校系</div></div>
+      <div class="b rise" style="--i:9"><div class="n">69.7%</div><div class="t">不考專業二</div><div class="p">失去 509 個校系</div></div>
+      <div class="b rise" style="--i:10"><div class="n">81.8%</div><div class="t">不考專業一</div><div class="p">失去 597 個校系</div></div>
+    </div>
+    <div class="method">統計範圍同前：練習版系統公立 730 個校系，以第一階段是否採計該科計算；佔比＝採計該科的校系 ÷ 730；不考該科，就無法報考這些校系。</div>
+  </section>
+    <!-- 學校統計 1/5 -->
+  <section class="slide">
+    <div class="eyebrow rise" style="--i:0"><span class="num">📊</span>逐校統計 1／5｜第一階段採計百分比，依一般生志願高低排序（志願 1–9）</div>
+    <table class="st rise" style="--i:1"><thead><tr><th>志願</th><th>學校</th><th>校系數</th><th>國文</th><th>英文</th><th>數學</th><th>專業一</th><th>專業二</th></tr></thead><tbody><tr><td class="r">1</td><td class="nm">國立臺灣大學</td><td class="c">2</td><td style="background:rgba(43,181,148,0.31)">50.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td><td style="background:rgba(43,181,148,0.31)">50.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td><td style="background:rgba(43,181,148,0.31)">50.0%</td></tr><tr><td class="r">2</td><td class="nm">國立政治大學</td><td class="c">1</td><td style="background:rgba(43,181,148,0.62)">100.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td><td style="background:rgba(43,181,148,0.00)">0.0%</td></tr><tr><td class="r">3</td><td class="nm">國立成功大學</td><td class="c">1</td><td style="background:rgba(43,181,148,0.00)">0.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td></tr><tr><td class="r">4</td><td class="nm">國立清華大學</td><td class="c">4</td><td style="background:rgba(43,181,148,0.31)">50.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td><td style="background:rgba(43,181,148,0.31)">50.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td></tr><tr><td class="r">5</td><td class="nm">國立陽明交通大學</td><td class="c">6</td><td style="background:rgba(43,181,148,0.00)">0.0%</td><td style="background:rgba(43,181,148,0.52)">83.3%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td></tr><tr><td class="r">6</td><td class="nm">國立中央大學</td><td class="c">2</td><td style="background:rgba(43,181,148,0.00)">0.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td></tr><tr><td class="r">7</td><td class="nm">國立臺灣科技大學</td><td class="c">21</td><td style="background:rgba(43,181,148,0.21)">33.3%</td><td style="background:rgba(43,181,148,0.56)">90.5%</td><td style="background:rgba(43,181,148,0.59)">95.2%</td><td style="background:rgba(43,181,148,0.50)">81.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td></tr><tr><td class="r">8</td><td class="nm">國立臺北科技大學</td><td class="c">37</td><td style="background:rgba(43,181,148,0.12)">18.9%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td><td style="background:rgba(43,181,148,0.27)">43.2%</td><td style="background:rgba(43,181,148,0.44)">70.3%</td><td style="background:rgba(43,181,148,0.52)">83.8%</td></tr><tr><td class="r">9</td><td class="nm">國立臺灣師範大學</td><td class="c">7</td><td style="background:rgba(43,181,148,0.00)">0.0%</td><td style="background:rgba(43,181,148,0.44)">71.4%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td></tr></tbody></table>
+    <div class="method">格子＝該校第一階段「採計」該科的校系佔比（採計校系數 ÷ 該校校系數），顏色越深代表比例越高；校系數＝該校列入統計的校系科（組）、學程數。志願序為編寫者依一般考生選填習慣所做的參考排序，非官方資料。</div>
+  </section>
+  <!-- 學校統計 2/5 -->
+  <section class="slide">
+    <div class="eyebrow rise" style="--i:0"><span class="num">📊</span>逐校統計 2／5｜第一階段採計百分比，依一般生志願高低排序（志願 10–18）</div>
+    <table class="st rise" style="--i:1"><thead><tr><th>志願</th><th>學校</th><th>校系數</th><th>國文</th><th>英文</th><th>數學</th><th>專業一</th><th>專業二</th></tr></thead><tbody><tr><td class="r">10</td><td class="nm">國立中山大學</td><td class="c">4</td><td style="background:rgba(43,181,148,0.00)">0.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td></tr><tr><td class="r">11</td><td class="nm">國立中興大學</td><td class="c">8</td><td style="background:rgba(43,181,148,0.00)">0.0%</td><td style="background:rgba(43,181,148,0.54)">87.5%</td><td style="background:rgba(43,181,148,0.31)">50.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td></tr><tr><td class="r">12</td><td class="nm">國立中正大學</td><td class="c">3</td><td style="background:rgba(43,181,148,0.41)">66.7%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td><td style="background:rgba(43,181,148,0.41)">66.7%</td><td style="background:rgba(43,181,148,0.00)">0.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td></tr><tr><td class="r">13</td><td class="nm">國立臺北大學</td><td class="c">1</td><td style="background:rgba(43,181,148,0.00)">0.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td></tr><tr><td class="r">14</td><td class="nm">國立雲林科技大學</td><td class="c">54</td><td style="background:rgba(43,181,148,0.39)">63.0%</td><td style="background:rgba(43,181,148,0.29)">46.3%</td><td style="background:rgba(43,181,148,0.31)">50.0%</td><td style="background:rgba(43,181,148,0.49)">79.6%</td><td style="background:rgba(43,181,148,0.51)">81.5%</td></tr><tr><td class="r">15</td><td class="nm">國立高雄科技大學</td><td class="c">128</td><td style="background:rgba(43,181,148,0.28)">45.3%</td><td style="background:rgba(43,181,148,0.40)">64.1%</td><td style="background:rgba(43,181,148,0.31)">50.0%</td><td style="background:rgba(43,181,148,0.48)">78.1%</td><td style="background:rgba(43,181,148,0.33)">53.1%</td></tr><tr><td class="r">16</td><td class="nm">國立臺北商業大學</td><td class="c">18</td><td style="background:rgba(43,181,148,0.17)">27.8%</td><td style="background:rgba(43,181,148,0.38)">61.1%</td><td style="background:rgba(43,181,148,0.28)">44.4%</td><td style="background:rgba(43,181,148,0.55)">88.9%</td><td style="background:rgba(43,181,148,0.59)">94.4%</td></tr><tr><td class="r">17</td><td class="nm">國立勤益科技大學</td><td class="c">49</td><td style="background:rgba(43,181,148,0.47)">75.5%</td><td style="background:rgba(43,181,148,0.09)">14.3%</td><td style="background:rgba(43,181,148,0.24)">38.8%</td><td style="background:rgba(43,181,148,0.51)">81.6%</td><td style="background:rgba(43,181,148,0.43)">69.4%</td></tr><tr><td class="r">18</td><td class="nm">國立虎尾科技大學</td><td class="c">53</td><td style="background:rgba(43,181,148,0.28)">45.3%</td><td style="background:rgba(43,181,148,0.23)">37.7%</td><td style="background:rgba(43,181,148,0.32)">50.9%</td><td style="background:rgba(43,181,148,0.47)">75.5%</td><td style="background:rgba(43,181,148,0.50)">81.1%</td></tr></tbody></table>
+    <div class="method">格子＝該校第一階段「採計」該科的校系佔比（採計校系數 ÷ 該校校系數），顏色越深代表比例越高；校系數＝該校列入統計的校系科（組）、學程數。志願序為編寫者依一般考生選填習慣所做的參考排序，非官方資料。</div>
+  </section>
+  <!-- 學校統計 3/5 -->
+  <section class="slide">
+    <div class="eyebrow rise" style="--i:0"><span class="num">📊</span>逐校統計 3／5｜第一階段採計百分比，依一般生志願高低排序（志願 19–27）</div>
+    <table class="st rise" style="--i:1"><thead><tr><th>志願</th><th>學校</th><th>校系數</th><th>國文</th><th>英文</th><th>數學</th><th>專業一</th><th>專業二</th></tr></thead><tbody><tr><td class="r">19</td><td class="nm">國立屏東科技大學</td><td class="c">64</td><td style="background:rgba(43,181,148,0.49)">79.7%</td><td style="background:rgba(43,181,148,0.11)">17.2%</td><td style="background:rgba(43,181,148,0.08)">12.5%</td><td style="background:rgba(43,181,148,0.46)">75.0%</td><td style="background:rgba(43,181,148,0.43)">68.8%</td></tr><tr><td class="r">20</td><td class="nm">國立臺中科技大學</td><td class="c">52</td><td style="background:rgba(43,181,148,0.18)">28.8%</td><td style="background:rgba(43,181,148,0.23)">36.5%</td><td style="background:rgba(43,181,148,0.29)">46.2%</td><td style="background:rgba(43,181,148,0.56)">90.4%</td><td style="background:rgba(43,181,148,0.45)">73.1%</td></tr><tr><td class="r">21</td><td class="nm">國立彰化師範大學</td><td class="c">7</td><td style="background:rgba(43,181,148,0.35)">57.1%</td><td style="background:rgba(43,181,148,0.53)">85.7%</td><td style="background:rgba(43,181,148,0.53)">85.7%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td><td style="background:rgba(43,181,148,0.44)">71.4%</td></tr><tr><td class="r">22</td><td class="nm">國立臺灣海洋大學</td><td class="c">11</td><td style="background:rgba(43,181,148,0.00)">0.0%</td><td style="background:rgba(43,181,148,0.39)">63.6%</td><td style="background:rgba(43,181,148,0.17)">27.3%</td><td style="background:rgba(43,181,148,0.51)">81.8%</td><td style="background:rgba(43,181,148,0.39)">63.6%</td></tr><tr><td class="r">23</td><td class="nm">國立宜蘭大學</td><td class="c">7</td><td style="background:rgba(43,181,148,0.27)">42.9%</td><td style="background:rgba(43,181,148,0.18)">28.6%</td><td style="background:rgba(43,181,148,0.00)">0.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td><td style="background:rgba(43,181,148,0.53)">85.7%</td></tr><tr><td class="r">24</td><td class="nm">國立東華大學</td><td class="c">6</td><td style="background:rgba(43,181,148,0.10)">16.7%</td><td style="background:rgba(43,181,148,0.21)">33.3%</td><td style="background:rgba(43,181,148,0.21)">33.3%</td><td style="background:rgba(43,181,148,0.41)">66.7%</td><td style="background:rgba(43,181,148,0.52)">83.3%</td></tr><tr><td class="r">25</td><td class="nm">國立嘉義大學</td><td class="c">3</td><td style="background:rgba(43,181,148,0.21)">33.3%</td><td style="background:rgba(43,181,148,0.41)">66.7%</td><td style="background:rgba(43,181,148,0.00)">0.0%</td><td style="background:rgba(43,181,148,0.41)">66.7%</td><td style="background:rgba(43,181,148,0.21)">33.3%</td></tr><tr><td class="r">26</td><td class="nm">國立高雄師範大學</td><td class="c">3</td><td style="background:rgba(43,181,148,0.21)">33.3%</td><td style="background:rgba(43,181,148,0.41)">66.7%</td><td style="background:rgba(43,181,148,0.41)">66.7%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td></tr><tr><td class="r">27</td><td class="nm">國立高雄大學</td><td class="c">2</td><td style="background:rgba(43,181,148,0.62)">100.0%</td><td style="background:rgba(43,181,148,0.31)">50.0%</td><td style="background:rgba(43,181,148,0.00)">0.0%</td><td style="background:rgba(43,181,148,0.31)">50.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td></tr></tbody></table>
+    <div class="method">格子＝該校第一階段「採計」該科的校系佔比（採計校系數 ÷ 該校校系數），顏色越深代表比例越高；校系數＝該校列入統計的校系科（組）、學程數。志願序為編寫者依一般考生選填習慣所做的參考排序，非官方資料。</div>
+  </section>
+  <!-- 學校統計 4/5 -->
+  <section class="slide">
+    <div class="eyebrow rise" style="--i:0"><span class="num">📊</span>逐校統計 4／5｜第一階段採計百分比，依一般生志願高低排序（志願 28–36）</div>
+    <table class="st rise" style="--i:1"><thead><tr><th>志願</th><th>學校</th><th>校系數</th><th>國文</th><th>英文</th><th>數學</th><th>專業一</th><th>專業二</th></tr></thead><tbody><tr><td class="r">28</td><td class="nm">國立臺北護理健康大學</td><td class="c">28</td><td style="background:rgba(43,181,148,0.44)">71.4%</td><td style="background:rgba(43,181,148,0.35)">57.1%</td><td style="background:rgba(43,181,148,0.15)">25.0%</td><td style="background:rgba(43,181,148,0.49)">78.6%</td><td style="background:rgba(43,181,148,0.22)">35.7%</td></tr><tr><td class="r">29</td><td class="nm">國立聯合大學</td><td class="c">13</td><td style="background:rgba(43,181,148,0.29)">46.2%</td><td style="background:rgba(43,181,148,0.24)">38.5%</td><td style="background:rgba(43,181,148,0.38)">61.5%</td><td style="background:rgba(43,181,148,0.57)">92.3%</td><td style="background:rgba(43,181,148,0.43)">69.2%</td></tr><tr><td class="r">30</td><td class="nm">國立暨南國際大學</td><td class="c">4</td><td style="background:rgba(43,181,148,0.31)">50.0%</td><td style="background:rgba(43,181,148,0.31)">50.0%</td><td style="background:rgba(43,181,148,0.00)">0.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td><td style="background:rgba(43,181,148,0.00)">0.0%</td></tr><tr><td class="r">31</td><td class="nm">國立臺灣體育運動大學</td><td class="c">5</td><td style="background:rgba(43,181,148,0.37)">60.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td><td style="background:rgba(43,181,148,0.00)">0.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td><td style="background:rgba(43,181,148,0.50)">80.0%</td></tr><tr><td class="r">32</td><td class="nm">國立屏東大學</td><td class="c">24</td><td style="background:rgba(43,181,148,0.05)">8.3%</td><td style="background:rgba(43,181,148,0.10)">16.7%</td><td style="background:rgba(43,181,148,0.23)">37.5%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td><td style="background:rgba(43,181,148,0.54)">87.5%</td></tr><tr><td class="r">33</td><td class="nm">國立臺南大學</td><td class="c">2</td><td style="background:rgba(43,181,148,0.31)">50.0%</td><td style="background:rgba(43,181,148,0.31)">50.0%</td><td style="background:rgba(43,181,148,0.00)">0.0%</td><td style="background:rgba(43,181,148,0.31)">50.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td></tr><tr><td class="r">34</td><td class="nm">國立臺北教育大學</td><td class="c">1</td><td style="background:rgba(43,181,148,0.62)">100.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td><td style="background:rgba(43,181,148,0.00)">0.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td></tr><tr><td class="r">35</td><td class="nm">國立臺中教育大學</td><td class="c">3</td><td style="background:rgba(43,181,148,0.62)">100.0%</td><td style="background:rgba(43,181,148,0.41)">66.7%</td><td style="background:rgba(43,181,148,0.00)">0.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td><td style="background:rgba(43,181,148,0.41)">66.7%</td></tr><tr><td class="r">36</td><td class="nm">國立臺東大學</td><td class="c">2</td><td style="background:rgba(43,181,148,0.31)">50.0%</td><td style="background:rgba(43,181,148,0.31)">50.0%</td><td style="background:rgba(43,181,148,0.31)">50.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td></tr></tbody></table>
+    <div class="method">格子＝該校第一階段「採計」該科的校系佔比（採計校系數 ÷ 該校校系數），顏色越深代表比例越高；校系數＝該校列入統計的校系科（組）、學程數。志願序為編寫者依一般考生選填習慣所做的參考排序，非官方資料。</div>
+  </section>
+  <!-- 學校統計 5/5 -->
+  <section class="slide">
+    <div class="eyebrow rise" style="--i:0"><span class="num">📊</span>逐校統計 5／5｜第一階段採計百分比，依一般生志願高低排序（志願 37–45）</div>
+    <table class="st rise" style="--i:1"><thead><tr><th>志願</th><th>學校</th><th>校系數</th><th>國文</th><th>英文</th><th>數學</th><th>專業一</th><th>專業二</th></tr></thead><tbody><tr><td class="r">37</td><td class="nm">國立臺灣藝術大學</td><td class="c">3</td><td style="background:rgba(43,181,148,0.62)">100.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td><td style="background:rgba(43,181,148,0.00)">0.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td></tr><tr><td class="r">38</td><td class="nm">國立臺北藝術大學</td><td class="c">1</td><td style="background:rgba(43,181,148,0.00)">0.0%</td><td style="background:rgba(43,181,148,0.00)">0.0%</td><td style="background:rgba(43,181,148,0.00)">0.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td><td style="background:rgba(43,181,148,0.00)">0.0%</td></tr><tr><td class="r">39</td><td class="nm">國立臺南藝術大學</td><td class="c">1</td><td style="background:rgba(43,181,148,0.62)">100.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td><td style="background:rgba(43,181,148,0.00)">0.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td></tr><tr><td class="r">40</td><td class="nm">國立體育大學</td><td class="c">2</td><td style="background:rgba(43,181,148,0.62)">100.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td><td style="background:rgba(43,181,148,0.00)">0.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td></tr><tr><td class="r">41</td><td class="nm">國立高雄餐旅大學</td><td class="c">24</td><td style="background:rgba(43,181,148,0.49)">79.2%</td><td style="background:rgba(43,181,148,0.44)">70.8%</td><td style="background:rgba(43,181,148,0.05)">8.3%</td><td style="background:rgba(43,181,148,0.49)">79.2%</td><td style="background:rgba(43,181,148,0.21)">33.3%</td></tr><tr><td class="r">42</td><td class="nm">國立澎湖科技大學</td><td class="c">27</td><td style="background:rgba(43,181,148,0.53)">85.2%</td><td style="background:rgba(43,181,148,0.09)">14.8%</td><td style="background:rgba(43,181,148,0.02)">3.7%</td><td style="background:rgba(43,181,148,0.44)">70.4%</td><td style="background:rgba(43,181,148,0.28)">44.4%</td></tr><tr><td class="r">43</td><td class="nm">國立金門大學</td><td class="c">8</td><td style="background:rgba(43,181,148,0.46)">75.0%</td><td style="background:rgba(43,181,148,0.00)">0.0%</td><td style="background:rgba(43,181,148,0.00)">0.0%</td><td style="background:rgba(43,181,148,0.46)">75.0%</td><td style="background:rgba(43,181,148,0.39)">62.5%</td></tr><tr><td class="r">44</td><td class="nm">國立臺東專科學校</td><td class="c">26</td><td style="background:rgba(43,181,148,0.45)">73.1%</td><td style="background:rgba(43,181,148,0.21)">34.6%</td><td style="background:rgba(43,181,148,0.24)">38.5%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td><td style="background:rgba(43,181,148,0.48)">76.9%</td></tr><tr><td class="r">45</td><td class="nm">國立臺南護理專科學校</td><td class="c">1</td><td style="background:rgba(43,181,148,0.00)">0.0%</td><td style="background:rgba(43,181,148,0.00)">0.0%</td><td style="background:rgba(43,181,148,0.00)">0.0%</td><td style="background:rgba(43,181,148,0.62)">100.0%</td><td style="background:rgba(43,181,148,0.00)">0.0%</td></tr></tbody></table>
+    <div class="method">格子＝該校第一階段「採計」該科的校系佔比（採計校系數 ÷ 該校校系數），顏色越深代表比例越高；校系數＝該校列入統計的校系科（組）、學程數。志願序為編寫者依一般考生選填習慣所做的參考排序，非官方資料。</div>
+  </section>
+
+  <!-- 結語 -->
+  <section class="slide">
+    <div class="eyebrow rise" style="--i:0"><span class="num">🌱</span>結語</div>
+    <h2 class="rise" style="--i:1">看懂新制，<em>聰明選考</em></h2>
+    <div class="grid2">
+      <div class="tile rise" style="--i:2"><div class="ic">🧩</div><h4>新制給了彈性</h4><p>統測自主選考、甄選一階採計 1～4 科、聯合登記分發彈性採計 2～5 科，並新增 APCS 超額篩選。</p></div>
+      <div class="tile rise" style="--i:3"><div class="ic">🔎</div><h4>各校做法差很大</h4><p>不同學校、不同校系採計的科目不一樣；選考前先用「統測選採科目查詢系統」確認目標校系。</p></div>
+      <div class="tile rise" style="--i:4"><div class="ic">🚧</div><h4>守住資格紅線</h4><p>選採科目漏考、兩科以上零分、單科採計卻零分，都會喪失篩選或分發資格。</p></div>
+      <div class="tile rise" style="--i:5"><div class="ic">🎒</div><h4>建議五科全考</h4><p>先保留所有志願的選擇權，放榜後再依成績與興趣選填。</p></div>
+    </div>
+    <div class="quote rise" style="--i:6">彈性是工具，不是捷徑——先保留選擇，再聚焦強項。</div>
+  </section>
+
+  <div id="count"></div>
+  <div id="nav"><button id="prev" aria-label="上一頁">◀</button><button id="next" aria-label="下一頁">▶</button></div>
+</div>
+</div>
+<div id="hint">← → 或空白鍵換頁　F 全螢幕　Home／End 回首頁／末頁</div>
+
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide')),cur=0;
+  var stage=document.getElementById('stage'),prog=document.getElementById('progress'),cnt=document.getElementById('count');
+  function fit(){var s=Math.min(innerWidth/1280,(innerHeight-24)/720);stage.style.transform='scale('+s+')';}
+  addEventListener('resize',fit);fit();
+  function countUp(el){var t=+el.dataset.count,st=null;function f(ts){if(!st)st=ts;var p=Math.min((ts-st)/1000,1);el.textContent=Math.round(t*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f);}el.textContent=0;requestAnimationFrame(f);}
+  function show(n){
+    n=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach(function(s,i){s.classList.toggle('active',i===n);s.classList.toggle('past',i<n);});
+    cur=n;prog.style.width=((n+1)/slides.length*100)+'%';cnt.textContent=(n+1)+' / '+slides.length;
+    [].forEach.call(slides[n].querySelectorAll('[data-count]'),function(e){setTimeout(function(){countUp(e)},500)});
+    location.hash=n+1;
+  }
+  function next(){show(cur+1)}function prev(){show(cur-1)}
+  document.getElementById('next').onclick=next;document.getElementById('prev').onclick=prev;
+  addEventListener('keydown',function(e){
+    if(['ArrowRight','ArrowDown','PageDown',' '].indexOf(e.key)>-1){e.preventDefault();next();}
+    else if(['ArrowLeft','ArrowUp','PageUp'].indexOf(e.key)>-1){e.preventDefault();prev();}
+    else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);
+    else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
+  });
+  var x0=null;addEventListener('touchstart',function(e){x0=e.touches[0].clientX});
+  addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)(d<0?next:prev)();x0=null;});
+  var h=parseInt(location.hash.slice(1),10);show(isNaN(h)?0:h-1);
+})();
+</script>
+</body>
+</html>
