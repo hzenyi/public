@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>116學年度免試入學、技優甄審簡章訂購</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; font-family: "Noto Sans TC", "微軟正黑體", sans-serif; background: #f6f6f8; color: #222; line-height: 1.6; }
+  main { max-width: 720px; margin: 0 auto; background: #fff; border-radius: 8px; box-shadow: 0 1px 8px rgba(0,0,0,.12); padding: 20px; }
+  h1 { margin: 0 0 14px; padding: 10px; font-size: 20px; text-align: center; background: #fce4ec; border-radius: 6px; }
+  .notice { background: #fffde7; border: 1px solid #f9e27d; border-radius: 6px; padding: 10px 14px; font-size: 14px; }
+  label { display: block; margin-top: 14px; font-weight: 700; }
+  label small { font-weight: 400; color: #666; }
+  input { width: 100%; padding: 9px 10px; margin-top: 4px; font: inherit; border: 1px solid #bbb; border-radius: 5px; }
+  input[readonly] { background: #eee; }
+  button { font: inherit; padding: 9px 20px; margin: 6px 8px 0 0; border-radius: 5px; border: 1px solid #f57f17; background: #fff59d; cursor: pointer; }
+  button.plain { border-color: #bbb; background: #fff; }
+  button:disabled { opacity: .5; cursor: wait; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+  td { border: 1px solid #aaa; padding: 6px 8px; }
+  td:first-child { width: 40%; background: #fff59d; }
+  .sum { margin: 16px 0; padding: 10px 14px; background: #e3f2fd; border-radius: 6px; }
+  .errors { color: #b00020; background: #ffebee; border-radius: 6px; padding: 10px 14px; margin: 12px 0; white-space: pre-line; }
+  .ok { color: #1b5e20; background: #e8f5e9; border-radius: 6px; padding: 10px 14px; margin: 12px 0; }
+  .hidden { display: none; }
+  footer { margin-top: 20px; font-size: 13px; color: #666; border-top: 1px solid #eee; padding-top: 10px; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="heading">簡章訂購平台</h1>
+  <div id="message" class="errors hidden" role="alert"></div>
+  <div id="info" class="ok hidden" role="status"></div>
+
+  <section id="formView" class="hidden">
+    <div class="notice" id="notice"></div>
+    <form id="form" novalidate>
+      <label>電子郵件 <small>通知信與修改連結會寄到這裡</small>
+        <input name="email" type="email" maxlength="100" autocomplete="email"></label>
+      <label>再次輸入電子郵件
+        <input name="email2" type="email" maxlength="100" autocomplete="off"></label>
+      <label>學校代碼 <small>例：070401</small>
+        <input name="code" maxlength="6" list="schoolList" autocomplete="off"></label>
+      <datalist id="schoolList"></datalist>
+      <label>訂購學校 <input name="school" maxlength="60"></label>
+      <label>承辦人姓名 <small>例：王○明</small> <input name="person" maxlength="30"></label>
+      <label>承辦人職稱 <small>例：註冊組長</small> <input name="title" maxlength="30"></label>
+      <label>聯絡電話 <small>例：04-725-2541#206</small> <input name="phone" maxlength="40" inputmode="tel"></label>
+      <label>簡章寄送地址 <small>含郵遞區號</small> <input name="address" maxlength="120"></label>
+      <label>簡章寄送處(室) <small>例：教務處</small> <input name="dept" maxlength="40"></label>
+      <label>免試入學簡章訂購數量 <small>不含贈送本數</small>
+        <input name="examQty" inputmode="numeric" maxlength="4"></label>
+      <label>技優甄審簡章訂購數量 <small>不含贈送本數</small>
+        <input name="skillQty" inputmode="numeric" maxlength="4"></label>
+      <div class="sum" id="sum" aria-live="polite"></div>
+      <button type="submit">下一步：核對資料</button>
+    </form>
+    <footer>
+      <p>本表蒐集的承辦人姓名、職稱、電話與電子郵件，僅用於簡章訂購、寄送與聯繫。</p>
+      <div id="resendBox">
+        已經填過、找不到通知信？
+        <button type="button" class="plain" id="resendBtn">重寄修改連結（依上方學校代碼）</button>
+      </div>
+      <p id="contact"></p>
+    </footer>
+  </section>
+
+  <section id="confirmView" class="hidden">
+    <p>請核對下列資料，確認後送出。</p>
+    <table id="confirmTable"></table>
+    <button type="button" id="sendBtn">確認送出</button>
+    <button type="button" class="plain" id="backBtn">返回修改</button>
+  </section>
+
+  <section id="doneView" class="hidden">
+    <table id="doneTable"></table>
+    <button type="button" id="pdfBtn">下載 PDF 訂購表</button>
+    <div class="notice" id="payNote"></div>
+  </section>
+</main>
+
+<script>
+(function () {
+  var API_URL = 'https://script.google.com/macros/s/AKfycbxvcfOQnf_3Skmiyn6hQYIiLPpZsNqpKFnLVk5EGvtKEeV_D5Ts2nR8GYdJe2LeWr4zHA/exec'; // 外部網頁版由 tools/build_web.py 填入 /exec 網址
+  var boot, cfg, token;
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('form');
+  var FIELDS = ['email', 'code', 'school', 'person', 'title', 'phone', 'address', 'dept', 'examQty', 'skillQty'];
+  var schools = {};
+
+  function show(view) {
+    ['formView', 'confirmView', 'doneView'].forEach(function (v) { $(v).classList.toggle('hidden', v !== view); });
+    window.scrollTo(0, 0);
+  }
+  function say(id, text) {
+    $(id).textContent = text || '';
+    $(id).classList.toggle('hidden', !text);
+    if (text) $(id).scrollIntoView({ block: 'nearest' });
+  }
+  function val(name) { return form.elements[name].value.trim(); }
+  function qty(name) { return /^\d+$/.test(val(name)) ? Number(val(name)) : NaN; }
+  function gift(n) { return Math.floor(n / Number(cfg['贈送級距'])); }
+
+  function summary() {
+    var a = qty('examQty') || 0, b = qty('skillQty') || 0;
+    $('sum').textContent = '贈送：免試 ' + gift(a) + ' 本、技優 ' + gift(b) + ' 本　｜　總金額：' +
+      (a + b) * Number(cfg['單價']) + ' 元';
+  }
+
+  function rows(table, data) {
+    table.textContent = '';
+    data.forEach(function (r) {
+      var tr = table.insertRow();
+      tr.insertCell().textContent = r[0];
+      tr.insertCell().textContent = r[1];
+    });
+  }
+
+  function orderRows(o) {
+    return [
+      ['電子郵件地址', o.email], ['學校代碼', o.code], ['訂購學校', o.school],
+      ['承辦人姓名/職稱', o.person + ' / ' + o.title], ['聯絡電話', o.phone],
+      ['簡章寄送地址', o.address], ['簡章寄送處(室)', o.dept],
+      ['免試入學簡章', '訂購 ' + o.examQty + ' 本，贈送 ' + o.examGift + ' 本'],
+      ['技優甄審簡章', '訂購 ' + o.skillQty + ' 本，贈送 ' + o.skillGift + ' 本'],
+      ['總金額', o.amount + ' 元']
+    ];
+  }
+
+  function collect() {
+    var data = { token: token };
+    FIELDS.forEach(function (f) { data[f] = val(f); });
+    data.code = data.code.toUpperCase();
+    return data;
+  }
+
+  function check() {
+    var errors = [];
+    if (!/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(val('email'))) errors.push('電子郵件格式不正確。');
+    if (val('email').toLowerCase() !== val('email2').toLowerCase()) errors.push('兩次輸入的電子郵件不一致。');
+    if (!/^[0-9A-Za-z]{6}$/.test(val('code'))) errors.push('學校代碼應為 6 碼英數字。');
+    var labels = { school: '訂購學校', person: '承辦人姓名', title: '承辦人職稱', phone: '聯絡電話', address: '簡章寄送地址', dept: '簡章寄送處(室)' };
+    Object.keys(labels).forEach(function (k) { if (!val(k)) errors.push('請填寫' + labels[k] + '。'); });
+    var max = Number(cfg['單項上限']);
+    var a = qty('examQty'), b = qty('skillQty');
+    if (!(a <= max)) errors.push('免試入學簡章數量應為 0～' + max + ' 的整數。');
+    if (!(b <= max)) errors.push('技優甄審簡章數量應為 0～' + max + ' 的整數。');
+    if (a === 0 && b === 0) errors.push('兩種簡章數量不可同時為 0。');
+    return errors;
+  }
+
+  function server(name, arg, button, done) {
+    button.disabled = true;
+    say('message', '');
+    say('info', '');
+    call(name, arg).then(function (res) { button.disabled = false; done(res); }, function (err) {
+      button.disabled = false;
+      say('message', '系統忙碌或發生錯誤，請稍後再試。（' + err.message + '）');
+    });
+  }
+
+  // Apps Script 網頁用 google.script.run；外部網頁用 fetch（不帶 cookie）
+  function call(name, arg) {
+    if (!API_URL) {
+      return new Promise(function (resolve, reject) {
+        google.script.run.withSuccessHandler(resolve).withFailureHandler(reject)[name](arg);
+      });
+    }
+    return fetch(API_URL, {
+      method: 'POST',
+      credentials: 'omit',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: name, arg: arg })
+    }).then(function (r) { return r.json(); }).then(function (res) {
+      if (res.apiError) throw new Error(res.apiError);
+      return res;
+    });
+  }
+
+  function showDone(o, text) {
+    rows($('doneTable'), orderRows(o));
+    show('doneView');
+    say('info', text);
+  }
+
+  form.addEventListener('input', summary);
+  form.elements.code.addEventListener('change', function () {
+    var s = schools[val('code').toUpperCase()];
+    if (!s) return;
+    form.elements.school.value = s[1];
+    form.elements.address.value = s[2];
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var errors = check();
+    if (errors.length) { say('message', errors.join('\n')); return; }
+    if ((qty('examQty') > 1000 || qty('skillQty') > 1000) &&
+        !window.confirm('訂購數量超過 1000 本，請確認數字是否正確。')) return;
+    say('message', '');
+    say('info', '');
+    var o = collect();
+    o.examGift = gift(Number(o.examQty));
+    o.skillGift = gift(Number(o.skillQty));
+    o.amount = (Number(o.examQty) + Number(o.skillQty)) * Number(cfg['單價']);
+    rows($('confirmTable'), orderRows(o));
+    show('confirmView');
+  });
+
+  $('backBtn').addEventListener('click', function () { say('message', ''); show('formView'); });
+
+  $('sendBtn').addEventListener('click', function () {
+    server('apiSubmit', collect(), this, function (res) {
+      if (!res.ok) {
+        show('formView');
+        say('message', res.errors.join('\n'));
+        return;
+      }
+      token = res.token;
+      showDone(res.order, (res.isUpdate ? '已更新訂購資料。' : '訂購資料已送出。') +
+        (res.mailOk ? '通知信已寄到 ' + res.order.email + '。'
+          : '但通知信寄送失敗，請下載 PDF，並聯絡承辦學校。'));
+    });
+  });
+
+  $('pdfBtn').addEventListener('click', function () {
+    server('apiGetPdf', token, this, function (res) {
+      if (!res.ok) { say('message', res.message); return; }
+      var bytes = atob(res.base64);
+      var buffer = new Uint8Array(bytes.length);
+      for (var i = 0; i < bytes.length; i++) buffer[i] = bytes.charCodeAt(i);
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([buffer], { type: 'application/pdf' }));
+      a.download = res.name;
+      a.target = '_blank';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    });
+  });
+
+  $('resendBtn').addEventListener('click', function () {
+    if (!/^[0-9A-Za-z]{6}$/.test(val('code'))) { say('message', '請先在上方填寫 6 碼學校代碼。'); return; }
+    server('apiResendLink', val('code'), this, function (res) {
+      say(res.ok ? 'info' : 'message', res.message);
+    });
+  });
+
+  function start(data) {
+  boot = data;
+  cfg = boot.config;
+  token = boot.token;
+  $('heading').textContent = cfg['學年度'] + '學年度免試入學、技優甄審簡章訂購平台';
+  $('contact').textContent = '洽詢：' + cfg['承辦學校'] + '　' + cfg['聯絡電話'] + '　' + cfg['聯絡信箱'];
+  $('payNote').textContent = '請匯款至 ' + cfg['銀行名稱'] + '／' + cfg['戶名'] + '／帳號 ' + cfg['帳號'] +
+    '，匯款人填寫貴校名稱，收據影本連同 PDF 訂購表於 ' + cfg['截止日民國'] + ' 前傳真至 ' + cfg['傳真號碼'] + '。';
+  $('message').classList.add('hidden');
+
+  boot.schools.forEach(function (s) {
+    schools[s[0]] = s;
+    var opt = document.createElement('option');
+    opt.value = s[0];
+    opt.label = s[1];
+    $('schoolList').appendChild(opt);
+  });
+
+  $('notice').textContent = '訂購期間：' + cfg['開放日民國'] + ' 至 ' + cfg['截止日民國'] +
+    '。每本 ' + cfg['單價'] + ' 元；兩種簡章分開計算，每訂 ' + cfg['贈送級距'] + ' 本贈送 1 本。每校限填一筆。';
+
+  if (boot.mode === 'message') {
+    say('message', boot.message);
+  } else if (boot.mode === 'closed') {
+    say('message', boot.message + '\n訂購期間：' + cfg['開放日民國'] + ' 至 ' + cfg['截止日民國'] +
+      '\n洽詢：' + cfg['承辦學校'] + ' ' + cfg['聯絡電話']);
+  } else if (boot.mode === 'view') {
+    showDone(boot.order, '');
+  } else {
+    if (boot.mode === 'edit') {
+      FIELDS.forEach(function (f) { form.elements[f].value = boot.order[f]; });
+      form.elements.email2.value = boot.order.email;
+      form.elements.code.readOnly = true;
+      $('resendBox').classList.add('hidden');
+      say('info', '您正在修改已送出的訂購資料。');
+    }
+    summary();
+    show('formView');
+  }
+  }
+
+  $('message').textContent = '資料載入中，請稍候…';
+  $('message').classList.remove('hidden');
+  var q = new URLSearchParams(location.search);
+  call('apiBoot', { t: q.get('t'), p: q.get('p') }).then(start, function () {
+    $('message').textContent = '系統暫時無法連線，請重新整理網頁。';
+  });
+})();
+</script>
+</body>
+</html>
