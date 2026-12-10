@@ -25,6 +25,9 @@
   input { width: 100%; padding: 10px 12px; margin-top: 6px; font: inherit; color: #222; background: #fff; border: 1px solid #c5d1de; border-radius: 8px; }
   input:focus { outline: 3px solid rgba(63,134,192,.22); border-color: var(--blue); }
   input[readonly] { background: #eef1f5; }
+  input.bad { border-color: #a3162b; background: #fdecee; }
+  .req { color: var(--coral); }
+  .hint { font-size: 13px; color: #6b7785; margin: 16px 0 0; }
   button { font: inherit; font-weight: 700; padding: 10px 26px; margin: 6px 8px 0 0; border-radius: 50px; border: 1px solid var(--coral); background: var(--coral); color: #fff; cursor: pointer; }
   button:hover { filter: brightness(1.06); }
   button.plain { border-color: #c5d1de; background: #fff; color: var(--navy); }
@@ -69,23 +72,23 @@
   <section id="formView" class="hidden">
     <div class="notice" id="notice"></div>
     <form id="form" novalidate>
-      <label>電子郵件 <small>通知信與修改連結會寄到這裡</small>
-        <input name="email" type="email" maxlength="100" autocomplete="email"></label>
-      <label>再次輸入電子郵件
-        <input name="email2" type="email" maxlength="100" autocomplete="off"></label>
-      <label>學校代碼 <small>例：070401</small>
-        <input name="code" maxlength="6" list="schoolList" autocomplete="off"></label>
+      <p class="hint"><b class="req">*</b> 每一欄都必須填寫。</p>
+      <label>電子郵件 <b class="req" aria-hidden="true">*</b> <small>通知信與修改連結會寄到這裡</small>
+        <input required name="email" type="email" maxlength="100" autocomplete="email"></label>
+      <label>再次輸入電子郵件 <b class="req" aria-hidden="true">*</b> <input required name="email2" type="email" maxlength="100" autocomplete="off"></label>
+      <label>學校代碼 <b class="req" aria-hidden="true">*</b> <small>例：070401</small>
+        <input required name="code" maxlength="6" list="schoolList" autocomplete="off"></label>
       <datalist id="schoolList"></datalist>
-      <label>訂購學校 <input name="school" maxlength="60"></label>
-      <label>承辦人姓名 <small>例：王○明</small> <input name="person" maxlength="30"></label>
-      <label>承辦人職稱 <small>例：註冊組長</small> <input name="title" maxlength="30"></label>
-      <label>聯絡電話 <small>例：04-725-2541#206</small> <input name="phone" maxlength="40" inputmode="tel"></label>
-      <label>簡章寄送地址 <small>含郵遞區號</small> <input name="address" maxlength="120"></label>
-      <label>簡章寄送處(室) <small>例：教務處</small> <input name="dept" maxlength="40"></label>
-      <label>免試入學簡章訂購數量 <small>不含贈送本數</small>
-        <input name="examQty" inputmode="numeric" maxlength="4"></label>
-      <label>技優甄審簡章訂購數量 <small>不含贈送本數</small>
-        <input name="skillQty" inputmode="numeric" maxlength="4"></label>
+      <label>訂購學校 <b class="req" aria-hidden="true">*</b> <input required name="school" maxlength="60"></label>
+      <label>承辦人姓名 <b class="req" aria-hidden="true">*</b> <small>例：王○明</small> <input required name="person" maxlength="30"></label>
+      <label>承辦人職稱 <b class="req" aria-hidden="true">*</b> <small>例：註冊組長</small> <input required name="title" maxlength="30"></label>
+      <label>聯絡電話 <b class="req" aria-hidden="true">*</b> <small>例：04-725-2541#206</small> <input required name="phone" maxlength="40" inputmode="tel"></label>
+      <label>簡章寄送地址 <b class="req" aria-hidden="true">*</b> <small>含郵遞區號</small> <input required name="address" maxlength="120"></label>
+      <label>簡章寄送處(室) <b class="req" aria-hidden="true">*</b> <small>例：教務處</small> <input required name="dept" maxlength="40"></label>
+      <label>免試入學簡章訂購數量 <b class="req" aria-hidden="true">*</b> <small>不含贈送本數；不訂購請填 0</small>
+        <input required name="examQty" inputmode="numeric" maxlength="4"></label>
+      <label>技優甄審簡章訂購數量 <b class="req" aria-hidden="true">*</b> <small>不含贈送本數；不訂購請填 0</small>
+        <input required name="skillQty" inputmode="numeric" maxlength="4"></label>
       <div class="sum" id="sum" aria-live="polite"></div>
       <button type="submit">下一步：核對資料</button>
     </form>
@@ -175,10 +178,12 @@
     if (!/^[0-9A-Za-z]{6}$/.test(val('code'))) errors.push('學校代碼應為 6 碼英數字。');
     var labels = { school: '訂購學校', person: '承辦人姓名', title: '承辦人職稱', phone: '聯絡電話', address: '簡章寄送地址', dept: '簡章寄送處(室)' };
     Object.keys(labels).forEach(function (k) { if (!val(k)) errors.push('請填寫' + labels[k] + '。'); });
+    if (!val('examQty')) errors.push('請填寫免試入學簡章訂購數量（不訂購請填 0）。');
+    if (!val('skillQty')) errors.push('請填寫技優甄審簡章訂購數量（不訂購請填 0）。');
     var max = Number(cfg['單項上限']);
     var a = qty('examQty'), b = qty('skillQty');
-    if (!(a <= max)) errors.push('免試入學簡章數量應為 0～' + max + ' 的整數。');
-    if (!(b <= max)) errors.push('技優甄審簡章數量應為 0～' + max + ' 的整數。');
+    if (val('examQty') && !(a <= max)) errors.push('免試入學簡章數量應為 0～' + max + ' 的整數。');
+    if (val('skillQty') && !(b <= max)) errors.push('技優甄審簡章數量應為 0～' + max + ' 的整數。');
     if (a === 0 && b === 0) errors.push('兩種簡章數量不可同時為 0。');
     return errors;
   }
@@ -217,7 +222,20 @@
     say('info', text);
   }
 
-  form.addEventListener('input', summary);
+  function markBlank() {
+    var first = null;
+    FIELDS.concat('email2').forEach(function (f) {
+      var blank = !val(f);
+      form.elements[f].classList.toggle('bad', blank);
+      if (blank && !first) first = form.elements[f];
+    });
+    return first;
+  }
+
+  form.addEventListener('input', function (e) {
+    if (e.target.value.trim()) e.target.classList.remove('bad');
+    summary();
+  });
   form.elements.code.addEventListener('change', function () {
     var s = schools[val('code').toUpperCase()];
     if (!s) return;
@@ -227,8 +245,13 @@
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    var first = markBlank();
     var errors = check();
-    if (errors.length) { say('message', errors.join('\n')); return; }
+    if (errors.length) {
+      say('message', errors.join('\n'));
+      if (first) first.focus();
+      return;
+    }
     if ((qty('examQty') > 1000 || qty('skillQty') > 1000) &&
         !window.confirm('訂購數量超過 1000 本，請確認數字是否正確。')) return;
     say('message', '');
