@@ -4,33 +4,65 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>116學年度免試入學、技優甄審簡章訂購</title>
+<title>彰化區116學年度免試入學、技優甄審簡章訂購</title>
 <style>
+  :root { --navy: #1b496f; --blue: #3f86c0; --coral: #d9675a; --soft: #f4f7fb; --line: #dbe4ee; --text: #444; }
   * { box-sizing: border-box; }
-  body { margin: 0; padding: 16px; font-family: "Noto Sans TC", "微軟正黑體", sans-serif; background: #f6f6f8; color: #222; line-height: 1.6; }
-  main { max-width: 720px; margin: 0 auto; background: #fff; border-radius: 8px; box-shadow: 0 1px 8px rgba(0,0,0,.12); padding: 20px; }
-  h1 { margin: 0 0 14px; padding: 10px; font-size: 20px; text-align: center; background: #fce4ec; border-radius: 6px; }
-  .notice { background: #fffde7; border: 1px solid #f9e27d; border-radius: 6px; padding: 10px 14px; font-size: 14px; }
-  label { display: block; margin-top: 14px; font-weight: 700; }
-  label small { font-weight: 400; color: #666; }
-  input { width: 100%; padding: 9px 10px; margin-top: 4px; font: inherit; border: 1px solid #bbb; border-radius: 5px; }
-  input[readonly] { background: #eee; }
-  button { font: inherit; padding: 9px 20px; margin: 6px 8px 0 0; border-radius: 5px; border: 1px solid #f57f17; background: #fff59d; cursor: pointer; }
-  button.plain { border-color: #bbb; background: #fff; }
+  body { margin: 0; font-family: "Noto Sans TC", "微軟正黑體", sans-serif; background: var(--soft); color: var(--text); line-height: 1.7; }
+  .topbar { background: #fff; border-bottom: 1px solid var(--line); }
+  .topbar div { max-width: 760px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 10px; color: var(--navy); font-weight: 700; font-size: 15px; }
+  .topbar img { height: 36px; width: auto; }
+  .hero { background: linear-gradient(135deg, #eef5fa 0%, #f7fafc 55%, #fdf6f4 100%); }
+  .hero div { max-width: 760px; margin: 0 auto; padding: 24px 16px 52px; display: flex; align-items: center; justify-content: center; gap: 32px; }
+  .hero img { width: 170px; height: auto; flex: none; }
+  h1 { white-space: pre-line; margin: 0; color: var(--navy); font-size: 28px; line-height: 1.45; text-wrap: balance; }
+  h1::after { content: ""; display: block; width: 108px; height: 3px; margin-top: 12px; background: linear-gradient(90deg, var(--coral) 0 40px, var(--line) 40px); }
+  main { position: relative; max-width: 728px; margin: -28px auto 24px; background: #fff; border-radius: 14px; box-shadow: 0 6px 24px rgba(27,73,111,.10); padding: 24px; }
+  p { margin: 10px 0; }
+  .notice { background: var(--soft); border-left: 4px solid var(--blue); border-radius: 8px; padding: 12px 16px; font-size: 14px; }
+  label { display: block; margin-top: 16px; font-weight: 700; color: var(--navy); }
+  label small { font-weight: 400; color: #6b7785; }
+  input { width: 100%; padding: 10px 12px; margin-top: 6px; font: inherit; color: #222; background: #fff; border: 1px solid #c5d1de; border-radius: 8px; }
+  input:focus { outline: 3px solid rgba(63,134,192,.22); border-color: var(--blue); }
+  input[readonly] { background: #eef1f5; }
+  button { font: inherit; font-weight: 700; padding: 10px 26px; margin: 6px 8px 0 0; border-radius: 50px; border: 1px solid var(--coral); background: var(--coral); color: #fff; cursor: pointer; }
+  button:hover { filter: brightness(1.06); }
+  button.plain { border-color: #c5d1de; background: #fff; color: var(--navy); }
+  button:focus-visible { outline: 3px solid rgba(63,134,192,.45); outline-offset: 2px; }
   button:disabled { opacity: .5; cursor: wait; }
   table { width: 100%; border-collapse: collapse; margin: 12px 0; }
-  td { border: 1px solid #aaa; padding: 6px 8px; }
-  td:first-child { width: 40%; background: #fff59d; }
-  .sum { margin: 16px 0; padding: 10px 14px; background: #e3f2fd; border-radius: 6px; }
-  .errors { color: #b00020; background: #ffebee; border-radius: 6px; padding: 10px 14px; margin: 12px 0; white-space: pre-line; }
-  .ok { color: #1b5e20; background: #e8f5e9; border-radius: 6px; padding: 10px 14px; margin: 12px 0; }
+  td { border: 1px solid var(--line); padding: 8px 12px; overflow-wrap: anywhere; }
+  td:first-child { width: 38%; background: #eef5fa; color: var(--navy); font-weight: 700; }
+  .sum { margin: 20px 0; padding: 12px 16px; background: #fdf1ef; color: var(--navy); font-weight: 700; border-radius: 8px; }
+  .errors { color: #a3162b; background: #fdecee; border-radius: 8px; padding: 10px 14px; margin: 12px 0; white-space: pre-line; }
+  .ok { color: #1f5f2e; background: #ecf6ec; border-radius: 8px; padding: 10px 14px; margin: 12px 0; }
   .hidden { display: none; }
-  footer { margin-top: 20px; font-size: 13px; color: #666; border-top: 1px solid #eee; padding-top: 10px; }
+  .area { display: inline-block; margin-bottom: 8px; padding: 2px 16px; border-radius: 50px; background: var(--navy); color: #fff; font-weight: 700; letter-spacing: 2px; }
+  .disclaimer { font-size: 13px; color: #5c6875; margin: 10px 0 0; }
+  a { color: var(--navy); }
+  footer { margin-top: 24px; font-size: 13px; color: #6b7785; border-top: 1px solid var(--line); padding-top: 12px; }
+  @media (max-width: 600px) {
+    .hero div { flex-direction: column; gap: 14px; text-align: center; }
+    .hero img { width: 130px; }
+    h1 { font-size: 22px; }
+    h1::after { margin-left: auto; margin-right: auto; }
+    main { margin: -28px 10px 16px; padding: 18px 14px; }
+  }
 </style>
 </head>
 <body>
+<header>
+  <div class="topbar"><div><img src="logo.png" alt="">116學年度彰化區免試入學委員會　簡章訂購</div></div>
+  <div class="hero"><div>
+    <img src="logo.png" alt="116學年度全國高級中等學校免試入學標誌">
+    <section>
+      <span class="area">彰化區專用</span>
+      <h1 id="heading">彰化區簡章訂購平台</h1>
+      <p class="disclaimer">本站僅供彰化區各校訂購簡章，並非全國免試入學官方網站。<br>全國資訊請至 <a href="https://www.entry.edu.tw/" target="_blank" rel="noopener">官方網站</a>。</p>
+    </section>
+  </div></div>
+</header>
 <main>
-  <h1 id="heading">簡章訂購平台</h1>
   <div id="message" class="errors hidden" role="alert"></div>
   <div id="info" class="ok hidden" role="status"></div>
 
@@ -252,7 +284,7 @@
   boot = data;
   cfg = boot.config;
   token = boot.token;
-  $('heading').textContent = cfg['學年度'] + '學年度免試入學、技優甄審簡章訂購平台';
+  $('heading').textContent = cfg['學年度'] + '學年度彰化區免試入學、\n技優甄審簡章訂購平台';
   $('contact').textContent = '洽詢：' + cfg['承辦學校'] + '　' + cfg['聯絡電話'] + '　' + cfg['聯絡信箱'];
   $('payNote').textContent = '請匯款至 ' + cfg['銀行名稱'] + '／' + cfg['戶名'] + '／帳號 ' + cfg['帳號'] +
     '，匯款人填寫貴校名稱，收據影本連同 PDF 訂購表於 ' + cfg['截止日民國'] + ' 前傳真至 ' + cfg['傳真號碼'] + '。';
