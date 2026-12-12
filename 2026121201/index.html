@@ -180,6 +180,43 @@ p.lead{font-size:21px;line-height:1.65;color:var(--ink2)}
 .qr-card .qr-url{margin-top:4px;font-size:12.5px;font-weight:600;color:var(--ink2);word-break:break-all}
 .slide.active .qr-card.rise{transform:translateY(-50%)}
 .slide .qr-card.rise{transform:translateY(calc(-50% + 22px))}
+
+/* original-style calendar tables (P10, P11) */
+.cal-slide{padding:36px 46px 52px}
+.cal-slide h2{font-size:28px;margin:8px 0 12px}
+.cal-table{width:100%;border-collapse:collapse;background:#fff;border:2px solid #1f3d3a;font-size:13px;table-layout:fixed}
+.cal-table th,.cal-table td{border:1px solid #8ea6a1;padding:2px 3px;vertical-align:middle}
+.cal-table thead th{background:#dff6ee;color:#1f3d3a;font-weight:800;text-align:center;font-size:13.5px;padding:4px 3px}
+.cal-table .mcol{width:34px;text-align:center;font-weight:800;background:#f4fbf9;writing-mode:vertical-rl;letter-spacing:.18em;font-size:15px}
+.cal-table .dcell{width:38px;height:36px;text-align:center;font-weight:700;font-size:14px;padding:0}
+.cal-table .dcell.sun,.cal-table .dcell.sat,.cal-table .dcell.hol{color:#c93d32;background:#fff3f1}
+.cal-table .dcell.wkend-head{color:#c93d32}
+.cal-table .dcell .circ{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border:2px solid #1f3d3a;border-radius:50%;font-weight:800;background:#fff4d6}
+.cal-table .events{vertical-align:top;padding:8px 12px;line-height:1.65;font-size:13.5px}
+.cal-table .ev{display:grid;grid-template-columns:108px 1fr;gap:6px;padding:1px 0}
+.cal-table .ev .ed{font-weight:700;white-space:nowrap}
+.cal-table .ev.red .ed,.cal-table .ev.red .et{color:#c93d32}
+.cal-table .ev.blue .ed,.cal-table .ev.blue .et{color:#1d6ea8}
+
+/* P11 compact two-column 6-month grid */
+.cal2-slide{padding:28px 34px 48px}
+.cal2-slide h2{font-size:24px;margin:6px 0 8px}
+.cal2-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cm-box{background:#fff;border:1.8px solid #1f3d3a;border-radius:8px;overflow:hidden;display:grid;grid-template-columns:228px 1fr}
+.cm-box .cm-left{border-right:1.5px solid #8ea6a1}
+.cm-box .cm-title{background:#dff6ee;color:#1f3d3a;font-weight:800;font-size:12px;padding:3px 6px;border-bottom:1px solid #8ea6a1;display:flex;justify-content:space-between}
+.cm-grid{width:100%;border-collapse:collapse;table-layout:fixed;font-size:10.5px}
+.cm-grid th,.cm-grid td{border:1px solid #cadad6;text-align:center;padding:0;height:21px;line-height:1}
+.cm-grid th{background:#f3faf8;font-weight:800;height:18px;font-size:10px}
+.cm-grid th.wk{width:28px;color:#4b6a66}
+.cm-grid td.wk{font-size:9.5px;color:#4b6a66;background:#f9fcfb;font-weight:700}
+.cm-grid td.sun,.cm-grid td.sat,.cm-grid td.hol{color:#c93d32;background:#fff3f1;font-weight:700}
+.cm-grid td.circ span{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border:1.5px solid #1f3d3a;border-radius:50%;background:#fff4d6;font-weight:800;font-size:9.5px}
+.cm-right{padding:4px 8px;display:flex;flex-direction:column;justify-content:center;gap:1px;font-size:10.2px;line-height:1.33}
+.cm-right .ce{display:grid;grid-template-columns:72px 1fr;gap:4px}
+.cm-right .ce .cd{font-weight:700;white-space:nowrap}
+.cm-right .ce.red .cd,.cm-right .ce.red .ct{color:#c93d32}
+.cm-right .ce.blue .cd,.cm-right .ce.blue .ct{color:#1d6ea8}
 .ext-bar{display:flex;align-items:center;justify-content:space-between;gap:14px}
 .ext-link{display:inline-flex;align-items:center;gap:6px;font-size:15.5px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--sky),var(--mint));padding:8px 16px;border-radius:99px;text-decoration:none;box-shadow:0 6px 16px rgba(59,157,224,.22);transition:transform .2s,box-shadow .2s;white-space:nowrap}
 .ext-link:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(59,157,224,.3)}
@@ -445,117 +482,98 @@ p.lead{font-size:21px;line-height:1.65;color:var(--ink2)}
     <div class="foot"><span>※ 公開網頁依規定遮蔽師生姓名中間字元</span><span></span></div>
   </section>
 
-  <!-- 10 寒假與期末關鍵時程軸 -->
-  <section class="slide">
-    <div class="eyebrow rise" style="--i:0"><span class="num">📅</span>跨組整合｜12 月～2 月關鍵時程</div>
-    <h2 class="rise" style="--i:1">期末與寒假<em>十大重要節點</em></h2>
-    <div class="tl rise" style="--i:2">
-      <div class="tl-item coral"><div class="dt">12/15–16</div><div class="lb">高三第 2 次模擬考（提前 5 分領卷）</div><span class="who">教學組</span></div>
-      <div class="tl-item leaf"><div class="dt">1/8（五）</div><div class="lb">公開觀課 TDO 已完成者交表件</div><span class="who">教學組</span></div>
-      <div class="tl-item coral"><div class="dt">1/15,18,19</div><div class="lb">第 1 學期期末考（第八節停課）</div><span class="who">附件一</span></div>
-      <div class="tl-item"><div class="dt">1/20（三）</div><div class="lb">休業式暨校務會議</div><span class="who">教學組</span></div>
-      <div class="tl-item sky"><div class="dt">1/22（五）</div><div class="lb">第 1 學期成績繳交截止日</div><span class="who">註冊組</span></div>
-    </div>
-    <div class="tl rise" style="--i:3">
-      <div class="tl-item sun"><div class="dt">1/27（三）</div><div class="lb">重修成績／教室日誌截止、公布補考名單</div><span class="who">課務／註冊</span></div>
-      <div class="tl-item coral"><div class="dt">1/29（五）</div><div class="lb">第 1 學期補考</div><span class="who">教學組</span></div>
-      <div class="tl-item sky"><div class="dt">2/4（四）</div><div class="lb">學生學習歷程上傳截止（春節 2/4–10）</div><span class="who">註冊組</span></div>
-      <div class="tl-item"><div class="dt">2/11（四）</div><div class="lb">第 2 學期開學正式上課</div><span class="who">教學組</span></div>
-      <div class="tl-item leaf"><div class="dt">2/12（五）</div><div class="lb">教師學習歷程認證截止（2/15 課輔開始）</div><span class="who">註冊／附件</span></div>
-    </div>
-    <div class="note rise" style="--i:4">※ 寒假期間為 <strong>116/1/21～2/10</strong>；另設備組數位載具採購案預計 <strong>1/31</strong> 前完成。</div>
-    <div class="foot"><span>整合自各組報告及附件一寒假行事曆</span><span></span></div>
+  <!-- 10 附件一：寒假行事曆表格 -->
+  <section class="slide cal-slide">
+    <div class="eyebrow rise" style="--i:0"><span class="num">附件一</span>115 學年度寒假－教務處重要行事曆</div>
+    <h2 class="rise" style="--i:1">116 年 1 月～2 月<em>寒假重要行事曆</em></h2>
+    <table class="cal-table rise" style="--i:2">
+      <thead>
+        <tr>
+          <th style="width:34px">月</th>
+          <th style="width:38px" class="wkend-head">日</th>
+          <th style="width:38px">一</th>
+          <th style="width:38px">二</th>
+          <th style="width:38px">三</th>
+          <th style="width:38px">四</th>
+          <th style="width:38px">五</th>
+          <th style="width:38px" class="wkend-head">六</th>
+          <th>教　務　處　重　要　行　事　曆</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="mcol" rowspan="6">一月</td><td class="dcell"></td><td class="dcell"></td><td class="dcell"></td><td class="dcell"></td><td class="dcell"></td><td class="dcell hol">1</td><td class="dcell sat">2</td><td class="events" rowspan="6"><div class="ev red"><span class="ed">1月1日</span><span class="et">元旦（放假一日）</span></div><div class="ev "><span class="ed">1月15、18、19日</span><span class="et">期末考（第八節課輔停課）</span></div><div class="ev "><span class="ed">1月20日</span><span class="et">第一學期休業式／校務會議</span></div><div class="ev "><span class="ed">1月21日</span><span class="et">寒假開始（至2月10日結束）</span></div><div class="ev "><span class="ed">1月22日</span><span class="et">第1學期成績繳交截止日</span></div><div class="ev "><span class="ed">1月27日</span><span class="et">公布第1學期補考名單／重補修教室日誌繳回</span></div><div class="ev "><span class="ed">1月29日</span><span class="et">第1學期補考</span></div></td></tr><tr><td class="dcell sun">3</td><td class="dcell">4</td><td class="dcell">5</td><td class="dcell">6</td><td class="dcell">7</td><td class="dcell">8</td><td class="dcell sat">9</td></tr><tr><td class="dcell sun">10</td><td class="dcell">11</td><td class="dcell">12</td><td class="dcell">13</td><td class="dcell">14</td><td class="dcell"><span class="circ">15</span></td><td class="dcell sat">16</td></tr><tr><td class="dcell sun">17</td><td class="dcell"><span class="circ">18</span></td><td class="dcell"><span class="circ">19</span></td><td class="dcell">20</td><td class="dcell">21</td><td class="dcell">22</td><td class="dcell sat">23</td></tr><tr><td class="dcell sun">24</td><td class="dcell">25</td><td class="dcell">26</td><td class="dcell">27</td><td class="dcell">28</td><td class="dcell">29</td><td class="dcell sat">30</td></tr><tr><td class="dcell sun">31</td><td class="dcell"></td><td class="dcell"></td><td class="dcell"></td><td class="dcell"></td><td class="dcell"></td><td class="dcell"></td></tr><tr><td class="mcol" rowspan="5">二月</td><td class="dcell"></td><td class="dcell">1</td><td class="dcell">2</td><td class="dcell">3</td><td class="dcell hol">4</td><td class="dcell hol">5</td><td class="dcell sat hol">6</td><td class="events" rowspan="5"><div class="ev red"><span class="ed">2月4～8日</span><span class="et">農曆春節連假（小年夜至初三）</span></div><div class="ev red"><span class="ed">2月4日</span><span class="et">學生上傳學習歷程檔案課程學習成果截止日</span></div><div class="ev red"><span class="ed">2月9～10日</span><span class="et">補假（因初一、初二適逢例假日）</span></div><div class="ev "><span class="ed">2月10日</span><span class="et">寒假結束</span></div><div class="ev "><span class="ed">2月11日</span><span class="et">開學日正式上課</span></div><div class="ev red"><span class="ed">2月12日</span><span class="et">教師認證學習歷程檔案課程學習成果截止日</span></div><div class="ev "><span class="ed">2月15日</span><span class="et">第八節課業輔導開始</span></div></td></tr><tr><td class="dcell sun hol">7</td><td class="dcell hol">8</td><td class="dcell hol">9</td><td class="dcell hol">10</td><td class="dcell">11</td><td class="dcell">12</td><td class="dcell sat">13</td></tr><tr><td class="dcell sun">14</td><td class="dcell">15</td><td class="dcell">16</td><td class="dcell">17</td><td class="dcell">18</td><td class="dcell">19</td><td class="dcell sat">20</td></tr><tr><td class="dcell sun">21</td><td class="dcell">22</td><td class="dcell">23</td><td class="dcell">24</td><td class="dcell">25</td><td class="dcell">26</td><td class="dcell sat">27</td></tr><tr><td class="dcell sun">28</td><td class="dcell"></td><td class="dcell"></td><td class="dcell"></td><td class="dcell"></td><td class="dcell"></td><td class="dcell"></td></tr>
+      </tbody>
+    </table>
+    <div class="foot"><span>○ 標示為定期考試日期；紅字為例假日／放假日及重要截止日</span><span></span></div>
   </section>
 
-  <!-- 11 115-2 重點行事曆 -->
-  <section class="slide">
-    <div class="eyebrow sky rise" style="--i:0"><span class="num">🗓️</span>附件二摘要｜115 學年度第二學期行事曆（初稿）</div>
-    <h2 class="rise" style="--i:1">下學期各月<em>重點行事一覽</em></h2>
-    <div class="months">
-      <div class="mo m2 rise" style="--i:2">
-        <h4>116 年 2 月<small>第 1–3 週</small></h4>
-        <ul>
-          <li><b>2/11–12</b> 第 3 次教學研究會</li>
-          <li><b>2/15</b> 第八節課業輔導開始</li>
-          <li><b>2/19</b> 公佈補考成績</li>
-          <li><b>2/22–23</b> 高三升科大第 3 次模擬考</li>
-          <li><b>2/23</b> 公告重修課程申請資訊</li>
-        </ul>
+  <!-- 11 附件二：115-2 行事曆表格（初稿） -->
+  <section class="slide cal2-slide">
+    <div class="eyebrow sky rise" style="--i:0"><span class="num">附件二</span>115 學年度第二學期－教務處重要行事曆（初稿）</div>
+    <h2 class="rise" style="--i:1">116 年 2 月～7 月<em>教務處重要行事表</em></h2>
+    <div class="cal2-grid rise" style="--i:2">
+      <div class="cm-box">
+        <div class="cm-left">
+          <div class="cm-title"><span>116 年 2 月</span><span>週／日</span></div>
+          <table class="cm-grid">
+            <thead><tr><th class="wk">週</th><th style="color:#c93d32">日</th><th>一</th><th>二</th><th>三</th><th>四</th><th>五</th><th style="color:#c93d32">六</th></tr></thead>
+            <tbody><tr><td class="wk"></td><td></td><td>1</td><td>2</td><td>3</td><td class="hol">4</td><td class="hol">5</td><td class="sat hol">6</td></tr><tr><td class="wk">一</td><td class="sun hol">7</td><td class="hol">8</td><td class="hol">9</td><td class="hol">10</td><td>11</td><td>12</td><td class="sat">13</td></tr><tr><td class="wk">二</td><td class="sun">14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td class="sat">20</td></tr><tr><td class="wk">三</td><td class="sun">21</td><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td class="sat">27</td></tr><tr><td class="wk"></td><td class="sun">28</td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+          </table>
+        </div>
+        <div class="cm-right"><div class="ce red"><span class="cd">2/4–10</span><span class="ct">農曆春節連假（含9、10日補假）</span></div><div class="ce red"><span class="cd">2/4</span><span class="ct">學生上傳學習歷程成果截止</span></div><div class="ce "><span class="cd">2/10</span><span class="ct">寒假結束</span></div><div class="ce "><span class="cd">2/11</span><span class="ct">開學、正式上課日</span></div><div class="ce "><span class="cd">2/11–12</span><span class="ct">第3次教學研究會</span></div><div class="ce red"><span class="cd">2/12</span><span class="ct">教師認證學習歷程成果截止</span></div><div class="ce "><span class="cd">2/15</span><span class="ct">第八節課業輔導開始</span></div><div class="ce red"><span class="cd">2/19</span><span class="ct">公佈補考成績</span></div><div class="ce "><span class="cd">2/22–23</span><span class="ct">高三升科大第3次模擬考</span></div><div class="ce blue"><span class="cd">2/23</span><span class="ct">公告重修課程申請資訊</span></div></div>
       </div>
-      <div class="mo m3 rise" style="--i:3">
-        <h4>116 年 3 月<small>第 4–8 週</small></h4>
-        <ul>
-          <li><b>3/1</b> 和平紀念日補假</li>
-          <li><b>3/6（六）</b> 職科暨運績生家長說明會</li>
-          <li><b>3/16–17</b> 高三升科大第 4 次模擬考</li>
-          <li><b>3/24–25</b> 第一次期中考試</li>
-        </ul>
+      <div class="cm-box">
+        <div class="cm-left">
+          <div class="cm-title"><span>116 年 3 月</span><span>週／日</span></div>
+          <table class="cm-grid">
+            <thead><tr><th class="wk">週</th><th style="color:#c93d32">日</th><th>一</th><th>二</th><th>三</th><th>四</th><th>五</th><th style="color:#c93d32">六</th></tr></thead>
+            <tbody><tr><td class="wk">四</td><td></td><td class="hol">1</td><td>2</td><td>3</td><td>4</td><td>5</td><td class="sat">6</td></tr><tr><td class="wk">五</td><td class="sun">7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td class="sat">13</td></tr><tr><td class="wk">六</td><td class="sun">14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td class="sat">20</td></tr><tr><td class="wk">七</td><td class="sun">21</td><td>22</td><td>23</td><td class="circ"><span>24</span></td><td class="circ"><span>25</span></td><td>26</td><td class="sat">27</td></tr><tr><td class="wk">八</td><td class="sun">28</td><td>29</td><td>30</td><td>31</td><td></td><td></td><td></td></tr></tbody>
+          </table>
+        </div>
+        <div class="cm-right"><div class="ce red"><span class="cd">3/1</span><span class="ct">補假一日（和平紀念日逢日）</span></div><div class="ce blue"><span class="cd">3/6</span><span class="ct">職科暨運績生家長說明會</span></div><div class="ce "><span class="cd">3/16–17</span><span class="ct">高三升科大第4次模擬考</span></div><div class="ce "><span class="cd">3/24–25</span><span class="ct">第一次期中考試（課輔停課）</span></div></div>
       </div>
-      <div class="mo m4 rise" style="--i:4">
-        <h4>116 年 4 月<small>第 8–12 週</small></h4>
-        <ul>
-          <li><b>4/1–2</b> 高三升科大第 5 次模擬考</li>
-          <li class="hi"><b>4/10（六）</b> 特色招生術科測驗</li>
-          <li><b>4/22</b> 高三課輔結束｜<b>4/23</b> 英語學藝（暫）</li>
-          <li class="hi"><b>4/24–25</b> 四技二專統一入學測驗</li>
-          <li><b>4/26–28</b> 高三期末考｜<b>4/30</b> 補假</li>
-        </ul>
+      <div class="cm-box">
+        <div class="cm-left">
+          <div class="cm-title"><span>116 年 4 月</span><span>週／日</span></div>
+          <table class="cm-grid">
+            <thead><tr><th class="wk">週</th><th style="color:#c93d32">日</th><th>一</th><th>二</th><th>三</th><th>四</th><th>五</th><th style="color:#c93d32">六</th></tr></thead>
+            <tbody><tr><td class="wk"></td><td></td><td></td><td></td><td></td><td>1</td><td>2</td><td class="sat">3</td></tr><tr><td class="wk">九</td><td class="sun hol">4</td><td class="hol">5</td><td class="hol">6</td><td>7</td><td>8</td><td>9</td><td class="sat">10</td></tr><tr><td class="wk">十</td><td class="sun">11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td class="sat">17</td></tr><tr><td class="wk">十一</td><td class="sun">18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td class="sat">24</td></tr><tr><td class="wk">十二</td><td class="sun">25</td><td>26</td><td>27</td><td>28</td><td>29</td><td class="hol">30</td><td></td></tr></tbody>
+          </table>
+        </div>
+        <div class="cm-right"><div class="ce "><span class="cd">4/1–2</span><span class="ct">高三升科大第5次模擬考</span></div><div class="ce red"><span class="cd">4/4</span><span class="ct">兒童節（適逢星期日）</span></div><div class="ce red"><span class="cd">4/5</span><span class="ct">民族掃墓節放假一日</span></div><div class="ce red"><span class="cd">4/6</span><span class="ct">補假一日（兒童節逢日）</span></div><div class="ce red"><span class="cd">4/10</span><span class="ct">特色招生術科測驗</span></div><div class="ce "><span class="cd">4/22</span><span class="ct">高三第八節課輔結束</span></div><div class="ce blue"><span class="cd">4/23</span><span class="ct">英語文學藝競賽（暫定）</span></div><div class="ce red"><span class="cd">4/24–25</span><span class="ct">四技二專統一入學測驗</span></div><div class="ce "><span class="cd">4/26–28</span><span class="ct">高三期末考試</span></div><div class="ce red"><span class="cd">4/30</span><span class="ct">補假一日（勞動節逢六）</span></div></div>
       </div>
-      <div class="mo m5 rise" style="--i:5">
-        <h4>116 年 5 月<small>第 13–17 週</small></h4>
-        <ul>
-          <li><b>5/3–5</b> 第 4 次教學研究會</li>
-          <li><b>5/7</b> 高三學習歷程上傳截止｜<b>5/10</b> 補考</li>
-          <li><b>5/11–13</b> 高一二第二次期中考試</li>
-          <li class="hi"><b>5/15–16</b> 國中教育會考（5/14 場佈）</li>
-          <li><b>5/17</b> 第 3 次教務會議｜<b>5/22</b> 運績單招</li>
-        </ul>
+      <div class="cm-box">
+        <div class="cm-left">
+          <div class="cm-title"><span>116 年 5 月</span><span>週／日</span></div>
+          <table class="cm-grid">
+            <thead><tr><th class="wk">週</th><th style="color:#c93d32">日</th><th>一</th><th>二</th><th>三</th><th>四</th><th>五</th><th style="color:#c93d32">六</th></tr></thead>
+            <tbody><tr><td class="wk"></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="sat hol">1</td></tr><tr><td class="wk">十三</td><td class="sun">2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td class="sat">8</td></tr><tr><td class="wk">十四</td><td class="sun">9</td><td>10</td><td class="circ"><span>11</span></td><td class="circ"><span>12</span></td><td class="circ"><span>13</span></td><td>14</td><td class="sat">15</td></tr><tr><td class="wk">十五</td><td class="sun">16</td><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td><td class="sat">22</td></tr><tr><td class="wk">十六</td><td class="sun">23</td><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td><td class="sat">29</td></tr><tr><td class="wk">十七</td><td class="sun">30</td><td>31</td><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+          </table>
+        </div>
+        <div class="cm-right"><div class="ce red"><span class="cd">5/1</span><span class="ct">勞動節</span></div><div class="ce "><span class="cd">5/3–5</span><span class="ct">第4次教學研究會</span></div><div class="ce red"><span class="cd">5/6</span><span class="ct">公佈高三補考名單</span></div><div class="ce red"><span class="cd">5/7</span><span class="ct">高三學習歷程上傳截止</span></div><div class="ce red"><span class="cd">5/10</span><span class="ct">高三成績不及格補考</span></div><div class="ce "><span class="cd">5/11–13</span><span class="ct">高一二第二次期中考（停課）</span></div><div class="ce "><span class="cd">5/14下午</span><span class="ct">國中教育會考場佈置</span></div><div class="ce red"><span class="cd">5/15–16</span><span class="ct">國中教育會考</span></div><div class="ce "><span class="cd">5/17</span><span class="ct">模擬考會議／第3次教務會議</span></div><div class="ce red"><span class="cd">5/22</span><span class="ct">運動績優生單獨招生測驗</span></div><div class="ce blue"><span class="cd">5/28</span><span class="ct">國語文學藝競賽（暫定）</span></div></div>
       </div>
-      <div class="mo m6 rise" style="--i:6">
-        <h4>116 年 6 月<small>第 18–21 週</small></h4>
-        <ul>
-          <li><b>6/9</b> 端午節（放假一日）</li>
-          <li><b>6/25、28、29</b> 高一、二期末考試</li>
-          <li><b>6/30</b> 第二學期休業式</li>
-        </ul>
+      <div class="cm-box">
+        <div class="cm-left">
+          <div class="cm-title"><span>116 年 6 月</span><span>週／日</span></div>
+          <table class="cm-grid">
+            <thead><tr><th class="wk">週</th><th style="color:#c93d32">日</th><th>一</th><th>二</th><th>三</th><th>四</th><th>五</th><th style="color:#c93d32">六</th></tr></thead>
+            <tbody><tr><td class="wk">十八</td><td></td><td></td><td>1</td><td>2</td><td>3</td><td>4</td><td class="sat">5</td></tr><tr><td class="wk">十九</td><td class="sun">6</td><td>7</td><td>8</td><td class="hol">9</td><td>10</td><td>11</td><td class="sat">12</td></tr><tr><td class="wk">二十</td><td class="sun">13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td class="sat">19</td></tr><tr><td class="wk">廿一</td><td class="sun">20</td><td>21</td><td>22</td><td>23</td><td>24</td><td class="circ"><span>25</span></td><td class="sat">26</td></tr><tr><td class="wk"></td><td class="sun">27</td><td class="circ"><span>28</span></td><td class="circ"><span>29</span></td><td>30</td><td></td><td></td><td></td></tr></tbody>
+          </table>
+        </div>
+        <div class="cm-right"><div class="ce red"><span class="cd">6/9</span><span class="ct">端午節（放假一日）</span></div><div class="ce "><span class="cd">6/25、28、29</span><span class="ct">高一、二期末考（停課）</span></div><div class="ce "><span class="cd">6/30</span><span class="ct">第二學期休業式</span></div></div>
       </div>
-      <div class="mo m2 rise" style="--i:7">
-        <h4>116 年 7 月<small>暑假</small></h4>
-        <ul>
-          <li><b>7/1</b> 暑假開始｜<b>7/8</b> 新生報到</li>
-          <li><b>7/6</b> 公佈高一二補考名單（暫定）</li>
-          <li><b>7/9</b> 第 2 學期補考（暫定）</li>
-          <li><b>7/14</b> 高一二學習歷程上傳截止（暫定）</li>
-          <li><b>7/19–8/6</b> 暑期課業輔導（暫定）</li>
-        </ul>
-      </div>
-    </div>
-    <div class="foot"><span>※ 本表為初稿，暫定項目及細節請以學校後續正式公告為準。</span><span></span></div>
-  </section>
-
-  <!-- 12 結語 -->
-  <section class="slide" style="display:flex;flex-direction:column;justify-content:center">
-    <div class="eyebrow rise" style="--i:0;align-self:flex-start"><span class="num">🌱</span>會後行動提醒</div>
-    <h2 class="rise" style="--i:1">感謝各組與師長協力，<em>三項重點帶回班級與各科</em></h2>
-    <div class="three">
-      <div class="tile mint rise" style="--i:2">
-        <div class="ic">👨‍🏫</div>
-        <h4>全體任課教師</h4>
-        <p>落實課輔規範、完成 AI 人才方舟研習（100% 目標），並留意 1/8 觀課繳件、1/22 成績與 1/27 重修日誌截止日。</p>
-      </div>
-      <div class="tile sky rise" style="--i:3">
-        <div class="ic">🎓</div>
-        <h4>導師與高三教師</h4>
-        <p>強化宣導 116 統測「自主選考」採計與失格門檻，提醒學生報考前務必核對目標校系科目，並留意中途離校通報。</p>
-      </div>
-      <div class="tile sun rise" style="--i:4">
-        <div class="ic">🏛️</div>
-        <h4>各處室與各科</h4>
-        <p>提前規劃 3/6 職科暨運績生家長說明會；<strong>4/10（六）特招術科測驗當日勿排活動</strong>（行政大樓作為考場）。</p>
+      <div class="cm-box">
+        <div class="cm-left">
+          <div class="cm-title"><span>116 年 7 月</span><span>週／日</span></div>
+          <table class="cm-grid">
+            <thead><tr><th class="wk">週</th><th style="color:#c93d32">日</th><th>一</th><th>二</th><th>三</th><th>四</th><th>五</th><th style="color:#c93d32">六</th></tr></thead>
+            <tbody><tr><td class="wk"></td><td></td><td></td><td></td><td></td><td>1</td><td>2</td><td class="sat">3</td></tr><tr><td class="wk"></td><td class="sun">4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td class="sat">10</td></tr><tr><td class="wk"></td><td class="sun">11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td class="sat">17</td></tr><tr><td class="wk"></td><td class="sun">18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td class="sat">24</td></tr><tr><td class="wk"></td><td class="sun">25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td class="sat">31</td></tr></tbody>
+          </table>
+        </div>
+        <div class="cm-right"><div class="ce "><span class="cd">7/1</span><span class="ct">暑假開始</span></div><div class="ce red"><span class="cd">7/6</span><span class="ct">公佈高一、二補考名單（暫）</span></div><div class="ce red"><span class="cd">7/8</span><span class="ct">新生報到</span></div><div class="ce red"><span class="cd">7/9</span><span class="ct">第2學期補考（暫定）</span></div><div class="ce red"><span class="cd">7/14</span><span class="ct">高一、二歷程上傳截止（暫）</span></div><div class="ce "><span class="cd">7/19–8/6</span><span class="ct">暑期課業輔導（暫定）</span></div><div class="ce blue"><span class="cd">7/23</span><span class="ct">重修教室日誌繳交截止</span></div></div>
       </div>
     </div>
-    <div class="quote rise" style="--i:5">提前規劃、精準配合——讓教學與試務穩健前行。</div>
-    <div class="foot"><span>國立彰化師大附工　教務處｜115 年 12 月 14 日</span><span></span></div>
+    <div class="foot"><span>※ 本表為初稿，暫定項目以正式公告為準；○ 標示為定期考試日，紅字為假日或重大招考／截止日</span><span></span></div>
   </section>
 
   <div id="count"></div>
