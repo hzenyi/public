@@ -180,6 +180,9 @@ p.lead{font-size:21px;line-height:1.65;color:var(--ink2)}
 .qr-card .qr-url{margin-top:4px;font-size:12.5px;font-weight:600;color:var(--ink2);word-break:break-all}
 .slide.active .qr-card.rise{transform:translateY(-50%)}
 .slide .qr-card.rise{transform:translateY(calc(-50% + 22px))}
+.ext-bar{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.ext-link{display:inline-flex;align-items:center;gap:6px;font-size:15.5px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--sky),var(--mint));padding:8px 16px;border-radius:99px;text-decoration:none;box-shadow:0 6px 16px rgba(59,157,224,.22);transition:transform .2s,box-shadow .2s;white-space:nowrap}
+.ext-link:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(59,157,224,.3)}
 @media print{#nav,#hint{display:none}}
 </style>
 </head>
@@ -300,7 +303,10 @@ p.lead{font-size:21px;line-height:1.65;color:var(--ink2)}
 
   <!-- 5 註冊組 1：統測新制 -->
   <section class="slide">
-    <div class="eyebrow sky rise" style="--i:0"><span class="num">02</span>註冊組重點宣導｜116 學年度重大變革</div>
+    <div class="ext-bar rise" style="--i:0">
+      <div class="eyebrow sky"><span class="num">02</span>註冊組重點宣導｜116 學年度重大變革</div>
+      <a class="ext-link" href="https://hzenyi.github.io/public/2026120801/#1" target="_blank" rel="noopener">查看完整新制動態簡報 ↗</a>
+    </div>
     <h2 class="rise" style="--i:1">統測全面改為<em class="sky">「自主選考」</em>與校系自訂採計</h2>
     <div class="bigrow rise" style="--i:2">
       <div class="big sky"><div class="n">1～4 科</div><div class="t">甄選入學參採</div><div class="p">全面由校系自訂</div></div>
