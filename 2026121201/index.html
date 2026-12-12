@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>115 學年度第 2 次教務會議｜教務處工作報告</title>
+<style>
+:root{
+  --ink:#1f3d3a; --ink2:#4b6a66; --mint:#2bb594; --mint-d:#1b8f74; --mint-l:#dff6ee;
+  --sky:#3b9de0; --sky-l:#e1f1fd; --leaf:#8bd17c; --leaf-l:#eaf8e4;
+  --sun:#f6c453; --sun-l:#fff4d6; --coral:#ff8a7a; --coral-l:#ffe9e5; --line:#d6ebe5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#e9f6f2;font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC","Heiti TC",sans-serif;color:var(--ink)}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#e8f7f1,#e6f2fc)}
+#stage{width:1280px;height:720px;position:relative;transform-origin:center center;flex:none;background:linear-gradient(160deg,#f8fdfb 0%,#f1f9fe 100%);border-radius:28px;overflow:hidden;box-shadow:0 20px 60px rgba(43,181,148,.18)}
+
+/* decorative blobs */
+.blob{position:absolute;border-radius:50%;filter:blur(40px);opacity:.55;pointer-events:none;animation:float 14s ease-in-out infinite}
+.b1{width:380px;height:380px;background:#bdeedd;left:-110px;top:-120px}
+.b2{width:320px;height:320px;background:#c9e6fb;right:-80px;bottom:-110px;animation-delay:-5s}
+.b3{width:200px;height:200px;background:#fbeaa8;right:140px;top:-70px;animation-delay:-9s;opacity:.45}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(26px,18px)}}
+
+.slide{position:absolute;inset:0;padding:52px 70px 64px;opacity:0;visibility:hidden;transform:translateX(40px);transition:opacity .5s ease,transform .5s ease,visibility 0s .5s}
+.slide.active{opacity:1;visibility:visible;transform:none;transition:opacity .5s ease,transform .5s ease}
+.slide.past{transform:translateX(-40px)}
+
+/* staggered entrance */
+.slide .rise{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.slide.active .rise{opacity:1;transform:none;transition-delay:calc(var(--i,0)*100ms + 120ms)}
+
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:17px;font-weight:700;color:var(--mint-d);background:var(--mint-l);padding:6px 16px;border-radius:99px;letter-spacing:.05em}
+.eyebrow .num{background:var(--mint);color:#fff;padding:0 9px;height:28px;border-radius:99px;display:grid;place-items:center;font-size:14px;min-width:28px}
+.eyebrow.sky{background:var(--sky-l);color:#2377b4}
+.eyebrow.sky .num{background:var(--sky)}
+.eyebrow.sun{background:var(--sun-l);color:#92680a}
+.eyebrow.sun .num{background:#e6ac24}
+.eyebrow.leaf{background:var(--leaf-l);color:#427d32}
+.eyebrow.leaf .num{background:#66b355}
+.eyebrow.coral{background:var(--coral-l);color:#b4443a}
+.eyebrow.coral .num{background:var(--coral)}
+
+h1{font-size:56px;line-height:1.25;font-weight:800;letter-spacing:.02em}
+h2{font-size:36px;line-height:1.28;font-weight:800;margin:12px 0 20px}
+h2 em,h1 em{font-style:normal;color:var(--mint-d);background:linear-gradient(transparent 62%,#bff0df 62%)}
+h2 em.sky{color:#1d6ea8;background:linear-gradient(transparent 62%,#c5e5fc 62%)}
+h2 em.sun{color:#8a6106;background:linear-gradient(transparent 62%,#fde6a2 62%)}
+p.lead{font-size:21px;line-height:1.65;color:var(--ink2)}
+.foot{position:absolute;left:70px;right:70px;bottom:22px;display:flex;justify-content:space-between;font-size:14px;color:#8aa8a2}
+
+/* cover */
+.cover{display:flex;flex-direction:column;justify-content:center;gap:24px}
+.cover .tag{font-size:21px;font-weight:700;color:var(--sky)}
+.cover .chips{display:flex;gap:12px;flex-wrap:wrap}
+.chip{font-size:18.5px;font-weight:700;padding:9px 19px;border-radius:99px;background:#fff;border:2px solid var(--line);color:var(--ink)}
+.chip:nth-child(1){border-color:#a8e6d2;background:var(--mint-l)}
+.chip:nth-child(2){border-color:#b9defa;background:var(--sky-l)}
+.chip:nth-child(3){border-color:#fbe3a0;background:var(--sun-l)}
+.leafdeco{position:absolute;right:68px;top:140px;width:320px;height:320px}
+
+/* layouts */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.cols-64{display:grid;grid-template-columns:1.15fr .85fr;gap:24px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+
+.card{background:#fff;border-radius:22px;padding:24px 26px;box-shadow:0 8px 26px rgba(43,181,148,.09);border:2px solid var(--line)}
+.card h3{font-size:23px;font-weight:800;display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.card .code{font-size:14px;font-weight:700;padding:3px 11px;border-radius:99px;background:var(--mint-l);color:var(--mint-d)}
+.card.sky .code{background:var(--sky-l);color:#2377b4}
+.card.sun .code{background:var(--sun-l);color:#8a6106}
+.card.leaf .code{background:var(--leaf-l);color:#427d32}
+.card ul{list-style:none;margin-top:8px}
+.card li{font-size:18px;line-height:1.58;padding:10px 0;border-top:1px dashed var(--line);display:flex;gap:12px;align-items:flex-start}
+.card li b{flex:none;color:var(--mint-d);min-width:86px}
+.card.sky li b{color:#2377b4}
+.card.sun li b{color:#a17106}
+.card.leaf li b{color:#427d32}
+
+.tile{background:#fff;border:2px solid var(--line);border-radius:20px;padding:20px 22px;box-shadow:0 6px 18px rgba(59,157,224,.06)}
+.tile .ic{font-size:26px;margin-bottom:2px}
+.tile h4{font-size:21px;font-weight:800;margin:4px 0 6px}
+.tile p{font-size:17px;line-height:1.6;color:var(--ink2)}
+.tile.mint{border-top:6px solid var(--mint)}
+.tile.sky{border-top:6px solid var(--sky)}
+.tile.leaf{border-top:6px solid var(--leaf)}
+.tile.sun{border-top:6px solid var(--sun)}
+.tile.coral{border-top:6px solid var(--coral)}
+
+/* warning bar */
+.warn{margin-top:18px;display:flex;align-items:center;gap:14px;background:var(--coral-l);border:2px solid #ffd2cb;color:#a8382f;border-radius:18px;padding:14px 20px;font-size:18.5px;line-height:1.5;font-weight:700}
+.warn .badge{flex:none;background:var(--coral);color:#fff;padding:4px 12px;border-radius:99px;font-size:15px}
+.note{margin-top:16px;background:var(--sun-l);border:2px solid #f9e1a0;border-radius:16px;padding:13px 20px;font-size:17px;color:#7a5a08;line-height:1.55}
+
+/* agenda steps */
+.steps{display:flex;flex-direction:column;gap:12px}
+.step{display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:18px;padding:13px 20px;box-shadow:0 5px 16px rgba(43,181,148,.07)}
+.step .s{font-size:18px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--mint),var(--sky));padding:8px 0;border-radius:12px;text-align:center}
+.step p{font-size:19px;line-height:1.5}
+.step p b{color:var(--mint-d)}
+
+/* big stat pill */
+.bigrow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
+.big{background:#fff;border:2px solid var(--line);border-radius:20px;padding:14px 14px;text-align:center}
+.big .n{font-size:40px;font-weight:800;color:var(--mint-d);line-height:1.15}
+.big.sky .n{color:#2377b4}
+.big.sun .n{color:#c08914}
+.big.coral .n{color:#cf584b}
+.big .t{font-size:16.5px;font-weight:700;margin-top:2px}
+.big .p{font-size:13.5px;color:var(--ink2)}
+
+/* tag list for 13 projects */
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tags span{font-size:15.5px;font-weight:700;padding:6px 12px;border-radius:99px;background:#f3faf8;border:1.5px solid #cde7de;color:var(--ink)}
+.tags span.sky{background:var(--sky-l);border-color:#c2e2fa;color:#235c86}
+.tags span.sun{background:var(--sun-l);border-color:#f6df9d;color:#78570a}
+.tags span.leaf{background:var(--leaf-l);border-color:#c8e9c0;color:#356928}
+
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:14px}
+.tl-item{background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px 14px 16px;position:relative;border-top:6px solid var(--mint)}
+.tl-item.sky{border-top-color:var(--sky)}
+.tl-item.sun{border-top-color:var(--sun)}
+.tl-item.coral{border-top-color:var(--coral)}
+.tl-item.leaf{border-top-color:var(--leaf)}
+.tl-item .dt{font-size:21px;font-weight:800;color:var(--mint-d);margin-bottom:4px}
+.tl-item.sky .dt{color:#2377b4}
+.tl-item.sun .dt{color:#b07e0e}
+.tl-item.coral .dt{color:#c94d40}
+.tl-item.leaf .dt{color:#418230}
+.tl-item .lb{font-size:16px;font-weight:700;line-height:1.45;color:var(--ink)}
+.tl-item .who{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:700;color:var(--ink2);background:#f1f7f5;padding:2px 9px;border-radius:99px}
+
+/* months grid */
+.months{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mo{background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px 18px;border-top:6px solid var(--mint)}
+.mo.m2{border-top-color:var(--sky)}
+.mo.m3{border-top-color:var(--sun)}
+.mo.m4{border-top-color:var(--coral)}
+.mo.m5{border-top-color:var(--leaf)}
+.mo.m6{border-top-color:var(--mint)}
+.mo h4{font-size:20px;font-weight:800;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+.mo h4 small{font-size:12.5px;color:var(--ink2);font-weight:600}
+.mo ul{list-style:none}
+.mo li{font-size:15.5px;line-height:1.5;padding:3px 0;color:var(--ink2)}
+.mo li b{color:var(--ink)}
+.mo li.hi b,.mo li.hi{color:#b4443a;font-weight:700}
+
+/* highlight card for course office */
+.focus-card{background:#fff;border:2px solid #a8e6d2;border-radius:26px;padding:34px 38px;box-shadow:0 10px 30px rgba(43,181,148,.12);display:grid;grid-template-columns:250px 1fr;gap:32px;align-items:center}
+.date-box{background:linear-gradient(150deg,var(--mint),var(--sky));color:#fff;border-radius:22px;padding:28px 20px;text-align:center}
+.date-box .yr{font-size:18px;font-weight:700;opacity:.92}
+.date-box .dd{font-size:48px;font-weight:800;line-height:1.15;margin:4px 0}
+.date-box .wk{font-size:17px;font-weight:700;background:rgba(255,255,255,.22);display:inline-block;padding:3px 14px;border-radius:99px}
+
+/* quote */
+.quote{margin-top:20px;text-align:center;font-size:25px;font-weight:800;color:var(--mint-d);background:linear-gradient(90deg,var(--mint-l),var(--sky-l));border-radius:20px;padding:15px 24px}
+
+/* honor cards */
+.honor{background:#fff;border:2px solid #f7dfa0;border-radius:22px;padding:24px 26px;box-shadow:0 8px 22px rgba(246,196,83,.14);border-left:8px solid var(--sun)}
+.honor .award{display:inline-block;font-size:15px;font-weight:800;color:#8a6106;background:var(--sun-l);padding:4px 12px;border-radius:99px;margin-bottom:8px}
+.honor h3{font-size:23px;font-weight:800;line-height:1.4;margin-bottom:8px}
+.honor p{font-size:17.5px;line-height:1.6;color:var(--ink2)}
+
+/* controls */
+#progress{position:absolute;left:0;top:0;height:6px;background:linear-gradient(90deg,var(--mint),var(--sky));width:0;transition:width .4s ease;z-index:20}
+#nav{position:absolute;right:30px;bottom:14px;display:flex;gap:8px;z-index:20}
+#nav button{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:#fff;color:var(--mint-d);font-size:18px;cursor:pointer;transition:.2s}
+#nav button:hover{background:var(--mint);color:#fff;border-color:var(--mint)}
+#count{position:absolute;right:136px;bottom:23px;white-space:nowrap;font-size:14px;color:#8aa8a2;z-index:20}
+#hint{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);font-size:13px;color:#7d9a94;opacity:.85}
+@media print{#nav,#hint{display:none}}
+</style>
+</head>
+<body>
+<div id="wrap">
+<div id="stage">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div id="progress"></div>
+
+  <!-- 1 封面 -->
+  <section class="slide cover">
+    <svg class="leafdeco rise" style="--i:3" viewBox="0 0 320 320" aria-hidden="true">
+      <circle cx="160" cy="160" r="140" fill="#dff6ee"/>
+      <circle cx="160" cy="160" r="96" fill="#e1f1fd"/>
+      <path d="M160 250 C160 170 160 130 160 80" stroke="#2bb594" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <path d="M160 190 C110 190 90 150 100 118 C140 120 160 150 160 190Z" fill="#8bd17c"/>
+      <path d="M160 160 C210 160 232 120 222 88 C182 90 160 120 160 160Z" fill="#2bb594"/>
+      <path d="M160 110 C140 100 138 78 160 56 C182 78 180 100 160 110Z" fill="#f6c453"/>
+    </svg>
+    <div class="tag rise" style="--i:0">國立彰化師範大學附屬高級工業職業學校</div>
+    <h1 class="rise" style="--i:1">115 學年度第 2 次<br><em>教務會議</em>重點簡報</h1>
+    <div class="chips rise" style="--i:2">
+      <span class="chip">116 統測自主選考新制</span>
+      <span class="chip">期末與寒假關鍵時程</span>
+      <span class="chip">AI 研習與數位載具</span>
+    </div>
+    <p class="lead rise" style="--i:3;font-size:19px">115 年 12 月 14 日（星期一）14:00–16:00 ｜ 教學暨行政大樓 6 樓會議室</p>
+  </section>
+
+  <!-- 2 議程與各組報告總覽 -->
+  <section class="slide">
+    <div class="eyebrow rise" style="--i:0"><span class="num">📋</span>會議議程與報告總覽</div>
+    <h2 class="rise" style="--i:1">本次無討論議案，<em>聚焦五組宣導重點</em></h2>
+    <div class="cols-64">
+      <div>
+        <div class="steps">
+          <div class="step rise" style="--i:2"><div class="s">議程 1</div><p><b>主席致詞</b>（教務主任）</p></div>
+          <div class="step rise" style="--i:3"><div class="s">議程 2</div><p><b>校長致詞</b>（列席指導）</p></div>
+          <div class="step rise" style="--i:4"><div class="s">議程 3</div><p><b>各組業務報告</b>（教學、註冊、設備、課務、實驗研究組）</p></div>
+          <div class="step rise" style="--i:5"><div class="s">議程 4</div><p><b>臨時動議</b></p></div>
+          <div class="step rise" style="--i:6"><div class="s">議程 5</div><p><b>散會</b></p></div>
+        </div>
+      </div>
+      <div class="card sky rise" style="--i:3">
+        <h3>會議資訊 <span class="code">115-2 次</span></h3>
+        <ul>
+          <li><b>開會時間</b>115 年 12 月 14 日（一）<br>下午 2:00～4:00</li>
+          <li><b>開會地點</b>教學暨行政大樓 6 樓會議室</li>
+          <li><b>出席角色</b>主席：教務主任<br>列席：校長、家長會長</li>
+          <li><b>附件內容</b>附件一：寒假重要行事曆<br>附件二：115-2 行事曆（初稿）</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot"><span>115 學年度第 2 次教務會議｜教務處</span><span></span></div>
+  </section>
+
+  <!-- 3 教學組 1 -->
+  <section class="slide">
+    <div class="eyebrow rise" style="--i:0"><span class="num">01</span>教學組宣導重點（1／2）</div>
+    <h2 class="rise" style="--i:1">重申課輔法規，<em>感謝師長推動重點計畫</em></h2>
+    <div class="cols">
+      <div class="card rise" style="--i:2">
+        <h3>課業輔導實施規範 <span class="code">重要提醒</span></h3>
+        <ul>
+          <li><b>法規依據</b>高級中等學校課業輔導實施要點、學生學習評量辦法、作息時間規劃注意事項。</li>
+          <li><b>嚴格禁止</b>輔導課<strong>嚴禁教授新進度</strong>及<strong>進行成績評量</strong>。</li>
+          <li><b>查核機制</b>學藝股長填寫之「教學日誌」將如實呈現課程內容，請務必配合法規落實教學。</li>
+        </ul>
+      </div>
+      <div class="card leaf rise" style="--i:3">
+        <h3>本學年度持續執行計畫 <span class="code">感謝協助</span></h3>
+        <p style="font-size:16px;color:var(--ink2);margin-top:6px">感謝相關承辦人與參與師長的辛勞：</p>
+        <div class="tags">
+          <span class="sky">高三升科大拔尖</span>
+          <span class="sky">國外校際線上教學</span>
+          <span class="sky">部分領域雙語教學</span>
+          <span class="sky">全英語授課計畫</span>
+          <span class="sky">英語適性教材研發</span>
+          <span class="sun">引進外籍英語教師</span>
+          <span>安全教育重點學校</span>
+          <span>高職優質化輔助方案</span>
+          <span class="leaf">學習扶助方案計畫</span>
+          <span class="leaf">產業特需學習扶助</span>
+          <span>文化資產保存教育</span>
+          <span>戶外教育計畫</span>
+        </div>
+      </div>
+    </div>
+    <div class="note rise" style="--i:4">※ 寒假行事曆請參閱大會資料「附件一」，第 2 學期行事曆（初稿）請參閱「附件二」。</div>
+    <div class="foot"><span>115 學年度第 2 次教務會議｜教學組</span><span></span></div>
+  </section>
+
+  <!-- 4 教學組 2 -->
+  <section class="slide">
+    <div class="eyebrow rise" style="--i:0"><span class="num">01</span>教學組宣導重點（2／2）</div>
+    <h2 class="rise" style="--i:1">模擬考、學習扶助與<em>公開觀課提醒</em></h2>
+    <div class="grid2">
+      <div class="tile mint rise" style="--i:2">
+        <div class="ic">📝</div>
+        <h4>高三第 2 次模擬考（本週）</h4>
+        <p><strong>115 年 12 月 15 日（二）至 16 日（三）</strong><br>請監考老師提前 <strong>5 分鐘</strong>至試務中心領卷，發放時提醒學生核對身分與應考科目。</p>
+      </div>
+      <div class="tile sky rise" style="--i:3">
+        <div class="ic">📚</div>
+        <h4>學習扶助計畫</h4>
+        <p>本學期預計 <strong>116 年 1 月結報</strong>（請備齊簽到表、授課紀錄）。自 115-1 起鐘點費調為<strong>每節 660 元</strong>。<br><span style="color:#a17106;font-size:15px">※ 原 12/4 開課申請期限已過，有意開課者請洽教學組。</span></p>
+      </div>
+      <div class="tile leaf rise" style="--i:4">
+        <div class="ic">👀</div>
+        <h4>公開觀課（TDO 模式）</h4>
+        <p><strong>已完成者：</strong>請於 <strong>116 年 1 月 8 日前</strong>將四項表件擲交國文科行政協辦教師彙整。<br><strong>未完成者：</strong>請務必於第 2 學期完成入班公開觀課。</p>
+      </div>
+      <div class="tile sun rise" style="--i:5">
+        <div class="ic">🌏</div>
+        <h4>赴陸教育交流登錄規定</h4>
+        <p>陸港澳旅遊警示為「橙色」，避免非必要旅行。交流（含線上）須於<strong>活動前 1 個月及結束後 1 個月內</strong>登錄教育部平臺；公告陸方訊息須於 <strong>3 日內</strong>登錄，嚴禁政治宣傳。</p>
+      </div>
+    </div>
+    <div class="foot"><span>115 學年度第 2 次教務會議｜教學組</span><span></span></div>
+  </section>
+
+  <!-- 5 註冊組 1：統測新制 -->
+  <section class="slide">
+    <div class="eyebrow sky rise" style="--i:0"><span class="num">02</span>註冊組重點宣導｜116 學年度重大變革</div>
+    <h2 class="rise" style="--i:1">統測全面改為<em class="sky">「自主選考」</em>與校系自訂採計</h2>
+    <div class="bigrow rise" style="--i:2">
+      <div class="big sky"><div class="n">1～4 科</div><div class="t">甄選入學參採</div><div class="p">全面由校系自訂</div></div>
+      <div class="big"><div class="n">2～5 科</div><div class="t">聯合登記分發採計</div><div class="p">全面由校系自訂</div></div>
+      <div class="big sun"><div class="n">12／3</div><div class="t">各校系採計簡章</div><div class="p">已公告於技專聯合會網站</div></div>
+    </div>
+    <div class="cols">
+      <div class="card rise" style="--i:3">
+        <h3>單群（類）報考規定</h3>
+        <ul>
+          <li><b>選考下限</b>至少選考 <strong>2 科</strong></li>
+          <li><b>必含科目</b>須包含專業科目至少 <strong>1 科</strong></li>
+        </ul>
+      </div>
+      <div class="card sky rise" style="--i:4">
+        <h3>跨群（類）報考規定</h3>
+        <ul>
+          <li><b>選考下限</b>至少選考 <strong>3 科</strong></li>
+          <li><b>必考科目</b>各群「專業科目（二）」為必考</li>
+        </ul>
+      </div>
+    </div>
+    <div class="warn rise" style="--i:5">
+      <span class="badge">資格紅線</span>
+      目標校系採計科目中，若「任 1 科未報考」或「2 科以上 0 分（含缺考）」，將喪失一階篩選或分發資格。請各科與導師提醒學生報考前務必上技專聯合會網站（https://www.jctv.ntut.edu.tw/）確認。
+    </div>
+    <div class="foot"><span>依技專校院招生策略委員會 115.11.24 招策字第 1150000565 號函</span><span></span></div>
+  </section>
+
+  <!-- 6 註冊組 2：例行與招考時程 -->
+  <section class="slide">
+    <div class="eyebrow sky rise" style="--i:0"><span class="num">02</span>註冊組宣導重點（2／2）</div>
+    <h2 class="rise" style="--i:1">例行學籍提醒與<em class="sky">下學期四大招考日期</em></h2>
+    <div class="three" style="margin-bottom:20px">
+      <div class="tile mint rise" style="--i:2">
+        <div class="ic">🧭</div>
+        <h4>中途離校系統通報</h4>
+        <p>班上若有長期缺曠課或休學學生，請導師至註冊組通報並定期追蹤輔導穩定就學。</p>
+      </div>
+      <div class="tile sky rise" style="--i:3">
+        <div class="ic">🗂️</div>
+        <h4>學習歷程與成績</h4>
+        <p>學期成績繳交：<strong>1/22</strong><br>學生上傳截止：<strong>2/4</strong><br>教師認證截止：<strong>2/12</strong></p>
+      </div>
+      <div class="tile leaf rise" style="--i:4">
+        <div class="ic">✅</div>
+        <h4>116 特招簡章審查</h4>
+        <p>116 特招簡章及術科測驗內容審查表，審查結果為<strong>通過</strong>。</p>
+      </div>
+    </div>
+    <div class="four">
+      <div class="big sky rise" style="--i:5"><div class="n" style="font-size:32px">3/6（六）</div><div class="t">職科暨運績生<br>家長說明會</div><div class="p">請各職科先行安排</div></div>
+      <div class="big coral rise" style="--i:6"><div class="n" style="font-size:32px">4/10（六）</div><div class="t">特色招生<br>術科測驗</div><div class="p">各處室勿排活動／行政大樓考場</div></div>
+      <div class="big rise" style="--i:7"><div class="n" style="font-size:32px">4/24–25</div><div class="t">四技二專<br>統一入學測驗</div><div class="p">116 學年度</div></div>
+      <div class="big sun rise" style="--i:8"><div class="n" style="font-size:32px">5/15–16</div><div class="t">國中教育會考<br>考試日期</div><div class="p">116 學年度（5/14 場佈）</div></div>
+    </div>
+    <div class="foot"><span>115 學年度第 2 次教務會議｜註冊組</span><span></span></div>
+  </section>
+
+  <!-- 7 設備組 -->
+  <section class="slide">
+    <div class="eyebrow leaf rise" style="--i:0"><span class="num">03</span>設備組宣導重點</div>
+    <h2 class="rise" style="--i:1">AI 人才方舟研習 <em>100% 達標</em>與載具整備</h2>
+    <div class="cols-64">
+      <div class="card rise" style="--i:2">
+        <h3>AI 人才方舟計畫 <span class="code">政策任務</span></h3>
+        <ul>
+          <li><b>達成目標</b>本校 115 學年度全校教師研習達成率須達 <strong>100%</strong>。</li>
+          <li><b>補訓方式</b>尚未完成 A1、A2、A3、B5-1 研習者，請至教育部磨課師平臺（MOOCs）線上自學（各 3 小時）。</li>
+          <li><b>憑證繳交</b>完訓並通過測驗後下載「研習通過證書」，填報表單請見校內公告／群組。</li>
+        </ul>
+        <div class="note" style="margin-top:12px;font-size:15.5px">※ 原訂回傳期限為 115/11/30，尚未補訓／補傳的師長請儘速完成並聯繫設備組。</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="tile sky rise" style="--i:3">
+          <h4>💻 數位學習載具擴充</h4>
+          <p>爭取數位學習實施計畫經費，將購置 <strong>iPad 910 台</strong>及<strong>充電車 26 台</strong>，預計 <strong>116 年 1 月 31 日</strong>前完成。</p>
+        </div>
+        <div class="tile leaf rise" style="--i:4">
+          <h4>🏫 特別教室與載具運用</h4>
+          <p>多功能教室備有載具供增廣／補救教學利用。使用特別教室請親自借還鑰匙、禁止飲食、課後復原桌椅，異常請即時通知。</p>
+        </div>
+        <div class="tile sun rise" style="--i:5">
+          <h4>⏱ 設備借用規範</h4>
+          <p>借用設備請勿超過 <strong>2 週</strong>；到期請攜回設備組歸還，後續有需求再行借出。</p>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>115 學年度第 2 次教務會議｜設備組</span><span></span></div>
+  </section>
+
+  <!-- 8 課務組 -->
+  <section class="slide" style="display:flex;flex-direction:column;justify-content:center">
+    <div class="eyebrow sun rise" style="--i:0;align-self:flex-start"><span class="num">04</span>課務組宣導重點</div>
+    <h2 class="rise" style="--i:1">115-1 重修課程<em class="sun">期末登錄與繳件</em></h2>
+    <div class="focus-card rise" style="--i:2">
+      <div class="date-box">
+        <div class="yr">民國 116 年</div>
+        <div class="dd">1 / 27</div>
+        <div class="wk">星期三前完成</div>
+      </div>
+      <div>
+        <div class="steps" style="gap:16px">
+          <div class="step"><div class="s">步驟 1</div><p>請重修授課教師於系統完成<strong>成績登錄</strong>。</p></div>
+          <div class="step"><div class="s">步驟 2</div><p>將<strong>教室日誌</strong>繳回教務處註冊組承辦人員處。</p></div>
+        </div>
+        <p style="font-size:17px;color:var(--ink2);margin-top:16px">※ 同時亦為第 1 學期補考名單公布日，請留意期末時程。</p>
+      </div>
+    </div>
+    <div class="foot"><span>115 學年度第 2 次教務會議｜課務組</span><span></span></div>
+  </section>
+
+  <!-- 9 實驗研究組 -->
+  <section class="slide">
+    <div class="eyebrow coral rise" style="--i:0"><span class="num">05</span>實驗研究組宣導重點</div>
+    <h2 class="rise" style="--i:1">恭喜師生於<em class="sun">全國英語競賽</em>大放異彩</h2>
+    <div class="cols" style="margin-bottom:20px">
+      <div class="honor rise" style="--i:2">
+        <span class="award">🏆 榮獲優勝</span>
+        <h3>115 學年度全國技術型高中<br>學生職場英語演講比賽</h3>
+        <p>獲獎學生：<strong>電機二忠　王○棠</strong><br>指導教師：欉○慈老師</p>
+      </div>
+      <div class="honor rise" style="--i:3">
+        <span class="award">🥇 評審團獎</span>
+        <h3>全國高職英語<br>思辨簡報比賽</h3>
+        <p>獲獎學生：<strong>電機二忠　王○棠、劉○睿</strong><br>　　　　　<strong>電機一孝　蕭○霆</strong><br>指導教師：欉○慈老師</p>
+      </div>
+    </div>
+    <div class="tile mint rise" style="--i:4;display:flex;align-items:center;gap:18px;padding:22px 28px">
+      <div style="font-size:38px">🎤</div>
+      <div>
+        <h4 style="margin:0 0 4px">115 學年度第 1 學期語文演說朗讀競賽</h4>
+        <p>已於 <strong>12 月 11 日</strong>圓滿辦理完畢，感謝國文科師長協助擔任評審委員！</p>
+      </div>
+    </div>
+    <div class="foot"><span>※ 公開網頁依規定遮蔽師生姓名中間字元</span><span></span></div>
+  </section>
+
+  <!-- 10 寒假與期末關鍵時程軸 -->
+  <section class="slide">
+    <div class="eyebrow rise" style="--i:0"><span class="num">📅</span>跨組整合｜12 月～2 月關鍵時程</div>
+    <h2 class="rise" style="--i:1">期末與寒假<em>十大重要節點</em></h2>
+    <div class="tl rise" style="--i:2">
+      <div class="tl-item coral"><div class="dt">12/15–16</div><div class="lb">高三第 2 次模擬考（提前 5 分領卷）</div><span class="who">教學組</span></div>
+      <div class="tl-item leaf"><div class="dt">1/8（五）</div><div class="lb">公開觀課 TDO 已完成者交表件</div><span class="who">教學組</span></div>
+      <div class="tl-item coral"><div class="dt">1/15,18,19</div><div class="lb">第 1 學期期末考（第八節停課）</div><span class="who">附件一</span></div>
+      <div class="tl-item"><div class="dt">1/20（三）</div><div class="lb">休業式暨校務會議</div><span class="who">教學組</span></div>
+      <div class="tl-item sky"><div class="dt">1/22（五）</div><div class="lb">第 1 學期成績繳交截止日</div><span class="who">註冊組</span></div>
+    </div>
+    <div class="tl rise" style="--i:3">
+      <div class="tl-item sun"><div class="dt">1/27（三）</div><div class="lb">重修成績／教室日誌截止、公布補考名單</div><span class="who">課務／註冊</span></div>
+      <div class="tl-item coral"><div class="dt">1/29（五）</div><div class="lb">第 1 學期補考</div><span class="who">教學組</span></div>
+      <div class="tl-item sky"><div class="dt">2/4（四）</div><div class="lb">學生學習歷程上傳截止（春節 2/4–10）</div><span class="who">註冊組</span></div>
+      <div class="tl-item"><div class="dt">2/11（四）</div><div class="lb">第 2 學期開學正式上課</div><span class="who">教學組</span></div>
+      <div class="tl-item leaf"><div class="dt">2/12（五）</div><div class="lb">教師學習歷程認證截止（2/15 課輔開始）</div><span class="who">註冊／附件</span></div>
+    </div>
+    <div class="note rise" style="--i:4">※ 寒假期間為 <strong>116/1/21～2/10</strong>；另設備組數位載具採購案預計 <strong>1/31</strong> 前完成。</div>
+    <div class="foot"><span>整合自各組報告及附件一寒假行事曆</span><span></span></div>
+  </section>
+
+  <!-- 11 115-2 重點行事曆 -->
+  <section class="slide">
+    <div class="eyebrow sky rise" style="--i:0"><span class="num">🗓️</span>附件二摘要｜115 學年度第二學期行事曆（初稿）</div>
+    <h2 class="rise" style="--i:1">下學期各月<em>重點行事一覽</em></h2>
+    <div class="months">
+      <div class="mo m2 rise" style="--i:2">
+        <h4>116 年 2 月<small>第 1–3 週</small></h4>
+        <ul>
+          <li><b>2/11–12</b> 第 3 次教學研究會</li>
+          <li><b>2/15</b> 第八節課業輔導開始</li>
+          <li><b>2/19</b> 公佈補考成績</li>
+          <li><b>2/22–23</b> 高三升科大第 3 次模擬考</li>
+          <li><b>2/23</b> 公告重修課程申請資訊</li>
+        </ul>
+      </div>
+      <div class="mo m3 rise" style="--i:3">
+        <h4>116 年 3 月<small>第 4–8 週</small></h4>
+        <ul>
+          <li><b>3/1</b> 和平紀念日補假</li>
+          <li><b>3/6（六）</b> 職科暨運績生家長說明會</li>
+          <li><b>3/16–17</b> 高三升科大第 4 次模擬考</li>
+          <li><b>3/24–25</b> 第一次期中考試</li>
+        </ul>
+      </div>
+      <div class="mo m4 rise" style="--i:4">
+        <h4>116 年 4 月<small>第 8–12 週</small></h4>
+        <ul>
+          <li><b>4/1–2</b> 高三升科大第 5 次模擬考</li>
+          <li class="hi"><b>4/10（六）</b> 特色招生術科測驗</li>
+          <li><b>4/22</b> 高三課輔結束｜<b>4/23</b> 英語學藝（暫）</li>
+          <li class="hi"><b>4/24–25</b> 四技二專統一入學測驗</li>
+          <li><b>4/26–28</b> 高三期末考｜<b>4/30</b> 補假</li>
+        </ul>
+      </div>
+      <div class="mo m5 rise" style="--i:5">
+        <h4>116 年 5 月<small>第 13–17 週</small></h4>
+        <ul>
+          <li><b>5/3–5</b> 第 4 次教學研究會</li>
+          <li><b>5/7</b> 高三學習歷程上傳截止｜<b>5/10</b> 補考</li>
+          <li><b>5/11–13</b> 高一二第二次期中考試</li>
+          <li class="hi"><b>5/15–16</b> 國中教育會考（5/14 場佈）</li>
+          <li><b>5/17</b> 第 3 次教務會議｜<b>5/22</b> 運績單招</li>
+        </ul>
+      </div>
+      <div class="mo m6 rise" style="--i:6">
+        <h4>116 年 6 月<small>第 18–21 週</small></h4>
+        <ul>
+          <li><b>6/9</b> 端午節（放假一日）</li>
+          <li><b>6/25、28、29</b> 高一、二期末考試</li>
+          <li><b>6/30</b> 第二學期休業式</li>
+        </ul>
+      </div>
+      <div class="mo m2 rise" style="--i:7">
+        <h4>116 年 7 月<small>暑假</small></h4>
+        <ul>
+          <li><b>7/1</b> 暑假開始｜<b>7/8</b> 新生報到</li>
+          <li><b>7/6</b> 公佈高一二補考名單（暫定）</li>
+          <li><b>7/9</b> 第 2 學期補考（暫定）</li>
+          <li><b>7/14</b> 高一二學習歷程上傳截止（暫定）</li>
+          <li><b>7/19–8/6</b> 暑期課業輔導（暫定）</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot"><span>※ 本表為初稿，暫定項目及細節請以學校後續正式公告為準。</span><span></span></div>
+  </section>
+
+  <!-- 12 結語 -->
+  <section class="slide" style="display:flex;flex-direction:column;justify-content:center">
+    <div class="eyebrow rise" style="--i:0;align-self:flex-start"><span class="num">🌱</span>會後行動提醒</div>
+    <h2 class="rise" style="--i:1">感謝各組與師長協力，<em>三項重點帶回班級與各科</em></h2>
+    <div class="three">
+      <div class="tile mint rise" style="--i:2">
+        <div class="ic">👨‍🏫</div>
+        <h4>全體任課教師</h4>
+        <p>落實課輔規範、完成 AI 人才方舟研習（100% 目標），並留意 1/8 觀課繳件、1/22 成績與 1/27 重修日誌截止日。</p>
+      </div>
+      <div class="tile sky rise" style="--i:3">
+        <div class="ic">🎓</div>
+        <h4>導師與高三教師</h4>
+        <p>強化宣導 116 統測「自主選考」採計與失格門檻，提醒學生報考前務必核對目標校系科目，並留意中途離校通報。</p>
+      </div>
+      <div class="tile sun rise" style="--i:4">
+        <div class="ic">🏛️</div>
+        <h4>各處室與各科</h4>
+        <p>提前規劃 3/6 職科暨運績生家長說明會；<strong>4/10（六）特招術科測驗當日勿排活動</strong>（行政大樓作為考場）。</p>
+      </div>
+    </div>
+    <div class="quote rise" style="--i:5">提前規劃、精準配合——讓教學與試務穩健前行。</div>
+    <div class="foot"><span>國立彰化師大附工　教務處｜115 年 12 月 14 日</span><span></span></div>
+  </section>
+
+  <div id="count"></div>
+  <div id="nav"><button id="prev" aria-label="上一頁">◀</button><button id="next" aria-label="下一頁">▶</button></div>
+</div>
+</div>
+<div id="hint">← → 或空白鍵換頁　F 全螢幕　Home／End 回首頁／末頁</div>
+
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide')),cur=0;
+  var stage=document.getElementById('stage'),prog=document.getElementById('progress'),cnt=document.getElementById('count');
+  function fit(){var s=Math.min(innerWidth/1280,(innerHeight-24)/720);stage.style.transform='scale('+s+')';}
+  addEventListener('resize',fit);fit();
+  function show(n){
+    n=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach(function(s,i){s.classList.toggle('active',i===n);s.classList.toggle('past',i<n);});
+    cur=n;prog.style.width=((n+1)/slides.length*100)+'%';cnt.textContent=(n+1)+' / '+slides.length;
+    location.hash=n+1;
+  }
+  function next(){show(cur+1)}function prev(){show(cur-1)}
+  document.getElementById('next').onclick=next;document.getElementById('prev').onclick=prev;
+  addEventListener('keydown',function(e){
+    if(['ArrowRight','ArrowDown','PageDown',' '].indexOf(e.key)>-1){e.preventDefault();next();}
+    else if(['ArrowLeft','ArrowUp','PageUp'].indexOf(e.key)>-1){e.preventDefault();prev();}
+    else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);
+    else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
+  });
+  var x0=null;addEventListener('touchstart',function(e){x0=e.touches[0].clientX});
+  addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)(d<0?next:prev)();x0=null;});
+  var h=parseInt(location.hash.slice(1),10);show(isNaN(h)?0:h-1);
+})();
+</script>
+</body>
+</html>
