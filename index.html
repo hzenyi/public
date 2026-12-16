@@ -60,8 +60,8 @@
     font-size: .95rem; animation: rise .9s ease both;
   }
   h1 {
-    margin: 1.2rem 0 .4rem; font-family: var(--serif); font-weight: 900; line-height: 1.15;
-    font-size: clamp(3.4rem, 11vw, 8rem); letter-spacing: .06em;
+    margin: 1.2rem 0 .4rem; font-family: var(--serif); font-weight: 900; line-height: 1.18;
+    font-size: clamp(2.3rem, 5.8vw, 4.2rem); letter-spacing: .05em;
     background: linear-gradient(100deg, var(--green-deep), var(--blue) 55%, var(--green));
     background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent;
     animation: rise 1s .15s ease both, shine 8s linear infinite;
@@ -101,11 +101,13 @@
   .tab-btn.active .tab-count { background: rgba(255,255,255,.24); color: #fff; }
   .tab-panel[hidden] { display: none; }
   .card.teaching::before { background: linear-gradient(180deg, var(--blue), var(--sun)); }
+  .card.workshop::before { background: linear-gradient(180deg, var(--sun), var(--pink)); }
   .card .badge-tag {
     display: inline-block; align-self: flex-start; font-size: .85rem; font-weight: 700;
     padding: .15rem .7rem; border-radius: 99px; background: rgba(74,168,224,.14); color: #1d6ea8;
     letter-spacing: .04em;
   }
+  .card.workshop .badge-tag { background: rgba(255,212,94,.28); color: #8a6106; }
   .grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); }
   .card {
     position: relative; display: flex; flex-direction: column; gap: .6rem; padding: 1.8rem 1.8rem 1.6rem;
@@ -159,10 +161,13 @@
     <h2 class="sec">頁面分類</h2>
     <div class="tabs" role="tablist" aria-label="頁面分類頁籤">
       <button type="button" class="tab-btn active" role="tab" id="tab-general" aria-selected="true" aria-controls="panel-general" data-tab="general">
-        一般與行政 <span class="tab-count">6</span>
+        一般與行政 <span class="tab-count">4</span>
       </button>
       <button type="button" class="tab-btn" role="tab" id="tab-teaching" aria-selected="false" aria-controls="panel-teaching" data-tab="teaching">
         教學 <span class="tab-count">2</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-workshop" aria-selected="false" aria-controls="panel-workshop" data-tab="workshop">
+        研習 <span class="tab-count">2</span>
       </button>
     </div>
 
@@ -171,9 +176,7 @@
       <a class="card reveal" href="2026121201/"><span class="date">2026.12.12 · 第1份</span><h3>115 學年度第 2 次教務會議｜教務處工作報告</h3><span class="go">開啟 <i>→</i></span></a>
       <a class="card reveal" href="2026121001/"><span class="date">2026.12.10 · 第1份</span><h3>彰化區116學年度免試入學、技優甄審簡章訂購</h3><span class="go">開啟 <i>→</i></span></a>
       <a class="card reveal" href="2026120801/"><span class="date">2026.12.08 · 第1份</span><h3>116 學年度四技二專考招重大變革｜動態簡報</h3><span class="go">開啟 <i>→</i></span></a>
-      <a class="card reveal" href="2026120201/"><span class="date">2026.12.02 · 第1份</span><h3>AI + 第二大腦：架構、PARA、行事曆 MCP 與對話建技能</h3><span class="go">開啟 <i>→</i></span></a>
       <a class="card reveal" href="2026100303/"><span class="date">2026.10.03 · 第3份</span><h3>技優甄審懶人包</h3><span class="go">開啟 <i>→</i></span></a>
-      <a class="card reveal" href="2026100302/"><span class="date">2026.10.03 · 第2份</span><h3>小正（第二大腦）使用說明書</h3><span class="go">開啟 <i>→</i></span></a>
       </div>
     </div>
 
@@ -181,6 +184,13 @@
       <div class="grid">
       <a class="card teaching reveal" href="protocol-classroom/"><span class="badge-tag">教學</span><span class="date">固定課程專區</span><h3>通訊協定小教室</h3><span class="go">開啟 <i>→</i></span></a>
       <a class="card teaching reveal" href="db-lab/"><span class="badge-tag">教學</span><span class="date">固定課程專區</span><h3>資料庫實習｜課程教材總覽</h3><span class="go">開啟 <i>→</i></span></a>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="panel-workshop" role="tabpanel" aria-labelledby="tab-workshop" hidden>
+      <div class="grid">
+      <a class="card workshop reveal" href="2026120201/"><span class="badge-tag">研習</span><span class="date">2026.12.02 · 第1份</span><h3>AI + 第二大腦：架構、PARA、行事曆 MCP 與對話建技能</h3><span class="go">開啟 <i>→</i></span></a>
+      <a class="card workshop reveal" href="2026100302/"><span class="badge-tag">研習</span><span class="date">2026.10.03 · 第2份</span><h3>小正（第二大腦）使用說明書</h3><span class="go">開啟 <i>→</i></span></a>
       </div>
     </div>
   </section>
@@ -221,11 +231,12 @@
   } else {
     items.forEach(function (el) { el.classList.add("in"); });
   }
-  /* 頁籤切換（支援 #teaching 書籤） */
+  /* 頁籤切換（支援 #teaching、#workshop 書籤） */
   var tabBtns = document.querySelectorAll(".tab-btn");
   var panels = {
     general: document.getElementById("panel-general"),
-    teaching: document.getElementById("panel-teaching")
+    teaching: document.getElementById("panel-teaching"),
+    workshop: document.getElementById("panel-workshop")
   };
   function switchTab(name, updateHash) {
     if (!panels[name]) name = "general";
@@ -242,7 +253,7 @@
       }
     });
     if (updateHash && history.replaceState) {
-      history.replaceState(null, "", name === "teaching" ? "#teaching" : "#pages");
+      history.replaceState(null, "", name === "general" ? "#pages" : ("#" + name));
     }
   }
   tabBtns.forEach(function (btn) {
@@ -250,6 +261,8 @@
   });
   if (location.hash === "#teaching") {
     switchTab("teaching", false);
+  } else if (location.hash === "#workshop") {
+    switchTab("workshop", false);
   }
 })();
 </script>
