@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CH340C 資料手冊研讀與 Arduino 最小系統搭建｜Gemini Notebook 圖文教學</title>
+  <style>
+    :root {
+      --bg: #e9f6f2;
+      --surface: #ffffff;
+      --surface-soft: #f3faf8;
+      --ink: #1f3d3a;
+      --ink2: #4b6a66;
+      --mint: #2bb594;
+      --mint-d: #1b8f74;
+      --mint-l: #dff6ee;
+      --sky: #3b9de0;
+      --sky-d: #1d6ea8;
+      --sky-l: #e1f1fd;
+      --leaf: #66b355;
+      --leaf-d: #3b742e;
+      --leaf-l: #eaf8e4;
+      --sun: #f6c453;
+      --sun-d: #8a6106;
+      --sun-l: #fff4d6;
+      --coral: #ff8a7a;
+      --coral-d: #b4443a;
+      --coral-l: #ffe9e5;
+      --line: #d6ebe5;
+      --code-bg: #162b29;
+      --code-ink: #e8f7f3;
+      --shadow-sm: 0 8px 22px rgba(43, 181, 148, 0.08);
+      --shadow-md: 0 14px 36px rgba(43, 181, 148, 0.14);
+      --radius: 22px;
+      --radius-sm: 14px;
+      --max-w: 1120px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+
+    body {
+      min-height: 100vh;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", sans-serif;
+      color: var(--ink);
+      background: linear-gradient(135deg, #e8f7f1 0%, #effaf7 45%, #e6f2fc 100%);
+      line-height: 1.75;
+      font-size: 16px;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Decorative background blobs */
+    .bg-blobs {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(52px);
+      opacity: 0.48;
+      animation: drift 16s ease-in-out infinite;
+    }
+    .b1 { width: 420px; height: 420px; background: #bdeedd; left: -120px; top: -100px; }
+    .b2 { width: 380px; height: 380px; background: #c9e6fb; right: -100px; bottom: -100px; animation-delay: -6s; }
+    .b3 { width: 250px; height: 250px; background: #fbeaa8; right: 14%; top: 18%; animation-delay: -10s; opacity: 0.35; }
+    @keyframes drift {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(22px, 14px); }
+    }
+
+    /* Reading progress */
+    .read-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 5px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--mint), var(--sky));
+      z-index: 1200;
+      transition: width 0.08s linear;
+    }
+
+    /* Sticky nav */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(248, 253, 251, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--line);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 15.5px;
+    }
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--mint), var(--sky));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      box-shadow: 0 4px 12px rgba(43, 181, 148, 0.25);
+    }
+    .nav-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--mint-d);
+      background: var(--mint-l);
+      border: 1.5px solid #a8e6d2;
+      padding: 4px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .nav-back:hover { background: #c8f0e2; transform: translateY(-1px); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink2);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      background: var(--mint-l);
+      color: var(--mint-d);
+    }
+
+    /* Main container */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    /* Hero */
+    .hero {
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid var(--line);
+      border-radius: 28px;
+      padding: 40px 38px 34px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(59, 157, 224, 0.14) 0%, rgba(43, 181, 148, 0.04) 70%, transparent 100%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--sky-d);
+      background: var(--sky-l);
+      border: 1.5px solid #bce0fa;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+      line-height: 1.28;
+      font-weight: 900;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+    .hero h1 span {
+      background: linear-gradient(120deg, var(--mint-d), var(--sky-d));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-desc {
+      color: var(--ink2);
+      font-size: 1.05rem;
+      max-width: 780px;
+      margin-bottom: 22px;
+    }
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Roadmap strip */
+    .roadmap {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+    .road-step {
+      text-decoration: none;
+      background: var(--surface);
+      border: 2px solid var(--line);
+      border-radius: 18px;
+      padding: 16px 14px;
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .road-step:hover {
+      transform: translateY(-3px);
+      border-color: var(--mint);
+      box-shadow: var(--shadow-md);
+    }
+    .road-num {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--mint-d);
+      background: var(--mint-l);
+      width: fit-content;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+    .road-title { font-size: 14.5px; font-weight: 800; line-height: 1.35; }
+    .road-sub { font-size: 12.5px; color: var(--ink2); line-height: 1.45; }
+
+    /* Section Card */
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--line);
+      border-radius: var(--radius);
+      padding: 32px 32px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 28px;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 72px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--mint), var(--sky));
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      box-shadow: 0 4px 12px rgba(43, 181, 148, 0.25);
+    }
+    .card-header h2 {
+      font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+    .card p { margin-bottom: 14px; color: var(--ink); }
+    .card p:last-child { margin-bottom: 0; }
+    .card h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 22px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card h3::before {
+      content: "";
+      width: 6px;
+      height: 18px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, var(--mint), var(--sky));
+      display: inline-block;
+    }
+
+    /* Info Grid */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin: 18px 0;
+    }
+    .info-box {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+    }
+    .info-box .label {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--mint-d);
+      margin-bottom: 4px;
+    }
+    .info-box .val {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .info-box .note {
+      font-size: 13px;
+      color: var(--ink2);
+      margin-top: 4px;
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: var(--radius-sm);
+      padding: 16px 20px;
+      margin: 18px 0;
+      border-left: 5px solid var(--mint);
+      background: var(--mint-l);
+      font-size: 14.8px;
+    }
+    .callout strong { color: var(--ink); }
+    .callout.warn {
+      border-left-color: var(--sun);
+      background: var(--sun-l);
+      color: #5c4004;
+    }
+    .callout.warn strong { color: var(--sun-d); }
+    .callout.info {
+      border-left-color: var(--sky);
+      background: var(--sky-l);
+      color: #164b73;
+    }
+    .callout.info strong { color: var(--sky-d); }
+    .callout.danger {
+      border-left-color: var(--coral);
+      background: var(--coral-l);
+      color: #7d2820;
+    }
+    .callout.danger strong { color: var(--coral-d); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 14.5px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--mint), var(--sky));
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(43, 181, 148, 0.28);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(43, 181, 148, 0.34); }
+    .btn-outline {
+      background: #fff;
+      color: var(--sky-d);
+      border: 2px solid #9fd0f5;
+    }
+    .btn-outline:hover { background: var(--sky-l); transform: translateY(-1px); }
+
+    /* Ordered list */
+    .step-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 14px 0 18px;
+      counter-reset: item;
+    }
+    .step-list li {
+      counter-increment: item;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 16px;
+    }
+    .step-list li::before {
+      content: counter(item);
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--mint);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      margin-top: 2px;
+    }
+
+    /* Figures / Screenshots */
+    figure.shot {
+      margin: 18px 0 22px;
+      background: #f8fcfb;
+      border: 2px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    figure.shot img {
+      display: block;
+      width: 100%;
+      height: auto;
+      cursor: zoom-in;
+      transition: transform 0.2s ease;
+    }
+    figure.shot img:hover { transform: scale(1.008); }
+    figure.shot figcaption {
+      padding: 12px 18px;
+      font-size: 13.5px;
+      color: var(--ink2);
+      background: #fff;
+      border-top: 1.5px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .shot-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--mint-d);
+      background: var(--mint-l);
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-right: 6px;
+    }
+    .zoom-hint {
+      font-size: 12px;
+      color: var(--sky-d);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Two-column gallery */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin: 16px 0;
+    }
+    .method-card {
+      background: var(--surface-soft);
+      border: 2px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+    }
+    .method-card.recommended {
+      background: linear-gradient(180deg, #f0fbf7 0%, #ffffff 100%);
+      border-color: #8ee0c5;
+    }
+    .method-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .method-badge.a { background: var(--mint); color: #fff; }
+    .method-badge.b { background: var(--sky-l); color: var(--sky-d); border: 1px solid #a8d5f7; }
+    .method-card h4 { font-size: 1.05rem; margin-bottom: 8px; }
+    .method-card ul { padding-left: 20px; color: var(--ink2); font-size: 14.5px; }
+    .method-card li { margin-bottom: 6px; }
+
+    /* Prompt Box */
+    .prompt-block {
+      margin: 22px 0;
+      border: 2px solid #96dec7;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+    .prompt-head {
+      background: linear-gradient(90deg, #dff6ee 0%, #e4f2fd 100%);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-bottom: 1.5px solid var(--line);
+    }
+    .prompt-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .prompt-num {
+      font-size: 12px;
+      font-weight: 800;
+      color: #fff;
+      background: var(--mint-d);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .prompt-num.bonus { background: var(--sky-d); }
+    .prompt-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      color: var(--mint-d);
+      border: 2px solid var(--mint);
+      border-radius: 10px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .copy-btn:hover { background: var(--mint); color: #fff; }
+    .copy-btn.copied {
+      background: var(--leaf);
+      border-color: var(--leaf);
+      color: #fff;
+    }
+    .prompt-body {
+      padding: 18px 20px;
+      background: var(--code-bg);
+      color: var(--code-ink);
+      font-family: "Noto Sans TC", "Microsoft JhengHei", monospace;
+      font-size: 14.8px;
+      line-height: 1.75;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .prompt-note {
+      padding: 12px 18px;
+      font-size: 13.8px;
+      color: var(--ink2);
+      background: #f7fcfa;
+      border-top: 1.5px solid var(--line);
+    }
+    .prompt-shot-wrap {
+      padding: 14px 18px 18px;
+      background: #ffffff;
+      border-top: 1.5px dashed var(--line);
+    }
+    .prompt-shot-wrap figure.shot { margin: 0; }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0;
+      border-radius: 14px;
+      border: 1.5px solid var(--line);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+      background: #fff;
+    }
+    th {
+      background: linear-gradient(90deg, #dff6ee, #e2f2fc);
+      color: var(--ink);
+      font-weight: 800;
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 2px solid var(--line);
+      white-space: nowrap;
+    }
+    td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #e7f3ef;
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #f8fcfb; }
+    code {
+      font-family: "Consolas", "Monaco", "Courier New", monospace;
+      font-size: 0.92em;
+      background: #eaf5f2;
+      color: #165e4d;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    /* SVG Diagram box */
+    .diagram-box {
+      background: #fcfffe;
+      border: 2px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      margin: 18px 0;
+      overflow-x: auto;
+    }
+    .diagram-box svg {
+      display: block;
+      width: 100%;
+      min-width: 720px;
+      height: auto;
+      margin: 0 auto;
+    }
+    .diagram-caption {
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--ink2);
+      margin-top: 10px;
+    }
+
+    /* Interactive Checklist */
+    .check-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .check-progress {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--mint-d);
+      background: var(--mint-l);
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1.5px solid #9ce2cb;
+    }
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .check-item:hover { border-color: var(--mint); }
+    .check-item.done {
+      background: var(--leaf-l);
+      border-color: #9dd590;
+    }
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--mint-d);
+      margin-top: 3px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .check-text strong { display: block; font-size: 15px; color: var(--ink); }
+    .check-text span { font-size: 13.8px; color: var(--ink2); }
+    .check-item.done .check-text strong { color: var(--leaf-d); }
+    .reset-btn {
+      margin-top: 12px;
+      background: transparent;
+      border: 1.5px solid var(--line);
+      color: var(--ink2);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .reset-btn:hover { background: var(--surface-soft); color: var(--ink); }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      color: var(--ink2);
+      font-size: 13.5px;
+      padding: 20px 10px 8px;
+      border-top: 2px solid var(--line);
+      margin-top: 16px;
+    }
+    footer a { color: var(--sky-d); font-weight: 700; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 32, 30, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 90vh;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+      background: #fff;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .roadmap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .two-col { grid-template-columns: 1fr; }
+      .hero { padding: 28px 22px; }
+      .card { padding: 24px 20px; }
+    }
+    @media (max-width: 560px) {
+      .roadmap { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-blobs" aria-hidden="true">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+  </div>
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="top-nav">
+    <div class="nav-inner">
+      <div class="brand-group">
+        <a href="#top" class="brand">
+          <span class="brand-badge">CH</span>
+          <span>CH340C × Gemini Notebook</span>
+        </a>
+        <a href="../#teaching" class="nav-back">← 回教學總覽</a>
+      </div>
+      <nav class="nav-links" aria-label="章節導覽">
+        <a href="#step1">1. 下載手冊</a>
+        <a href="#step2">2. 建立記事本</a>
+        <a href="#step3">3. 匯入來源</a>
+        <a href="#step4">4. 提示詞庫</a>
+        <a href="#step5">5. 最小系統接線</a>
+        <a href="#checklist">自我檢查</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-eyebrow">⚡ 嵌入式硬體實作 × AI 輔助閱讀資料手冊</div>
+      <h1>使用 <span>Gemini Notebook</span> 研讀 CH340C 資料手冊<br>與搭建 Arduino 最小系統</h1>
+      <p class="hero-desc">
+        面對動輒數十頁的英文晶片 Datasheet，直接交給有「來源依據（Grounding）」的 Gemini Notebook，能快速整理接腳定義、電源去耦與除錯清單，再銜接 ATmega328P（Arduino Uno 相容）最小系統搭建。
+      </p>
+      <div class="meta-pills">
+        <span class="meta-pill">⏱ 預估時間：35–45 分鐘</span>
+        <span class="meta-pill">🧰 工具：Google 帳號、Gemini Notebook</span>
+        <span class="meta-pill">📄 主角晶片：WCH CH340C（SOP-16）</span>
+        <span class="meta-pill">🔌 目標電路：ATmega328P 最小系統</span>
+      </div>
+    </section>
+
+    <!-- 5-Step Roadmap -->
+    <nav class="roadmap" aria-label="學習路線圖">
+      <a class="road-step" href="#step1">
+        <span class="road-num">STEP 1</span>
+        <span class="road-title">下載官方資料手冊</span>
+        <span class="road-sub">取得 WCH 原廠 CH340DS1.PDF，認清 CH340C 特色</span>
+      </a>
+      <a class="road-step" href="#step2">
+        <span class="road-num">STEP 2</span>
+        <span class="road-title">建立專屬記事本</span>
+        <span class="road-sub">登入 Gemini Notebook 並命名專案記事本</span>
+      </a>
+      <a class="road-step" href="#step3">
+        <span class="road-num">STEP 3</span>
+        <span class="road-title">匯入來源與檢核缺口</span>
+        <span class="road-sub">上傳 PDF 或用 Fast Research 匯入公開文件</span>
+      </a>
+      <a class="road-step" href="#step4">
+        <span class="road-num">STEP 4</span>
+        <span class="road-title">套用 4 組教學提示詞</span>
+        <span class="road-sub">一鍵複製提問，萃取腳位、復位電路與 BOM</span>
+      </a>
+      <a class="road-step" href="#step5">
+        <span class="road-num">STEP 5</span>
+        <span class="road-title">最小系統接線與除錯</span>
+        <span class="road-sub">對照接線圖實作，逐項完成 8 項檢查表</span>
+      </a>
+    </nav>
+
+    <!-- STEP 1 -->
+    <section class="card" id="step1">
+      <div class="card-header">
+        <span class="step-badge">STEP 1</span>
+        <h2>下載官方 CH340C 資料手冊（CH340DS1.PDF）</h2>
+      </div>
+      <p>
+        CH340C 由南京沁恆微電子（WCH）製造，屬於 USB 轉 UART 序列埠晶片。開始使用 AI 之前，建議先取得<strong>原廠最新資料手冊</strong>，確保後續所有接腳編號與電氣規格都有可靠依據。
+      </p>
+
+      <div class="info-grid">
+        <div class="info-box">
+          <div class="label">官方手冊檔名</div>
+          <div class="val">CH340DS1.PDF</div>
+          <div class="note">與 CH340G/B/N/K/E/X/T/R 共用</div>
+        </div>
+        <div class="info-box">
+          <div class="label">目前確認版本</div>
+          <div class="val">v3.4（318 KB）</div>
+          <div class="note">更新日期：2025-03-12</div>
+        </div>
+        <div class="info-box">
+          <div class="label">封裝規格</div>
+          <div class="val">SOP-16</div>
+          <div class="note">免外接晶振，縮減 PCB 面積</div>
+        </div>
+      </div>
+
+      <p style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px;">
+        <a class="btn btn-primary" href="https://www.wch-ic.com/downloads/CH340DS1_PDF.html" target="_blank" rel="noopener noreferrer">
+          ↗ 前往 WCH 官方下載 CH340DS1.PDF
+        </a>
+        <a class="btn btn-outline" href="https://www.wch-ic.com/downloads/CH341SER_EXE.html" target="_blank" rel="noopener noreferrer">
+          ↓ 下載官方 Windows 驅動（CH341SER.EXE）
+        </a>
+      </p>
+
+      <h3>為什麼 Arduino 自製板常用 CH340C 而不是 CH340G？</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>比較項目</th>
+              <th>CH340C</th>
+              <th>CH340G</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>時脈來源</strong></td>
+              <td>內建時脈產生器（免外接 12MHz 晶振與 33pF 電容）</td>
+              <td>須外接 12MHz 晶振與兩顆對地負載電容</td>
+            </tr>
+            <tr>
+              <td><strong>Pin 7 / Pin 8 定義</strong></td>
+              <td>Pin 7：<code>NC.</code>（空腳懸空）；Pin 8：<code>OUT#</code></td>
+              <td>Pin 7：<code>XI</code>（晶振輸入）；Pin 8：<code>XO</code>（晶振輸出）</td>
+            </tr>
+            <tr>
+              <td><strong>發送鮑率誤差</strong></td>
+              <td>小於 1%（日常 9600 / 115200 bps 上傳皆穩定）</td>
+              <td>小於 0.3%</td>
+            </tr>
+            <tr>
+              <td><strong>工作溫度與批次特性</strong></td>
+              <td>一般 -20°C～70°C；批號 <code>4</code> 開頭支援 -40°C～85°C、IO 5V 耐壓與防電流倒灌</td>
+              <td>-40°C～85°C</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout warn">
+        <strong>注意：</strong>若原本使用的是 CH340G 電路板，直接改焊 CH340C 時，務必移除原本接在 Pin 7 / Pin 8 的 12MHz 晶振與電容，並將 Pin 7 保持懸空（<code>NC.</code>）。
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="card" id="step2">
+      <div class="card-header">
+        <span class="step-badge">STEP 2</span>
+        <h2>登入並建立 Gemini Notebook 記事本</h2>
+      </div>
+      <p>
+        打開瀏覽器前往 <a href="https://notebook.google.com/" target="_blank" rel="noopener noreferrer" style="color:var(--sky-d);font-weight:700;">notebook.google.com</a>（原本的 <code>notebooklm.google.com</code> 會自動導向同一平台），以 Google 帳號登入後即可看到記事本總覽畫面。
+      </p>
+
+      <ol class="step-list">
+        <li><div>點選右側偏上的藍色按鈕 <strong>「+ 新增筆記本」</strong>。</div></li>
+        <li><div>進入新頁面後，點選左上角的 <strong>「未命名的筆記本」</strong> 標題列。</div></li>
+        <li><div>將標題修改為清楚的專案名稱，例如：<code>CH340C 與 Arduino 最小系統</code>。</div></li>
+      </ol>
+
+      <figure class="shot">
+        <img src="01-dashboard.png" alt="Gemini Notebook 首頁總覽與新增筆記本按鈕" class="zoomable">
+        <figcaption>
+          <span><span class="shot-tag">圖 1</span>Gemini Notebook 首頁畫面（右側藍色按鈕即為「+ 新增筆記本」；右上角頭像已遮蔽）</span>
+          <span class="zoom-hint">點擊放大 ⤢</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="card" id="step3">
+      <div class="card-header">
+        <span class="step-badge">STEP 3</span>
+        <h2>匯入資料手冊來源（兩種方法）</h2>
+      </div>
+      <p>
+        建立新筆記本後，系統會自動開啟「新增來源」視窗。依手邊有沒有先下載 PDF，可以選擇以下任一種方式匯入資料：
+      </p>
+
+      <div class="two-col">
+        <div class="method-card recommended">
+          <span class="method-badge a">方法 A｜推薦最精準</span>
+          <h4>手動上傳 CH340DS1.PDF</h4>
+          <ul>
+            <li>將 STEP 1 下載的 <code>CH340DS1.PDF</code> 直接拖曳進「上傳檔案」區塊。</li>
+            <li>優點：資料百分之百來自原廠手冊，不混入非官方文章。</li>
+            <li>建議同時補上 <strong>ATmega328P 資料手冊</strong> 或 <strong>Arduino Uno R3 電路圖 PDF</strong>，後續問最小系統接線會更完整。</li>
+          </ul>
+        </div>
+        <div class="method-card">
+          <span class="method-badge b">方法 B｜快速探索補充</span>
+          <h4>使用 Fast Research 搜尋網路來源</h4>
+          <ul>
+            <li>在上方「在網路上搜尋新來源」輸入：<br><code>WCH CH340C CH340DS1 datasheet PDF</code></li>
+            <li>維持 <strong>「網路」</strong> + <strong>「Fast Research」</strong>，按右箭頭搜尋。</li>
+            <li>搜尋完畢後點選 <strong>「匯入」</strong>，即可把多份公開規格書與除錯指南一次加入記事本。</li>
+          </ul>
+        </div>
+      </div>
+
+      <figure class="shot">
+        <img src="02-add-source-modal.png" alt="Gemini Notebook 新增來源視窗" class="zoomable">
+        <figcaption>
+          <span><span class="shot-tag">圖 2</span>「新增來源」視窗：上方可用網路 Fast Research 搜尋，中間與下方可直接上傳 PDF 檔案</span>
+          <span class="zoom-hint">點擊放大 ⤢</span>
+        </figcaption>
+      </figure>
+
+      <figure class="shot">
+        <img src="03-fast-research.png" alt="Fast Research 搜尋 CH340C 資料手冊結果" class="zoomable">
+        <figcaption>
+          <span><span class="shot-tag">圖 3</span>輸入 <code>WCH CH340C CH340DS1 datasheet PDF</code> 後顯示「快速研究完畢！」，按下右下角「匯入」即可加入</span>
+          <span class="zoom-hint">點擊放大 ⤢</span>
+        </figcaption>
+      </figure>
+
+      <figure class="shot">
+        <img src="04-notebook-ready.png" alt="已匯入 10 個來源並命名的 CH340C 與 Arduino 最小系統筆記本" class="zoomable">
+        <figcaption>
+          <span><span class="shot-tag">圖 4</span>完成後呈現三欄介面：左側 <strong>「來源」</strong>（勾選要查詢的檔案）、中間 <strong>「對話」</strong>（摘要與提問）、右側 <strong>「工作室」</strong>（產生簡報／測驗／資訊圖表）</span>
+          <span class="zoom-hint">點擊放大 ⤢</span>
+        </figcaption>
+      </figure>
+
+      <div class="callout info">
+        <strong>AI 素養關鍵提醒｜看懂「資料範圍說明」：</strong><br>
+        如果記事本內<strong>只有 CH340 資料手冊</strong>，提問 Arduino Uno（ATmega328P）的腳位或 DTR# 串聯電容值時，Gemini Notebook 會誠實提醒「來源缺少 ATmega328P 相關資料」，<strong>不會胡亂編造</strong>。看到這個提醒時，請再補上傳 ATmega328P 資料手冊或 Arduino Uno 官方原理圖，就能獲得完整跨晶片對照。
+      </div>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="card" id="step4">
+      <div class="card-header">
+        <span class="step-badge">STEP 4</span>
+        <h2>可一鍵複製的 4 組教學提示詞（Prompt Library）</h2>
+      </div>
+      <p>
+        確認左側「來源」已勾選要參考的文件後，依序複製下方提示詞貼入畫面底部的「提問或創作內容」輸入框。每份回答內的數字小標籤（引用來源）都可以點擊回頭核對原文。
+      </p>
+
+      <!-- Prompt 1 -->
+      <div class="prompt-block">
+        <div class="prompt-head">
+          <div class="prompt-title-group">
+            <span class="prompt-num">Prompt 1</span>
+            <span class="prompt-name">CH340C 核心腳位表與 CH340G 差異比較</span>
+          </div>
+          <button type="button" class="copy-btn" data-target="prompt1">📋 複製提示詞</button>
+        </div>
+        <div class="prompt-body" id="prompt1">請根據資料手冊，以表格整理 CH340C 的核心腳位（VCC、GND、TXD、RXD、UD+、UD-、V3、DTR#、RTS#）的功能、方向與 Arduino 最小系統（ATmega328P）的接線對照，並特別說明 CH340C 與 CH340G 最大的差別。</div>
+        <div class="prompt-note">
+          <strong>練習重點：</strong>觀察 AI 回答是否正確標示 <code>TXD</code> / <code>RXD</code> 方向、<code>CH340C</code> 免外接 12MHz 晶振，以及第 7 腳（<code>NC.</code>）須懸空。
+        </div>
+        <div class="prompt-shot-wrap">
+          <figure class="shot">
+            <img src="05-prompt1-pinout.png" alt="Prompt 1 實際執行結果截圖" class="zoomable">
+            <figcaption>
+              <span><span class="shot-tag">圖 5</span>Prompt 1 實測回覆：條列時脈差異、Pin 7/8 定義與批次 4xx 耐壓防倒灌特性，並附上來源編號引用</span>
+              <span class="zoom-hint">點擊放大 ⤢</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- Prompt 2 -->
+      <div class="prompt-block">
+        <div class="prompt-head">
+          <div class="prompt-title-group">
+            <span class="prompt-num">Prompt 2</span>
+            <span class="prompt-name">自動復位電路、V3 電源與被動元件清單（BOM）</span>
+          </div>
+          <button type="button" class="copy-btn" data-target="prompt2">📋 複製提示詞</button>
+        </div>
+        <div class="prompt-body" id="prompt2">我要用 CH340C 搭建 Arduino Uno 相容（ATmega328P）最小系統，請整理：1) 自動復位（Auto-Reset）電路的接法與 DTR# 串聯電容建議值；2) 電源（5V / 3.3V）時 V3 腳位與去耦電容的接法；3) 列出完整的周邊被動元件清單（BOM）。</div>
+        <div class="prompt-note">
+          <strong>練習重點：</strong>確認 AI 是否明確區分 <strong>5V 供電</strong>（<code>V3</code> 經 <code>0.1µF</code> 接地）與 <strong>3.3V 供電</strong>（<code>V3</code> 直接短接 <code>VCC</code>），避免接錯燒毀或無法辨識 USB。
+        </div>
+        <div class="prompt-shot-wrap">
+          <figure class="shot">
+            <img src="06-prompt2-autoreset.png" alt="Prompt 2 實際執行結果截圖" class="zoomable">
+            <figcaption>
+              <span><span class="shot-tag">圖 6</span>Prompt 2 實測回覆：AI 先坦白指出來源缺少 ATmega328P 專屬數值，再整理 CH340 手冊內的自動復位參考接法</span>
+              <span class="zoom-hint">點擊放大 ⤢</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- Prompt 3 -->
+      <div class="prompt-block">
+        <div class="prompt-head">
+          <div class="prompt-title-group">
+            <span class="prompt-num">Prompt 3</span>
+            <span class="prompt-name">常見故障排除與 5 項自我檢查清單</span>
+          </div>
+          <button type="button" class="copy-btn" data-target="prompt3">📋 複製提示詞</button>
+        </div>
+        <div class="prompt-body" id="prompt3">學生實作 CH340C + ATmega328P 最小系統時，最常見導致「無法上傳程式（avrdude: stk500_getsync）」或「電腦抓不到 COM Port」的原因有哪些？請整理成 5 項自我檢查清單。</div>
+        <div class="prompt-note">
+          <strong>練習重點：</strong>把產出的檢查清單點選「儲存至記事」，實作焊接與上電測試前就能當作團隊檢核表。
+        </div>
+        <div class="prompt-shot-wrap">
+          <figure class="shot">
+            <img src="07-prompt3-checklist.png" alt="Prompt 3 實際執行結果截圖" class="zoomable">
+            <figcaption>
+              <span><span class="shot-tag">圖 7</span>Prompt 3 實測回覆：整理 USB 線材、驅動程式、UD+/UD- 走線、V3 去耦、TX/RX 交叉與防倒灌 5 大檢查項</span>
+              <span class="zoom-hint">點擊放大 ⤢</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- Prompt 4 (Bonus) -->
+      <div class="prompt-block">
+        <div class="prompt-head">
+          <div class="prompt-title-group">
+            <span class="prompt-num bonus">Prompt 4｜進階補充</span>
+            <span class="prompt-name">補上傳 ATmega328P / Arduino Uno 原理圖後的整合提問</span>
+          </div>
+          <button type="button" class="copy-btn" data-target="prompt4">📋 複製提示詞</button>
+        </div>
+        <div class="prompt-body" id="prompt4">我已補充 Arduino Uno R3（ATmega328P）原理圖與 ATmega328P 資料手冊到來源中。請整合 CH340C 與 ATmega328P 的完整接線，列出：
+1. USB 座 → CH340C（含 V3、去耦電容）的每一條連線
+2. CH340C ↔ ATmega328P 的 TXD/RXD 交叉接法與 DTR# 串聯 0.1µF 自動復位接法
+3. ATmega328P 最小系統必要元件（16MHz 晶振、22pF×2、10kΩ 上拉電阻、0.1µF 去耦電容、復位按鈕）
+請提醒哪些腳位最容易接錯。</div>
+        <div class="prompt-note">
+          <strong>使用時機：</strong>在左側「+ 新增來源」補入 ATmega328P Datasheet 或 Arduino Uno R3 官方原理圖 PDF 後再貼上執行，即可補強先前缺少的跨晶片細節。
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 5 -->
+    <section class="card" id="step5">
+      <div class="card-header">
+        <span class="step-badge">STEP 5</span>
+        <h2>CH340C × ATmega328P Arduino 最小系統接線參考</h2>
+      </div>
+      <p>
+        以下整理出 <strong>5V 工作模式</strong>下，將 CH340C（SOP-16）連接到 ATmega328P（DIP-28，已燒錄 Uno Bootloader）的標準接線架構圖，供同學畫電路圖與麵包板／洞洞板實作時對照。
+      </p>
+
+      <!-- Custom SVG Wiring Diagram -->
+      <div class="diagram-box">
+        <svg viewBox="0 0 920 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CH340C 與 ATmega328P Arduino 最小系統接線示意圖">
+          <defs>
+            <marker id="arrMint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1b8f74"/>
+            </marker>
+            <marker id="arrSky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d6ea8"/>
+            </marker>
+            <marker id="arrCoral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#c94f43"/>
+            </marker>
+            <style>
+              .box-title { font: 800 15px "Noto Sans TC", sans-serif; fill: #1f3d3a; }
+              .box-sub { font: 700 11.5px "Noto Sans TC", sans-serif; fill: #4b6a66; }
+              .pin-txt { font: 700 12px Consolas, monospace; fill: #1f3d3a; }
+              .pin-num { font: 700 11px Consolas, monospace; fill: #4b6a66; }
+              .wire-lbl { font: 800 11.5px "Noto Sans TC", Consolas, sans-serif; }
+              .comp-lbl { font: 700 11px Consolas, monospace; fill: #8a6106; }
+            </style>
+          </defs>
+
+          <!-- Background panel -->
+          <rect x="0" y="0" width="920" height="430" rx="16" fill="#f7fcfa"/>
+
+          <!-- Title bar -->
+          <text x="24" y="30" class="box-title">CH340C（5V 模式）× ATmega328P（DIP-28）最小系統核心連線圖</text>
+          <text x="24" y="49" class="box-sub">虛線或標註為重要被動元件；CH340C 內建時脈，Pin 7（NC.）懸空不接</text>
+
+          <!-- USB Block -->
+          <rect x="28" y="105" width="136" height="190" rx="14" fill="#ffffff" stroke="#3b9de0" stroke-width="2.5"/>
+          <rect x="28" y="105" width="136" height="36" rx="12" fill="#e1f1fd"/>
+          <text x="96" y="128" text-anchor="middle" class="box-title" font-size="14">USB 接座</text>
+          <text x="96" y="143" text-anchor="middle" class="box-sub" font-size="10.5">Type-C / Micro</text>
+
+          <text x="148" y="176" text-anchor="end" class="pin-txt">VBUS (5V)</text>
+          <circle cx="164" cy="172" r="4.5" fill="#e05246"/>
+
+          <text x="148" y="212" text-anchor="end" class="pin-txt">D+</text>
+          <circle cx="164" cy="208" r="4.5" fill="#3b9de0"/>
+
+          <text x="148" y="246" text-anchor="end" class="pin-txt">D-</text>
+          <circle cx="164" cy="242" r="4.5" fill="#3b9de0"/>
+
+          <text x="148" y="280" text-anchor="end" class="pin-txt">GND</text>
+          <circle cx="164" cy="276" r="4.5" fill="#1f3d3a"/>
+
+          <!-- CH340C Block -->
+          <rect x="275" y="88" width="215" height="260" rx="14" fill="#ffffff" stroke="#2bb594" stroke-width="2.5"/>
+          <rect x="275" y="88" width="215" height="40" rx="12" fill="#dff6ee"/>
+          <text x="382" y="110" text-anchor="middle" class="box-title">CH340C（SOP-16）</text>
+          <text x="382" y="124" text-anchor="middle" class="box-sub" font-size="10.5">內建時脈｜免外接 12MHz 晶振</text>
+
+          <!-- Left pins of CH340C -->
+          <circle cx="275" cy="172" r="4.5" fill="#e05246"/>
+          <text x="287" y="176" class="pin-txt">16 VCC</text>
+
+          <circle cx="275" cy="208" r="4.5" fill="#3b9de0"/>
+          <text x="287" y="212" class="pin-txt">5  UD+</text>
+
+          <circle cx="275" cy="242" r="4.5" fill="#3b9de0"/>
+          <text x="287" y="246" class="pin-txt">6  UD-</text>
+
+          <circle cx="275" cy="276" r="4.5" fill="#1f3d3a"/>
+          <text x="287" y="280" class="pin-txt">1  GND</text>
+
+          <circle cx="275" cy="316" r="4.5" fill="#f6c453"/>
+          <text x="287" y="320" class="pin-txt">4  V3</text>
+
+          <!-- Right pins of CH340C -->
+          <circle cx="490" cy="172" r="4.5" fill="#1b8f74"/>
+          <text x="478" y="176" text-anchor="end" class="pin-txt">TXD  2</text>
+
+          <circle cx="490" cy="212" r="4.5" fill="#1d6ea8"/>
+          <text x="478" y="216" text-anchor="end" class="pin-txt">RXD  3</text>
+
+          <circle cx="490" cy="258" r="4.5" fill="#d97706"/>
+          <text x="478" y="262" text-anchor="end" class="pin-txt">DTR# 13</text>
+
+          <text x="478" y="298" text-anchor="end" class="pin-num">NC.  7 (懸空)</text>
+          <text x="478" y="322" text-anchor="end" class="pin-num">OUT# 8 (選用)</text>
+
+          <!-- ATmega328P Block -->
+          <rect x="655" y="88" width="235" height="286" rx="14" fill="#ffffff" stroke="#1d6ea8" stroke-width="2.5"/>
+          <rect x="655" y="88" width="235" height="40" rx="12" fill="#e1f1fd"/>
+          <text x="772" y="110" text-anchor="middle" class="box-title">ATmega328P（DIP-28）</text>
+          <text x="772" y="124" text-anchor="middle" class="box-sub" font-size="10.5">Arduino Uno 相容（已燒 Bootloader）</text>
+
+          <!-- Left pins of ATmega328P -->
+          <circle cx="655" cy="172" r="4.5" fill="#1b8f74"/>
+          <text x="667" y="176" class="pin-txt">Pin 2 (PD0/RXD)</text>
+
+          <circle cx="655" cy="212" r="4.5" fill="#1d6ea8"/>
+          <text x="667" y="216" class="pin-txt">Pin 3 (PD1/TXD)</text>
+
+          <circle cx="655" cy="258" r="4.5" fill="#d97706"/>
+          <text x="667" y="262" class="pin-txt">Pin 1 (PC6/RESET)</text>
+
+          <circle cx="655" cy="304" r="4.5" fill="#e05246"/>
+          <text x="667" y="308" class="pin-txt">Pin 7, 20 (VCC/AVCC)</text>
+
+          <circle cx="655" cy="336" r="4.5" fill="#1f3d3a"/>
+          <text x="667" y="340" class="pin-txt">Pin 8, 22 (GND)</text>
+
+          <!-- Crystal annotation inside right bottom -->
+          <rect x="678" y="348" width="188" height="20" rx="6" fill="#fff4d6" stroke="#f6c453" stroke-width="1.2"/>
+          <text x="772" y="362" text-anchor="middle" class="comp-lbl">Pin 9/10: 16MHz + 2×22pF</text>
+
+          <!-- Wires: USB -> CH340C -->
+          <line x1="168" y1="172" x2="271" y2="172" stroke="#e05246" stroke-width="2.5"/>
+          <text x="220" y="164" text-anchor="middle" class="wire-lbl" fill="#c94f43">5V</text>
+
+          <!-- Decoupling cap C1 on VCC 5V (with proper capacitor plates & GND symbol) -->
+          <line x1="212" y1="172" x2="212" y2="181" stroke="#e05246" stroke-width="1.8"/>
+          <circle cx="212" cy="172" r="2.6" fill="#e05246"/>
+          <line x1="203" y1="181" x2="221" y2="181" stroke="#d97706" stroke-width="2.2"/>
+          <line x1="203" y1="186" x2="221" y2="186" stroke="#1f3d3a" stroke-width="2.2"/>
+          <line x1="212" y1="186" x2="212" y2="195" stroke="#1f3d3a" stroke-width="1.8"/>
+          <line x1="204" y1="195" x2="220" y2="195" stroke="#1f3d3a" stroke-width="1.8"/>
+          <line x1="207" y1="199" x2="217" y2="199" stroke="#1f3d3a" stroke-width="1.4"/>
+          <text x="224" y="187" class="comp-lbl" font-size="9.5">0.1µF</text>
+          <text x="200" y="187" text-anchor="end" class="comp-lbl" font-size="9.5">C1</text>
+
+          <line x1="168" y1="208" x2="271" y2="208" stroke="#3b9de0" stroke-width="2.2"/>
+          <line x1="168" y1="242" x2="271" y2="242" stroke="#3b9de0" stroke-width="2.2"/>
+          <text x="220" y="230" text-anchor="middle" class="wire-lbl" fill="#1d6ea8">USB 差分訊號</text>
+
+          <line x1="168" y1="276" x2="271" y2="276" stroke="#1f3d3a" stroke-width="2.5"/>
+          <text x="220" y="269" text-anchor="middle" class="wire-lbl" fill="#1f3d3a">共地 GND</text>
+
+          <!-- V3 cap to GND -->
+          <polyline points="271,316 218,316 218,342" fill="none" stroke="#d97706" stroke-width="2.2"/>
+          <line x1="206" y1="342" x2="230" y2="342" stroke="#d97706" stroke-width="2.4"/>
+          <line x1="206" y1="349" x2="230" y2="349" stroke="#1f3d3a" stroke-width="2.4"/>
+          <line x1="218" y1="349" x2="218" y2="368" stroke="#1f3d3a" stroke-width="2"/>
+          <line x1="206" y1="368" x2="230" y2="368" stroke="#1f3d3a" stroke-width="2"/>
+          <line x1="210" y1="373" x2="226" y2="373" stroke="#1f3d3a" stroke-width="1.6"/>
+          <line x1="214" y1="378" x2="222" y2="378" stroke="#1f3d3a" stroke-width="1.4"/>
+          <text x="198" y="348" text-anchor="end" class="comp-lbl">0.1µF</text>
+          <text x="198" y="362" text-anchor="end" class="box-sub" font-size="10">5V模式接地</text>
+
+          <!-- Wires: CH340C <-> ATmega328P -->
+          <!-- TXD -> RXD -->
+          <line x1="494" y1="172" x2="646" y2="172" stroke="#1b8f74" stroke-width="2.6" marker-end="url(#arrMint)"/>
+          <text x="572" y="163" text-anchor="middle" class="wire-lbl" fill="#1b8f74">TXD → RXD 交叉</text>
+
+          <!-- RXD <- TXD -->
+          <line x1="651" y1="212" x2="499" y2="212" stroke="#1d6ea8" stroke-width="2.6" marker-end="url(#arrSky)"/>
+          <text x="572" y="203" text-anchor="middle" class="wire-lbl" fill="#1d6ea8">RXD ← TXD 交叉</text>
+
+          <!-- DTR# --[0.1uF]--> RESET -->
+          <line x1="494" y1="258" x2="548" y2="258" stroke="#d97706" stroke-width="2.5"/>
+          <line x1="548" y1="244" x2="548" y2="272" stroke="#d97706" stroke-width="3"/>
+          <line x1="556" y1="244" x2="556" y2="272" stroke="#d97706" stroke-width="3"/>
+          <line x1="556" y1="258" x2="646" y2="258" stroke="#d97706" stroke-width="2.5" marker-end="url(#arrCoral)"/>
+          <text x="552" y="236" text-anchor="middle" class="comp-lbl">0.1µF (104)</text>
+
+          <!-- 10k pull-up on RESET -->
+          <circle cx="608" cy="258" r="3" fill="#e05246"/>
+          <line x1="608" y1="258" x2="608" y2="294" stroke="#e05246" stroke-width="2"/>
+          <rect x="599" y="294" width="18" height="28" rx="3" fill="#fff4d6" stroke="#d97706" stroke-width="1.8"/>
+          <line x1="608" y1="322" x2="608" y2="334" stroke="#e05246" stroke-width="2"/>
+          <line x1="598" y1="334" x2="618" y2="334" stroke="#e05246" stroke-width="2.4"/>
+          <text x="608" y="348" text-anchor="middle" class="comp-lbl" font-size="10.5">+5V（10kΩ 上拉）</text>
+
+          <!-- Power & GND rail note -->
+          <rect x="275" y="380" width="615" height="32" rx="10" fill="#dff6ee" stroke="#9adcc7" stroke-width="1.5"/>
+          <text x="582" y="401" text-anchor="middle" class="box-sub" font-size="12" fill="#1f3d3a">
+            共同接線：CH340C VCC 與 ATmega328P VCC/AVCC 共接 5V（各自加 0.1µF 去耦）；兩者 GND 必須共地！
+          </text>
+        </svg>
+        <p class="diagram-caption">圖 8：CH340C × ATmega328P（5V 模式）最小系統核心接線示意圖（依 WCH CH340DS1 與 Arduino Uno R3 開源原理圖繪製）</p>
+      </div>
+
+      <h3>關鍵接線與元件清單速查表</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>CH340C 腳位</th>
+              <th>訊號名稱</th>
+              <th>連接目標</th>
+              <th>備註與易錯點</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Pin 16</code></td>
+              <td><code>VCC</code></td>
+              <td>USB 5V / 系統 5V</td>
+              <td>靠近腳位放一顆 <code>0.1µF</code> 去耦電容至 GND</td>
+            </tr>
+            <tr>
+              <td><code>Pin 1</code></td>
+              <td><code>GND</code></td>
+              <td>USB GND / ATmega328P GND</td>
+              <td>兩顆晶片<strong>必須共地</strong></td>
+            </tr>
+            <tr>
+              <td><code>Pin 4</code></td>
+              <td><code>V3</code></td>
+              <td>5V 模式：經 <code>0.1µF</code> 接地</td>
+              <td>3.3V 模式改為直接短接 <code>VCC</code>（3.3V）</td>
+            </tr>
+            <tr>
+              <td><code>Pin 5 / Pin 6</code></td>
+              <td><code>UD+ / UD-</code></td>
+              <td>USB 座 <code>D+ / D-</code></td>
+              <td>差分線盡量等長，不須再串聯電阻</td>
+            </tr>
+            <tr>
+              <td><code>Pin 2</code></td>
+              <td><code>TXD</code></td>
+              <td>ATmega328P <code>PD0 (RXD / Pin 2)</code></td>
+              <td>記得<strong>收發交叉</strong>（TX 接 RX）</td>
+            </tr>
+            <tr>
+              <td><code>Pin 3</code></td>
+              <td><code>RXD</code></td>
+              <td>ATmega328P <code>PD1 (TXD / Pin 3)</code></td>
+              <td>記得<strong>收發交叉</strong>（RX 接 TX）</td>
+            </tr>
+            <tr>
+              <td><code>Pin 13</code></td>
+              <td><code>DTR#</code></td>
+              <td>串聯 <code>0.1µF</code> → ATmega328P <code>RESET (Pin 1)</code></td>
+              <td><code>RESET</code> 端另須 <code>10kΩ</code> 上拉至 5V（自動復位關鍵）</td>
+            </tr>
+            <tr>
+              <td><code>Pin 7 / Pin 8</code></td>
+              <td><code>NC. / OUT#</code></td>
+              <td>Pin 7 懸空；Pin 8 一般不接</td>
+              <td>CH340C 內建時脈，切勿沿用 CH340G 晶振</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout danger">
+        <strong>最小系統常見三大坑：</strong>
+        (1) 空白 <strong>ATmega328P</strong> 晶片剛買來<strong>沒有 Bootloader</strong>，接上 CH340C 也無法透過 USB 上傳，須先以 ISP 燒錄器（例如另一片 Arduino 當 Arduino as ISP）燒錄 Bootloader；
+        (2) <strong>16MHz 晶振與 2×22pF 電容是給 ATmega328P（Pin 9 / Pin 10）用的</strong>，切勿誤焊到內建時脈的 CH340C（Pin 7 必須懸空）；
+        (3) 上傳時出現 <code>avrdude: stk500_getsync()</code>，先檢查 <code>TXD/RXD</code> 是否交叉接反，以及 <code>DTR#</code> 串聯 <code>0.1µF</code> 電容是否確實接上。
+      </div>
+    </section>
+
+    <!-- Checklist -->
+    <section class="card" id="checklist">
+      <div class="check-header">
+        <div class="card-header" style="margin-bottom:0;">
+          <span class="step-badge">CHECK</span>
+          <h2>實作前 8 項自我檢查清單</h2>
+        </div>
+        <div class="check-progress" id="checkProgress">已完成 0 / 8 項</div>
+      </div>
+      <p>點選可記錄本機進度，確認每一項完成後再接上電腦 USB 測試上傳：</p>
+
+      <div class="checklist" id="labChecklist">
+        <label class="check-item">
+          <input type="checkbox" data-key="c1">
+          <div class="check-text">
+            <strong>1. 已下載官方 CH340DS1.PDF 並建立專屬記事本</strong>
+            <span>記事本已命名為「CH340C 與 Arduino 最小系統」，且左側來源已勾選。</span>
+          </div>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" data-key="c2">
+          <div class="check-text">
+            <strong>2. 確認使用「具備數據傳輸功能」的 USB 線</strong>
+            <span>僅供充電的線材會讓電腦完全抓不到 COM Port，優先插在電腦 USB 2.0 連接埠。</span>
+          </div>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" data-key="c3">
+          <div class="check-text">
+            <strong>3. CH340 驅動程式已安裝且裝置管理員可見 COM Port</strong>
+            <span>Windows 10/11 若未自動安裝，請以系統管理員權限執行<a href="https://www.wch-ic.com/downloads/CH341SER_EXE.html" target="_blank" rel="noopener noreferrer" style="color:var(--sky-d);font-weight:700;">官方 CH341SER.EXE</a>。</span>
+          </div>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" data-key="c4">
+          <div class="check-text">
+            <strong>4. Pin 7（NC.）維持懸空，未誤焊 12MHz 晶振</strong>
+            <span>確認手邊晶片型號標記為 <code>CH340C</code>（而非 CH340G）。</span>
+          </div>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" data-key="c5">
+          <div class="check-text">
+            <strong>5. V3 腳位接法符合供電電壓</strong>
+            <span>5V 供電：<code>V3</code> 經 <code>0.1µF</code> 接地；3.3V 供電：<code>V3</code> 直接短接 <code>VCC</code>。</span>
+          </div>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" data-key="c6">
+          <div class="check-text">
+            <strong>6. CH340C 與 ATmega328P 已共地，且 TXD / RXD 交叉連接</strong>
+            <span>CH340C <code>TXD</code> → ATmega328P <code>PD0 (RXD)</code>；CH340C <code>RXD</code> ← ATmega328P <code>PD1 (TXD)</code>。</span>
+          </div>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" data-key="c7">
+          <div class="check-text">
+            <strong>7. 自動復位電路（DTR# 串聯 0.1µF + 10kΩ 上拉）已完成</strong>
+            <span>確認 <code>0.1µF (104)</code> 陶瓷電容串聯於 <code>DTR#</code> 與 <code>RESET (Pin 1)</code> 之間。</span>
+          </div>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" data-key="c8">
+          <div class="check-text">
+            <strong>8. ATmega328P 已具備 16MHz 晶振、22pF×2 與 Uno Bootloader</strong>
+            <span>使用 Arduino IDE 選擇「Arduino Uno」與對應 COM Port，測試上傳 Blink 範例成功。</span>
+          </div>
+        </label>
+      </div>
+      <button type="button" class="reset-btn" id="resetChecks">重置勾選狀態</button>
+    </section>
+
+    <footer>
+      <p>
+        資料出處：
+        <a href="https://www.wch-ic.com/downloads/CH340DS1_PDF.html" target="_blank" rel="noopener noreferrer">WCH 官方 CH340DS1.PDF（v3.4）</a>、
+        <a href="https://notebook.google.com/" target="_blank" rel="noopener noreferrer">Google Gemini Notebook</a>、
+        Arduino Uno R3 開源硬體參考電路。<br>
+        教學頁面更新日期：2026-12-16｜頁面截圖已遮蔽個人頭像，不含帳號與個資。
+      </p>
+    </footer>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="截圖放大檢視">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="關閉">×</button>
+    <img id="lightboxImg" src="" alt="">
+  </div>
+
+  <script>
+    // Reading progress bar
+    const progressEl = document.getElementById('readProgress');
+    window.addEventListener('scroll', () => {
+      const doc = document.documentElement;
+      const total = doc.scrollHeight - doc.clientHeight;
+      const pct = total > 0 ? (doc.scrollTop / total) * 100 : 0;
+      progressEl.style.width = pct.toFixed(1) + '%';
+    }, { passive: true });
+
+    // One-click copy prompts
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const targetId = btn.getAttribute('data-target');
+        const textEl = document.getElementById(targetId);
+        if (!textEl) return;
+        const text = textEl.innerText.trim();
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+        const orig = btn.innerHTML;
+        btn.classList.add('copied');
+        btn.innerHTML = '✓ 已複製到剪貼簿';
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          btn.innerHTML = orig;
+        }, 1800);
+      });
+    });
+
+    // Lightbox for screenshots
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxClose = document.getElementById('lightboxClose');
+    document.querySelectorAll('img.zoomable').forEach(img => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.add('open');
+      });
+    });
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightboxImg.src = '';
+    }
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox || e.target === lightboxClose) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // Interactive checklist with localStorage
+    const STORAGE_KEY = 'ch340c_tutorial_checks_v1';
+    const boxes = Array.from(document.querySelectorAll('#labChecklist input[type="checkbox"]'));
+    const checkProgress = document.getElementById('checkProgress');
+
+    function loadChecks() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        boxes.forEach(cb => {
+          cb.checked = !!saved[cb.dataset.key];
+          cb.closest('.check-item').classList.toggle('done', cb.checked);
+        });
+      } catch {}
+      updateCheckProgress();
+    }
+
+    function saveChecks() {
+      const state = {};
+      boxes.forEach(cb => { state[cb.dataset.key] = cb.checked; });
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    function updateCheckProgress() {
+      const done = boxes.filter(cb => cb.checked).length;
+      checkProgress.textContent = `已完成 ${done} / ${boxes.length} 項`;
+    }
+
+    boxes.forEach(cb => {
+      cb.addEventListener('change', () => {
+        cb.closest('.check-item').classList.toggle('done', cb.checked);
+        saveChecks();
+        updateCheckProgress();
+      });
+    });
+
+    document.getElementById('resetChecks').addEventListener('click', () => {
+      boxes.forEach(cb => {
+        cb.checked = false;
+        cb.closest('.check-item').classList.remove('done');
+      });
+      saveChecks();
+      updateCheckProgress();
+    });
+
+    loadChecks();
+  </script>
+</body>
+</html>
