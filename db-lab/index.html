@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>資料庫實習｜課程教材總覽</title>
+  <style>
+    :root {
+      --ink: #1f3d3a;
+      --ink2: #4b6a66;
+      --mint: #2bb594;
+      --mint-d: #1b8f74;
+      --mint-l: #dff6ee;
+      --sky: #3b9de0;
+      --sky-d: #1d6ea8;
+      --sky-l: #e1f1fd;
+      --leaf: #8bd17c;
+      --leaf-d: #427d32;
+      --leaf-l: #eaf8e4;
+      --sun: #f6c453;
+      --sun-d: #8a6106;
+      --sun-l: #fff4d6;
+      --coral: #ff8a7a;
+      --coral-d: #b4443a;
+      --coral-l: #ffe9e5;
+      --line: #d6ebe5;
+      --shadow-sm: 0 8px 22px rgba(43, 181, 148, 0.08);
+      --shadow-md: 0 14px 36px rgba(43, 181, 148, 0.14);
+      --max-w: 1140px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", sans-serif;
+      color: var(--ink);
+      background: linear-gradient(135deg, #e8f7f1 0%, #effaf7 45%, #e6f2fc 100%);
+      line-height: 1.65;
+      position: relative;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Background decorative blobs */
+    .bg-blobs {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(48px);
+      opacity: 0.55;
+      animation: float 14s ease-in-out infinite;
+    }
+    .b1 { width: 420px; height: 420px; background: #bdeedd; left: -120px; top: -120px; }
+    .b2 { width: 380px; height: 380px; background: #c9e6fb; right: -100px; bottom: -110px; animation-delay: -5s; }
+    .b3 { width: 240px; height: 240px; background: #fbeaa8; right: 16%; top: 12%; animation-delay: -9s; opacity: 0.42; }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(24px, 16px); }
+    }
+
+    /* Top progress strip */
+    .top-strip {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(248, 253, 251, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--line);
+    }
+    .top-strip::before {
+      content: "";
+      display: block;
+      height: 5px;
+      background: linear-gradient(90deg, var(--mint), var(--sky));
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: 0.02em;
+    }
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--mint), var(--sky));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(43, 181, 148, 0.25);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink2);
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 99px;
+      border: 1.5px solid transparent;
+      transition: all 0.18s ease;
+    }
+    .nav-links a:hover {
+      background: var(--mint-l);
+      color: var(--mint-d);
+      border-color: #b7ead8;
+    }
+    .nav-links a.primary-link {
+      background: linear-gradient(135deg, var(--mint), var(--sky));
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(43, 181, 148, 0.22);
+    }
+    .nav-links a.primary-link:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(43, 181, 148, 0.3);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    /* Main Wrapper */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 36px 24px 64px;
+    }
+
+    /* Hero Card */
+    .hero {
+      background: linear-gradient(160deg, #ffffff 0%, #f4fbf9 100%);
+      border: 2px solid var(--line);
+      border-radius: 28px;
+      padding: 44px 48px;
+      box-shadow: 0 20px 56px rgba(43, 181, 148, 0.14);
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 34px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-tag {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--sky-d);
+      margin-bottom: 10px;
+      letter-spacing: 0.03em;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--mint-d);
+      background: var(--mint-l);
+      padding: 5px 15px;
+      border-radius: 99px;
+      letter-spacing: 0.04em;
+      margin-bottom: 14px;
+    }
+    .eyebrow .num {
+      background: var(--mint);
+      color: #fff;
+      padding: 0 9px;
+      height: 24px;
+      border-radius: 99px;
+      display: grid;
+      place-items: center;
+      font-size: 12.5px;
+    }
+    .eyebrow.sky { background: var(--sky-l); color: var(--sky-d); }
+    .eyebrow.sky .num { background: var(--sky); }
+    .eyebrow.sun { background: var(--sun-l); color: var(--sun-d); }
+    .eyebrow.sun .num { background: #e6ac24; }
+    .eyebrow.leaf { background: var(--leaf-l); color: var(--leaf-d); }
+    .eyebrow.leaf .num { background: #66b355; }
+
+    h1 {
+      font-size: clamp(32px, 4.4vw, 48px);
+      line-height: 1.24;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      margin-bottom: 14px;
+    }
+    h1 em, h2 em {
+      font-style: normal;
+      color: var(--mint-d);
+      background: linear-gradient(transparent 62%, #bff0df 62%);
+    }
+    h2 em.sky { color: var(--sky-d); background: linear-gradient(transparent 62%, #c5e5fc 62%); }
+
+    .hero p.lead {
+      font-size: 17.5px;
+      color: var(--ink2);
+      line-height: 1.7;
+      margin-bottom: 20px;
+      max-width: 600px;
+    }
+    .chips {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .chip {
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 7px 15px;
+      border-radius: 99px;
+      background: #fff;
+      border: 2px solid var(--line);
+      color: var(--ink);
+    }
+    .chip.mint { border-color: #a8e6d2; background: var(--mint-l); color: var(--mint-d); }
+    .chip.sky { border-color: #b9defa; background: var(--sky-l); color: var(--sky-d); }
+    .chip.sun { border-color: #fbe3a0; background: var(--sun-l); color: var(--sun-d); }
+    .chip.leaf { border-color: #c8e9c0; background: var(--leaf-l); color: var(--leaf-d); }
+
+    /* Hero Stats Card */
+    .hero-stats {
+      background: #fff;
+      border: 2px solid #a8e6d2;
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 12px 30px rgba(43, 181, 148, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .stat-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .stat-box {
+      background: #f5fbf9;
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+    .stat-box .n {
+      font-size: 34px;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--mint-d);
+    }
+    .stat-box.sky .n { color: var(--sky-d); }
+    .stat-box .t {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink2);
+      margin-top: 4px;
+    }
+    .prog-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink2);
+      margin-bottom: 6px;
+    }
+    .prog-track {
+      height: 10px;
+      background: #e5f2ee;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%;
+      width: 12.5%;
+      background: linear-gradient(90deg, var(--mint), var(--sky));
+      border-radius: 99px;
+    }
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 99px;
+      background: linear-gradient(135deg, var(--mint), var(--sky));
+      color: #fff;
+      font-size: 15.5px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(43, 181, 148, 0.24);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .hero-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(43, 181, 148, 0.32);
+    }
+
+    /* Section Title */
+    .sec-head {
+      margin: 40px 0 20px;
+    }
+    .sec-head h2 {
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 800;
+      line-height: 1.3;
+      margin-top: 6px;
+    }
+    .sec-head p {
+      color: var(--ink2);
+      font-size: 15.5px;
+      margin-top: 4px;
+    }
+
+    /* Learning Path Steps */
+    .path-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 12px;
+    }
+    .path-card {
+      background: #fff;
+      border: 2px solid var(--line);
+      border-radius: 22px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+      border-top: 6px solid var(--mint);
+    }
+    .path-card.sky { border-top-color: var(--sky); }
+    .path-card.leaf { border-top-color: var(--leaf); }
+    .path-card .phase {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 3px 11px;
+      border-radius: 99px;
+      background: var(--mint-l);
+      color: var(--mint-d);
+      margin-bottom: 8px;
+    }
+    .path-card.sky .phase { background: var(--sky-l); color: var(--sky-d); }
+    .path-card.leaf .phase { background: var(--leaf-l); color: var(--leaf-d); }
+    .path-card h3 { font-size: 19px; font-weight: 800; margin-bottom: 6px; }
+    .path-card p { font-size: 14.5px; color: var(--ink2); line-height: 1.6; }
+
+    /* Chapter Cards Grid */
+    .chapters-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .ch-card {
+      background: #fff;
+      border: 2px solid var(--line);
+      border-radius: 22px;
+      padding: 24px 26px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      position: relative;
+    }
+    .ch-card.mint { border-top: 6px solid var(--mint); }
+    .ch-card.sky { border-top: 6px solid var(--sky); }
+    .ch-card.leaf { border-top: 6px solid var(--leaf); }
+    .ch-card.sun { border-top: 6px solid var(--sun); }
+    .ch-card.coral { border-top: 6px solid var(--coral); }
+
+    .ch-card.ready:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: #9de0ca;
+    }
+    .ch-card.upcoming {
+      opacity: 0.9;
+      background: rgba(255, 255, 255, 0.88);
+    }
+
+    .ch-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .ch-code {
+      font-size: 14px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 99px;
+      background: var(--mint-l);
+      color: var(--mint-d);
+    }
+    .ch-card.sky .ch-code { background: var(--sky-l); color: var(--sky-d); }
+    .ch-card.leaf .ch-code { background: var(--leaf-l); color: var(--leaf-d); }
+    .ch-card.sun .ch-code { background: var(--sun-l); color: var(--sun-d); }
+    .ch-card.coral .ch-code { background: var(--coral-l); color: var(--coral-d); }
+
+    .status-pill {
+      font-size: 13px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 99px;
+    }
+    .status-pill.live {
+      background: var(--mint);
+      color: #fff;
+    }
+    .status-pill.todo {
+      background: #edf4f2;
+      color: var(--ink2);
+    }
+
+    .ch-card h3 {
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+    .ch-desc {
+      font-size: 15px;
+      color: var(--ink2);
+      line-height: 1.6;
+    }
+
+    .lesson-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 4px;
+      padding-top: 12px;
+      border-top: 1.5px dashed var(--line);
+    }
+    .lesson-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: #f3fbf8;
+      border: 1.5px solid #bfe8da;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 15px;
+      transition: all 0.18s ease;
+    }
+    .lesson-link:hover {
+      background: var(--mint-l);
+      border-color: var(--mint);
+      transform: translateX(3px);
+    }
+    .lesson-link .meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .lesson-link .meta small {
+      font-size: 12.5px;
+      color: var(--ink2);
+      font-weight: 600;
+    }
+    .lesson-link .go {
+      flex-shrink: 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: #fff;
+      background: var(--mint);
+      padding: 5px 12px;
+      border-radius: 99px;
+    }
+    .lesson-placeholder {
+      font-size: 14px;
+      color: #6b8883;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #f6faf9;
+      border: 1.5px dashed var(--line);
+    }
+
+    /* Footer note */
+    .notice-bar {
+      margin-top: 32px;
+      background: var(--sun-l);
+      border: 2px solid #f9e1a0;
+      border-radius: 18px;
+      padding: 16px 22px;
+      font-size: 15px;
+      color: var(--sun-d);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .notice-bar strong { font-weight: 800; }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 26px 20px 44px;
+      color: var(--ink2);
+      font-size: 14px;
+      border-top: 2px solid var(--line);
+      background: rgba(255, 255, 255, 0.55);
+    }
+    footer a {
+      color: var(--mint-d);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    footer a:hover { text-decoration: underline; }
+
+    /* Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .reveal.in {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 32px 26px;
+      }
+      .path-grid,
+      .chapters-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 600px) {
+      .container { padding: 20px 14px 48px; }
+      .nav-inner { padding: 10px 14px; }
+      .hero { padding: 24px 20px; border-radius: 22px; }
+      .ch-card { padding: 20px 18px; }
+      .lesson-link { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-blobs" aria-hidden="true">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+  </div>
+
+  <header class="top-strip">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-badge">DB</span>
+        <span>資料庫實習｜課程教材</span>
+      </a>
+      <nav class="nav-links" aria-label="課程導覽">
+        <a href="#roadmap">學習路線</a>
+        <a href="#chapters">章節目錄</a>
+        <a href="./CH01_資料庫環境設定與DDL基礎/01_資料庫環境設定_XAMPP安裝與MySQL啟動/index.html" class="primary-link">前往 CH01-01</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <!-- Hero -->
+    <section class="hero reveal in">
+      <div>
+        <div class="hero-tag">國立彰化師範大學附屬高級工業職業學校｜資訊科</div>
+        <div class="eyebrow"><span class="num">學期</span>單頁式圖文實作教材</div>
+        <h1>資料庫實習<br><em>課程教材索引</em></h1>
+        <p class="lead">本網站彙整整學期「資料庫實習」的互動式圖文講義，涵蓋環境建置、SQL 資料操作、查詢與結合，到 PHP＋MySQLi 專題系統實作。依章節順序點選下方卡片即可開始練習。</p>
+        <div class="chips">
+          <span class="chip mint">XAMPP &amp; MySQL</span>
+          <span class="chip sky">SQL 基礎與查詢</span>
+          <span class="chip leaf">PHP &amp; MySQLi</span>
+          <span class="chip sun">專題實作</span>
+        </div>
+      </div>
+
+      <aside class="hero-stats" aria-label="課程進度摘要">
+        <div class="stat-row">
+          <div class="stat-box">
+            <div class="n">1</div>
+            <div class="t">已上線單元</div>
+          </div>
+          <div class="stat-box sky">
+            <div class="n">8</div>
+            <div class="t">規劃章節</div>
+          </div>
+        </div>
+        <div>
+          <div class="prog-label">
+            <span>教材上架進度</span>
+            <span>1 / 8 章節</span>
+          </div>
+          <div class="prog-track">
+            <div class="prog-fill"></div>
+          </div>
+        </div>
+        <a class="hero-cta" href="./CH01_資料庫環境設定與DDL基礎/01_資料庫環境設定_XAMPP安裝與MySQL啟動/index.html">
+          開始第一單元：環境設定 →
+        </a>
+      </aside>
+    </section>
+
+    <!-- Roadmap -->
+    <section id="roadmap">
+      <div class="sec-head reveal">
+        <div class="eyebrow sky"><span class="num">路線</span>三階段學習地圖</div>
+        <h2>由環境建置出發，<em class="sky">一路走向網頁資料庫整合</em></h2>
+      </div>
+      <div class="path-grid">
+        <div class="path-card reveal">
+          <span class="phase">階段 1 · CH01</span>
+          <h3>環境建置與資料表設計</h3>
+          <p>安裝 XAMPP Portable、啟動 MySQL、設定 HeidiSQL 與 utf8mb4 中文編碼，並透過 DrawDB 繪製 ER 圖與匯出 SQL。</p>
+        </div>
+        <div class="path-card sky reveal">
+          <span class="phase">階段 2 · CH02～CH04</span>
+          <h3>SQL 語法與進階查詢</h3>
+          <p>從新增、修改、刪除等 DML 基礎操作，進階到條件篩選、彙總函數、子查詢與多資料表 JOIN 結合。</p>
+        </div>
+        <div class="path-card leaf reveal">
+          <span class="phase">階段 3 · CH05A～CH05C</span>
+          <h3>PHP 網頁整合與專題</h3>
+          <p>學習表單資料傳遞與 MySQLi 存取資料庫，最後完成「圖書館管理系統」綜合實作專案。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapters -->
+    <section id="chapters">
+      <div class="sec-head reveal">
+        <div class="eyebrow"><span class="num">目錄</span>全學期章節教材</div>
+        <h2>選擇章節開始<em>線上閱讀與實作</em></h2>
+        <p>已完成的單元可直接點選開啟；後續單元上架後將自動更新連結。</p>
+      </div>
+
+      <div class="chapters-grid">
+        <!-- CH01 -->
+        <article class="ch-card mint ready reveal">
+          <div class="ch-top">
+            <span class="ch-code">CH01</span>
+            <span class="status-pill live">已上線 · 1 單元</span>
+          </div>
+          <h3>資料庫環境設定與 DDL 基礎</h3>
+          <p class="ch-desc">建立本機 MySQL 開發環境、解決中文亂碼，並使用 DrawDB 完成視覺化資料庫設計。</p>
+          <ul class="lesson-list">
+            <li>
+              <a class="lesson-link" href="./CH01_資料庫環境設定與DDL基礎/01_資料庫環境設定_XAMPP安裝與MySQL啟動/index.html">
+                <div class="meta">
+                  <span>01｜資料庫環境設定：步驟 A～E 圖文教材</span>
+                  <small>XAMPP・MySQL・HeidiSQL・utf8mb4・DrawDB（25 張實測截圖＋12 項檢核表）</small>
+                </div>
+                <span class="go">開啟 →</span>
+              </a>
+            </li>
+          </ul>
+        </article>
+
+        <!-- CH02 -->
+        <article class="ch-card sky upcoming reveal">
+          <div class="ch-top">
+            <span class="ch-code">CH02</span>
+            <span class="status-pill todo">準備中</span>
+          </div>
+          <h3>SQL DML 基礎操作</h3>
+          <p class="ch-desc">掌握資料表的新增（INSERT）、查詢（SELECT）、修改（UPDATE）與刪除（DELETE）基本語法。</p>
+          <ul class="lesson-list">
+            <li class="lesson-placeholder">單元教材製作中，敬請期待。</li>
+          </ul>
+        </article>
+
+        <!-- CH03 -->
+        <article class="ch-card leaf upcoming reveal">
+          <div class="ch-top">
+            <span class="ch-code">CH03</span>
+            <span class="status-pill todo">準備中</span>
+          </div>
+          <h3>SQL 條件、函數與彙總查詢</h3>
+          <p class="ch-desc">學習 WHERE 條件篩選、常用字串與數值函數、GROUP BY 分組統計及 HAVING 篩選。</p>
+          <ul class="lesson-list">
+            <li class="lesson-placeholder">單元教材製作中，敬請期待。</li>
+          </ul>
+        </article>
+
+        <!-- CH04 -->
+        <article class="ch-card sun upcoming reveal">
+          <div class="ch-top">
+            <span class="ch-code">CH04</span>
+            <span class="status-pill todo">準備中</span>
+          </div>
+          <h3>SQL 子查詢與資料表結合</h3>
+          <p class="ch-desc">運用巢狀子查詢與多種 JOIN 語法，跨多張資料表完成關聯查詢與資料整合。</p>
+          <ul class="lesson-list">
+            <li class="lesson-placeholder">單元教材製作中，敬請期待。</li>
+          </ul>
+        </article>
+
+        <!-- CH05A -->
+        <article class="ch-card coral upcoming reveal">
+          <div class="ch-top">
+            <span class="ch-code">CH05A</span>
+            <span class="status-pill todo">準備中</span>
+          </div>
+          <h3>PHP 網頁資料傳遞基礎</h3>
+          <p class="ch-desc">透過 HTML 表單搭配 GET／POST 傳遞資料，建立前後端互動的基礎觀念。</p>
+          <ul class="lesson-list">
+            <li class="lesson-placeholder">單元教材製作中，敬請期待。</li>
+          </ul>
+        </article>
+
+        <!-- CH05B -->
+        <article class="ch-card mint upcoming reveal">
+          <div class="ch-top">
+            <span class="ch-code">CH05B</span>
+            <span class="status-pill todo">準備中</span>
+          </div>
+          <h3>MySQLi 存取資料庫基礎教學</h3>
+          <p class="ch-desc">使用 PHP 的 MySQLi 擴充套件連線至 MySQL，並安全執行查詢與資料異動。</p>
+          <ul class="lesson-list">
+            <li class="lesson-placeholder">單元教材製作中，敬請期待。</li>
+          </ul>
+        </article>
+
+        <!-- CH05C -->
+        <article class="ch-card sky upcoming reveal">
+          <div class="ch-top">
+            <span class="ch-code">CH05C</span>
+            <span class="status-pill todo">準備中</span>
+          </div>
+          <h3>圖書館管理系統綜合實作</h3>
+          <p class="ch-desc">整合前面章節所學的資料庫設計、SQL 查詢與 PHP 網頁技術，打造完整的借還書系統。</p>
+          <ul class="lesson-list">
+            <li class="lesson-placeholder">單元教材製作中，敬請期待。</li>
+          </ul>
+        </article>
+
+        <!-- Appendix -->
+        <article class="ch-card leaf upcoming reveal">
+          <div class="ch-top">
+            <span class="ch-code">附錄</span>
+            <span class="status-pill todo">準備中</span>
+          </div>
+          <h3>MySQLi 存取資料庫基礎教學（附錄）</h3>
+          <p class="ch-desc">提供額外參考範例與補充練習，協助加深 PHP 與資料庫連線的實務操作。</p>
+          <ul class="lesson-list">
+            <li class="lesson-placeholder">補充教材製作中，敬請期待。</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="notice-bar reveal">
+        <strong>💡 使用提醒：</strong>
+        <span>建議以電腦瀏覽器開啟操作；每一單元皆附互動檢核表，進度會自動保存在本機瀏覽器中。</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>資料庫實習｜課程教材總覽 ｜ 國立彰化師範大學附屬高級工業職業學校 資訊科</p>
+    <p style="margin-top:6px;">
+      <a href="../">返回公開頁面首頁</a> ｜ 更新日期：2026.12.16
+    </p>
+  </footer>
+
+  <script>
+    (() => {
+      const items = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(el => el.classList.add('in'));
+        return;
+      }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add('in');
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      items.forEach(el => io.observe(el));
+    })();
+  </script>
+</body>
+</html>
