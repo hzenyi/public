@@ -78,8 +78,34 @@
   .down span { display: inline-block; animation: bob 1.6s ease-in-out infinite; }
   @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
   @keyframes rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
-  h2.sec { font-family: var(--serif); font-size: clamp(2rem, 4.6vw, 3rem); margin: 0 0 1.6rem; letter-spacing: .06em; }
+  h2.sec { font-family: var(--serif); font-size: clamp(2rem, 4.6vw, 3rem); margin: 0 0 1.2rem; letter-spacing: .06em; }
   h2.sec::after { content: ""; display: block; width: 4rem; height: 6px; border-radius: 99px; margin-top: .5rem; background: linear-gradient(90deg, var(--sun), var(--pink)); }
+  /* ---------- 頁籤 ---------- */
+  .tabs { display: flex; flex-wrap: wrap; gap: .75rem; margin: 0 0 1.6rem; }
+  .tab-btn {
+    appearance: none; border: 2px solid var(--line); background: var(--card); color: var(--muted);
+    font-family: var(--sans); font-size: 1.05rem; font-weight: 700; padding: .55rem 1.35rem;
+    border-radius: 99px; cursor: pointer; display: inline-flex; align-items: center; gap: .5rem;
+    box-shadow: 0 6px 18px rgba(47,158,120,.07); backdrop-filter: blur(6px);
+    transition: transform .2s ease, background .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease;
+  }
+  .tab-btn:hover { transform: translateY(-2px); border-color: var(--green); color: var(--green-deep); }
+  .tab-btn.active {
+    background: linear-gradient(135deg, var(--green), var(--blue)); border-color: transparent; color: #fff;
+    box-shadow: 0 10px 24px rgba(47,158,120,.24);
+  }
+  .tab-count {
+    font-size: .88rem; font-weight: 700; padding: .08rem .55rem; border-radius: 99px;
+    background: rgba(47,158,120,.12); color: var(--green-deep);
+  }
+  .tab-btn.active .tab-count { background: rgba(255,255,255,.24); color: #fff; }
+  .tab-panel[hidden] { display: none; }
+  .card.teaching::before { background: linear-gradient(180deg, var(--blue), var(--sun)); }
+  .card .badge-tag {
+    display: inline-block; align-self: flex-start; font-size: .85rem; font-weight: 700;
+    padding: .15rem .7rem; border-radius: 99px; background: rgba(74,168,224,.14); color: #1d6ea8;
+    letter-spacing: .04em;
+  }
   .grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); }
   .card {
     position: relative; display: flex; flex-direction: column; gap: .6rem; padding: 1.8rem 1.8rem 1.6rem;
@@ -123,21 +149,39 @@
     <svg class="wave" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 C 40 2, 70 24, 106 12 S 172 2, 208 14 S 276 24, 312 12 S 372 4, 396 12"/></svg>
     <p class="sub">教學、行政與學習的公開頁面，整理在這裡，點一下就能開啟。</p>
     <div class="stats">
-      <div class="stat"><b>6</b>個頁面</div>
-      <div class="stat">最後更新 2026.12.14</div>
+      <div class="stat"><b>8</b>個頁面</div>
+      <div class="stat">最後更新 2026.12.16</div>
     </div>
     <a class="down" href="#pages">瀏覽全部頁面 <span>↓</span></a>
   </section>
 
   <section id="pages">
-    <h2 class="sec">最新頁面</h2>
-    <div class="grid">
+    <h2 class="sec">頁面分類</h2>
+    <div class="tabs" role="tablist" aria-label="頁面分類頁籤">
+      <button type="button" class="tab-btn active" role="tab" id="tab-general" aria-selected="true" aria-controls="panel-general" data-tab="general">
+        一般與行政 <span class="tab-count">6</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-teaching" aria-selected="false" aria-controls="panel-teaching" data-tab="teaching">
+        教學 <span class="tab-count">2</span>
+      </button>
+    </div>
+
+    <div class="tab-panel" id="panel-general" role="tabpanel" aria-labelledby="tab-general">
+      <div class="grid">
       <a class="card reveal" href="2026121201/"><span class="date">2026.12.12 · 第1份</span><h3>115 學年度第 2 次教務會議｜教務處工作報告</h3><span class="go">開啟 <i>→</i></span></a>
       <a class="card reveal" href="2026121001/"><span class="date">2026.12.10 · 第1份</span><h3>彰化區116學年度免試入學、技優甄審簡章訂購</h3><span class="go">開啟 <i>→</i></span></a>
       <a class="card reveal" href="2026120801/"><span class="date">2026.12.08 · 第1份</span><h3>116 學年度四技二專考招重大變革｜動態簡報</h3><span class="go">開啟 <i>→</i></span></a>
       <a class="card reveal" href="2026120201/"><span class="date">2026.12.02 · 第1份</span><h3>AI + 第二大腦：架構、PARA、行事曆 MCP 與對話建技能</h3><span class="go">開啟 <i>→</i></span></a>
       <a class="card reveal" href="2026100303/"><span class="date">2026.10.03 · 第3份</span><h3>技優甄審懶人包</h3><span class="go">開啟 <i>→</i></span></a>
       <a class="card reveal" href="2026100302/"><span class="date">2026.10.03 · 第2份</span><h3>小正（第二大腦）使用說明書</h3><span class="go">開啟 <i>→</i></span></a>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="panel-teaching" role="tabpanel" aria-labelledby="tab-teaching" hidden>
+      <div class="grid">
+      <a class="card teaching reveal" href="protocol-classroom/"><span class="badge-tag">教學</span><span class="date">固定課程專區</span><h3>通訊協定小教室</h3><span class="go">開啟 <i>→</i></span></a>
+      <a class="card teaching reveal" href="db-lab/"><span class="badge-tag">教學</span><span class="date">固定課程專區</span><h3>資料庫實習｜課程教材總覽</h3><span class="go">開啟 <i>→</i></span></a>
+      </div>
     </div>
   </section>
 </main>
@@ -176,6 +220,36 @@
     items.forEach(function (el) { io.observe(el); });
   } else {
     items.forEach(function (el) { el.classList.add("in"); });
+  }
+  /* 頁籤切換（支援 #teaching 書籤） */
+  var tabBtns = document.querySelectorAll(".tab-btn");
+  var panels = {
+    general: document.getElementById("panel-general"),
+    teaching: document.getElementById("panel-teaching")
+  };
+  function switchTab(name, updateHash) {
+    if (!panels[name]) name = "general";
+    tabBtns.forEach(function (btn) {
+      var active = btn.getAttribute("data-tab") === name;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    Object.keys(panels).forEach(function (key) {
+      var show = key === name;
+      panels[key].hidden = !show;
+      if (show) {
+        panels[key].querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
+      }
+    });
+    if (updateHash && history.replaceState) {
+      history.replaceState(null, "", name === "teaching" ? "#teaching" : "#pages");
+    }
+  }
+  tabBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () { switchTab(btn.getAttribute("data-tab"), true); });
+  });
+  if (location.hash === "#teaching") {
+    switchTab("teaching", false);
   }
 })();
 </script>
