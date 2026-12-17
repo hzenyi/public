@@ -19,7 +19,7 @@
     <button type="button" class="nav-print-btn" onclick="window.print()">列印講義</button>
   </div></nav>
   <header class="hero" id="top"><div class="hero-inner">
-    <div class="hero-badges"><span class="badge highlight">CH01-02</span><span class="badge">原講義 第 3～5 節</span><span class="badge">資料庫環境設定與 DDL 基礎</span></div>
+    <div class="hero-badges"><span class="badge highlight">CH01-02</span><span class="badge">第 3～5 節</span><span class="badge">資料庫環境設定與 DDL 基礎</span></div>
     <h1>登入權限、資料型態與<em>核心概念</em></h1><p>學號 0001 和成績 90 都只用了數字。哪一個適合做加減運算？哪一個去掉前面的 0 就會改變原意？從這兩個欄位開始設計成績表。</p>
     <div class="hero-meta-grid"><div class="meta-card"><div class="label">連線工具</div><div class="val">HeidiSQL</div></div><div class="meta-card"><div class="label">資料型態</div><div class="val">數值、字串、日期時間</div></div><div class="meta-card"><div class="label">資料結構</div><div class="val">資料庫、表、欄、列</div></div><div class="meta-card"><div class="label">關聯</div><div class="val">學生 1 對 N 筆成績</div></div></div>
   </div></header>
@@ -37,7 +37,7 @@ SELECT USER(), CURRENT_USER(), DATABASE();
 SHOW GRANTS;</pre></div><p>在授權結果中找 CREATE、ALTER 或 ALL PRIVILEGES，並查看 ON 後面的適用範圍。能登入不代表能在每個資料庫建表。</p></article>
 <div class="callout warning"><strong>修改密碼的語法</strong>　<code class="inline-code">ALTER USER</code> 指定要修改的帳號，<code class="inline-code">IDENTIFIED BY</code> 後面接新密碼。一般寫法如下，請依自己的練習環境替換引號內的內容。
 <p><code class="inline-code">ALTER USER '使用者'@'主機' IDENTIFIED BY '新密碼';</code></p>
-<p>原講義另列 <code class="inline-code">FLUSH PRIVILEGES;</code>，用途是重新載入授權表。使用 <code class="inline-code">ALTER USER</code> 成功修改後，權限系統已套用變更，無須再執行這一行。</p>
+<p><code class="inline-code">FLUSH PRIVILEGES;</code> 用來重新載入授權表。使用 <code class="inline-code">ALTER USER</code> 成功修改後，權限系統已套用變更，無須再執行這一行。</p>
 <strong>需要變更密碼時</strong>　先確認是自己的練習帳號。由有權限的人員在伺服器端使用 ALTER USER 變更密碼，再更新 HeidiSQL 工作階段的密碼並重新連線。只修改用戶端儲存的密碼，伺服器端的設定仍會維持原值。</div></section>
 <section class="section-block" id="part1">
         <div class="section-header"><div class="section-tag step-b">4</div>

@@ -20,7 +20,7 @@
     <button type="button" class="nav-print-btn" onclick="window.print()">列印講義</button>
   </div></nav>
   <header class="hero" id="top"><div class="hero-inner">
-    <div class="hero-badges"><span class="badge highlight">CH01-03</span><span class="badge">原講義 第 6 節</span><span class="badge">資料庫環境設定與 DDL 基礎</span></div>
+    <div class="hero-badges"><span class="badge highlight">CH01-03</span><span class="badge">第 6 節</span><span class="badge">資料庫環境設定與 DDL 基礎</span></div>
     <h1>DDL 語法說明<em>｜建立資料表與外鍵</em></h1><p>用資料定義語言（Data Definition Language，DDL）建立學生表與成績表。每做完一步，就在 HeidiSQL 查一次結構，確認資料庫實際採用的設定。</p>
     <div class="hero-meta-grid"><div class="meta-card"><div class="label">練習資料庫</div><div class="val">ddl_lab</div></div><div class="meta-card"><div class="label">建立</div><div class="val">CREATE</div></div><div class="meta-card"><div class="label">修改</div><div class="val">ALTER</div></div><div class="meta-card"><div class="label">驗證</div><div class="val">DESC、SHOW CREATE TABLE</div></div></div>
   </div></header>
@@ -108,13 +108,13 @@ DESC student;</pre></div><p>結構中應多出 age，允許 NULL。若重複執�
   ON DELETE NO ACTION
 );</pre></div>
 <h3>基本語法二｜建立資料表後再描述關係</h3>
-<p>若兩張資料表都已建立，可以用 <code class="inline-code">ALTER TABLE</code> 搭配 <code class="inline-code">ADD FOREIGN KEY</code> 補上關聯。原講義在這裡換了一組規則，刪除某位學生時，該生的成績一併刪除。若成績仍存在，就不允許修改該生的學號。</p>
+<p>若兩張資料表都已建立，可以用 <code class="inline-code">ALTER TABLE</code> 搭配 <code class="inline-code">ADD FOREIGN KEY</code> 補上關聯。下例採用另一組規則。刪除某位學生時，該生的成績一併刪除。若成績仍存在，就不允許修改該生的學號。</p>
 <div class="code-block"><div class="code-head">語法格式｜建表後加入</div><pre>ALTER TABLE 子表
   ADD FOREIGN KEY (子表欄位)
   REFERENCES 母表(母表主鍵欄位)
   ON DELETE CASCADE
   ON UPDATE NO ACTION;</pre></div>
-<p><strong>比較兩種寫法</strong>　建立外鍵的時機與連動規則可以分別選擇。原講義的學生與成績範例中，寫法一的更新與刪除都使用 CASCADE，寫法二將刪除改成 NO ACTION。下方實作統一採用寫法二的規則，方便只比較外鍵放在哪裡。</p>
+<p><strong>比較兩種寫法</strong>　建立外鍵的時機與連動規則可以分別選擇。以學生與成績為例，若更新學號和刪除學生都要連動，可寫成 <code class="inline-code">ON UPDATE CASCADE ON DELETE CASCADE</code>。若學生仍有成績時要禁止刪除，就把刪除規則改成 <code class="inline-code">ON DELETE NO ACTION</code>。下方兩個實例都採用後者，請比較外鍵寫在哪裡。</p>
 </article>
 <div class="relation"><b>student.sid</b><span>1 ──── N</span><b>score.student_id</b></div><div class="pair"><article class="lesson"><h3>寫法一｜建表時直接定義</h3><p>欄位定義完成後，用逗號接上外鍵約束。</p><div class="code-block"><div class="code-head"><span>04A｜與 CREATE TABLE 一起建立</span><button type="button" class="copy-btn">複製</button></div><pre><span class="sql-comment">-- 建立學生成績表 score（子表，N）</span>
 CREATE TABLE score (

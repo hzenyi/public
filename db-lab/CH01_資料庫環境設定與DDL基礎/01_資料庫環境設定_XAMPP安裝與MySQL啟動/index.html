@@ -2125,7 +2125,7 @@ SET NAMES utf8mb4;</pre>
           </div>
           <h3>新增資料表與設定欄位</h3>
           <p>進入編輯器後（預設為繁體中文介面），點擊左側面板的 <strong>「+ 新增資料表」</strong> 按鈕（紅框 1），即可建立新資料表；上方分頁（藍框 2）可隨時切換檢視「資料表」與「關聯」清單。</p>
-          <p>以講義教師範例 <strong><span class="inline-code">school_db</span></strong> 為例，依序建立兩張表：</p>
+          <p>以學校管理系統 <strong><span class="inline-code">school_db</span></strong> 為例，依序建立兩張表：</p>
           <ul>
             <li><strong>父表 <span class="inline-code">students</span>：</strong><span class="inline-code">sid</span>（PK, NOT NULL, AUTO_INCREMENT）、<span class="inline-code">name</span>、<span class="inline-code">department</span>、<span class="inline-code">status</span>、<span class="inline-code">create_at</span></li>
             <li><strong>子表 <span class="inline-code">log</span>：</strong><span class="inline-code">lid</span>（PK, NOT NULL, AUTO_INCREMENT）、<span class="inline-code">sid</span>（NOT NULL）、<span class="inline-code">loginTime</span>、<span class="inline-code">logoutTime</span></li>
@@ -2326,7 +2326,7 @@ ON UPDATE NO ACTION ON DELETE NO ACTION;</pre>
 
   <footer>
     <p>
-      本教材依據「資料庫環境設定與 DDL 基礎」單元講義製作｜實測環境：Windows 11 + XAMPP Portable 8.2.12 + HeidiSQL v12.23 + DrawDB<br>
+      資料庫環境設定與 DDL 基礎｜實測環境：Windows 11 + XAMPP Portable 8.2.12 + HeidiSQL v12.23 + DrawDB<br>
       官方來源：<a href="https://www.apachefriends.org/index.html" target="_blank" rel="noopener noreferrer">Apache Friends</a> ／ <a href="https://sourceforge.net/projects/xampp/files/XAMPP%20Windows/8.2.12/" target="_blank" rel="noopener noreferrer">SourceForge XAMPP 8.2.12</a> ／ <a href="https://www.heidisql.com/download.php" target="_blank" rel="noopener noreferrer">HeidiSQL</a> ／ <a href="https://www.drawdb.app/" target="_blank" rel="noopener noreferrer">DrawDB</a>
     </p>
   </footer>

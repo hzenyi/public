@@ -20,7 +20,7 @@
     <button type="button" class="nav-print-btn" onclick="window.print()">列印講義</button>
   </div></nav>
   <header class="hero" id="top"><div class="hero-inner">
-    <div class="hero-badges"><span class="badge highlight">CH01-04</span><span class="badge">原講義 第 7 節</span><span class="badge">資料庫環境設定與 DDL 基礎</span></div>
+    <div class="hero-badges"><span class="badge highlight">CH01-04</span><span class="badge">第 7 節</span><span class="badge">資料庫環境設定與 DDL 基礎</span></div>
     <h1>教師示範<em>｜學校管理系統</em></h1><p>一位學生一天可能登入好幾次。用學號找出學生，再用另一個流水號區分每次登入，才能保留完整紀錄。</p>
     <div class="hero-meta-grid"><div class="meta-card"><div class="label">資料庫</div><div class="val">school_db</div></div><div class="meta-card"><div class="label">母表</div><div class="val">students 學生</div></div><div class="meta-card"><div class="label">子表</div><div class="val">log 登入紀錄</div></div><div class="meta-card"><div class="label">關聯</div><div class="val">每次登入屬於一位學生</div></div></div>
   </div></header>
@@ -45,11 +45,17 @@
 <section class="section-block" id="part1">
         <div class="section-header"><div class="section-tag step-b">B</div>
         <div><h2>在 HeidiSQL 建立兩張表</h2><p>先建立資料庫，再建立母表與子表。每段執行一次，遇到錯誤先停下來確認。</p></div></div>
-        <div class="callout warning">若第一單元已使用 school_db，請將下方 CREATE DATABASE 和 USE 的名稱一起改成未使用的名稱，例如 school_demo_01。確認 SELECT DATABASE() 的結果後再建表。</div><article class="lesson"><h3>準備示範環境</h3>
-<p>原講義從清空舊練習庫開始。<code class="inline-code">IF EXISTS</code> 表示目標存在時才進行操作，<code class="inline-code">DROP DATABASE IF EXISTS school_db;</code> 仍會刪除既有資料庫及資料。這裡改用全新的空白庫，保留第一單元的成果。</p><p>先用 <code class="inline-code">CREATE DATABASE</code> 建立資料庫，再用 <code class="inline-code">USE</code> 選取它。<code class="inline-code">SELECT DATABASE();</code> 可以核對目前的庫名。</p><div class="code-block"><div class="code-head"><span>01｜建立並選取資料庫</span><button type="button" class="copy-btn">複製</button></div><pre><span class="sql-comment">-- 0. 環境建立</span>
-<span class="sql-comment">-- 建立資料庫 school_db</span>
+        <article class="lesson"><h3>準備示範環境</h3>
+<p>每次重新示範時，先用 <code class="inline-code">DROP DATABASE</code> 刪除舊的練習資料庫。加上 <code class="inline-code">IF EXISTS</code>，表示只有在資料庫存在時才刪除。第一次練習時，即使還沒有這個資料庫，也可以繼續執行下一行。</p>
+<p>先用 <code class="inline-code">CREATE DATABASE</code> 建立資料庫，再用 <code class="inline-code">USE</code> 選取它。<code class="inline-code">SELECT DATABASE();</code> 可以核對目前的庫名。</p>
+<div class="callout warning"><strong>執行前請確認</strong>　第一行 SQL 會刪除 <code class="inline-code">school_db</code> 內的所有資料表與資料。請確認連到自己的練習環境，若要保留第一單元的成果，請先備份。</div>
+<div class="code-block"><div class="code-head"><span>01｜重建並選取資料庫</span><button type="button" class="copy-btn">複製</button></div><pre><span class="sql-comment">-- 0. 環境建立</span>
+DROP DATABASE IF EXISTS school_db;
+
+<span class="sql-comment">-- 建立資料庫</span>
 CREATE DATABASE school_db;
-<span class="sql-comment">-- 使用剛建立的資料庫</span>
+
+<span class="sql-comment">-- 使用資料庫</span>
 USE school_db;
 <span class="sql-comment">-- 確認目前操作的資料庫</span>
 SELECT DATABASE();</pre></div></article>

@@ -20,7 +20,7 @@
     <button type="button" class="nav-print-btn" onclick="window.print()">列印講義</button>
   </div></nav>
   <header class="hero" id="top"><div class="hero-inner">
-    <div class="hero-badges"><span class="badge highlight">CH01-05</span><span class="badge">原講義 第 7 節</span><span class="badge">資料庫環境設定與 DDL 基礎</span></div>
+    <div class="hero-badges"><span class="badge highlight">CH01-05</span><span class="badge">第 7 節</span><span class="badge">資料庫環境設定與 DDL 基礎</span></div>
     <h1>學生練習<em>｜公司資料庫</em></h1><p>公司有多個部門，每位員工隸屬一個部門。請從欄位規格畫出關聯圖，再自行撰寫 SQL，最後用查詢結果驗證設計。</p>
     <div class="hero-meta-grid"><div class="meta-card"><div class="label">資料庫</div><div class="val">company_db</div></div><div class="meta-card"><div class="label">母表</div><div class="val">departments 部門</div></div><div class="meta-card"><div class="label">子表</div><div class="val">employees 員工</div></div><div class="meta-card"><div class="label">驗證</div><div class="val">欄位結構與外鍵規則</div></div></div>
   </div></header>
@@ -67,7 +67,7 @@ SHOW CREATE TABLE employees;</pre></div><div class="scroll" tabindex="0"><table>
 </tbody></table></div><details><summary>找不到外鍵規則時怎麼查？</summary><p>參考教師示範最後一段查詢，把篩選的資料表名稱換成 employees。若結果為空，先核對目前資料庫，再檢查外鍵是否建立成功。</p></details></article>
 </section>
 <section class="section-block" id="faq">
-<div class="section-header"><div class="section-tag step-d">8</div><div><h2>常見問題與備註</h2><p>完成實作後，對照原講義第 8 節檢查執行結果。</p></div></div>
+<div class="section-header"><div class="section-tag step-d">8</div><div><h2>常見問題與備註</h2><p>完成實作後，請從分號、自動編號和警告訊息三方面檢查執行結果。</p></div></div>
 <article class="lesson"><h3>執行 SQL 時要留意的三件事</h3>
 <ol><li><strong>分號</strong>　每一個完整的 SQL 指令結尾要有 <code class="inline-code">;</code>。建表語法可以分成多行，欄位之間用逗號，最後的右括號後才加分號。</li>
 <li><strong>自動編號</strong>　刪除一筆資料後，已有的編號不會重新排列。下一筆資料通常會繼續往後編號，不會自動補回中間的空缺。</li>
