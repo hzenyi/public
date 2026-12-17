@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CH01-03｜DDL 語法說明｜資料庫實習</title>
+  <link rel="stylesheet" href="../lesson.css">
+  <script defer src="../lesson.js"></script>
+</head>
+<body data-unit="03">
+  <div class="read-progress" id="readProgress"></div>
+  <nav class="top-nav" aria-label="教材導覽列"><div class="nav-inner">
+    <a href="../../index.html#chapters" class="nav-back">← 課程總覽</a>
+    <a href="#top" class="brand"><span class="brand-dot"></span>CH01-03 資料庫實習</a>
+    <div class="nav-links"><a href="#part0">建立</a>
+<a href="#part1">修改</a>
+<a href="#part2">外鍵</a>
+<a href="#part3">刪除</a>
+<a href="#checklist">檢核表</a></div>
+    <button type="button" class="nav-print-btn" onclick="window.print()">列印講義</button>
+  </div></nav>
+  <header class="hero" id="top"><div class="hero-inner">
+    <div class="hero-badges"><span class="badge highlight">CH01-03</span><span class="badge">原講義 第 6 節</span><span class="badge">資料庫環境設定與 DDL 基礎</span></div>
+    <h1>DDL 語法說明<em>｜建立資料表與外鍵</em></h1><p>用資料定義語言（Data Definition Language，DDL）建立學生表與成績表。每做完一步，就在 HeidiSQL 查一次結構，確認資料庫實際採用的設定。</p>
+    <div class="hero-meta-grid"><div class="meta-card"><div class="label">練習資料庫</div><div class="val">ddl_lab</div></div><div class="meta-card"><div class="label">建立</div><div class="val">CREATE</div></div><div class="meta-card"><div class="label">修改</div><div class="val">ALTER</div></div><div class="meta-card"><div class="label">驗證</div><div class="val">DESC、SHOW CREATE TABLE</div></div></div>
+  </div></header>
+  <main><section class="section-block" id="part0">
+        <div class="section-header"><div class="section-tag step-a">A</div>
+        <div><h2>建立資料庫與母表</h2><p>以下各段依序執行。請使用全新的練習庫，若名稱已存在，先改用另一個未使用的名稱並同步修改 USE。</p></div></div>
+        <article class="lesson"><h3>建立並選取資料庫</h3><div class="code-block"><div class="code-head"><span>01｜建立練習空間</span><button type="button" class="copy-btn">複製</button></div><pre>CREATE DATABASE ddl_lab
+  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE ddl_lab;
+SELECT DATABASE();</pre></div><p>最後一行應回傳 ddl_lab。USE 只切換目前連線所使用的資料庫。換連線後要再次確認。</p></article>
+<article class="lesson"><h3>定義學生表</h3><div class="code-block"><div class="code-head"><span>02｜建立 student</span><button type="button" class="copy-btn">複製</button></div><pre>CREATE TABLE student (
+  sid INT PRIMARY KEY AUTO_INCREMENT,
+  name VARCHAR(50) NOT NULL
+) ENGINE=InnoDB;
+DESC student;</pre></div><p>檢查 sid 的 Key 為 PRI、Extra 包含 auto_increment，name 的 Null 為 NO。欄位之間用逗號分隔，整段指令結尾用分號。</p></article>
+</section>
+<section class="section-block" id="part1">
+        <div class="section-header"><div class="section-tag step-b">B</div>
+        <div><h2>替既有資料表增加欄位</h2><p>臨時需要記錄年齡時，可以直接修改資料表結構。</p></div></div>
+        <article class="lesson"><h3>新增 age 並比對前後差異</h3><div class="code-block"><div class="code-head"><span>03｜ALTER TABLE</span><button type="button" class="copy-btn">複製</button></div><pre>ALTER TABLE student ADD age INT;
+DESC student;</pre></div><p>結構中應多出 age，允許 NULL。若重複執行 ADD，會出現欄位已存在的錯誤。只需再執行 DESC 即可查看結果。</p></article>
+</section>
+<section class="section-block" id="part2">
+        <div class="section-header"><div class="section-tag step-c">C</div>
+        <div><h2>兩種建立外鍵的時機</h2><p>兩種寫法擇一執行。都讓學號同步更新，並在學生仍有成績時阻止刪除。</p></div></div>
+        <div class="relation"><b>student.sid</b><span>1 ──── N</span><b>score.student_id</b></div><div class="pair"><article class="lesson"><h3>寫法一｜建表時直接定義</h3><p>欄位定義完成後，用逗號接上外鍵約束。</p><div class="code-block"><div class="code-head"><span>04A｜與 CREATE TABLE 一起建立</span><button type="button" class="copy-btn">複製</button></div><pre>CREATE TABLE score (
+  score_id INT PRIMARY KEY,
+  student_id INT NOT NULL,
+  score INT,
+  CONSTRAINT fk_score_student
+    FOREIGN KEY (student_id)
+    REFERENCES student(sid)
+    ON UPDATE CASCADE
+    ON DELETE NO ACTION
+) ENGINE=InnoDB;</pre></div></article>
+<article class="lesson"><h3>寫法二｜建表後再加上外鍵</h3><p>先建立欄位，再用 ALTER TABLE 加入約束。</p><div class="code-block"><div class="code-head"><span>04B｜分兩段建立</span><button type="button" class="copy-btn">複製</button></div><pre>CREATE TABLE score (
+  score_id INT PRIMARY KEY,
+  student_id INT NOT NULL,
+  score INT
+) ENGINE=InnoDB;
+
+ALTER TABLE score
+  ADD CONSTRAINT fk_score_student
+  FOREIGN KEY (student_id)
+  REFERENCES student(sid)
+  ON UPDATE CASCADE
+  ON DELETE NO ACTION;</pre></div></article>
+</div><article class="lesson"><h3>檢查外鍵是否真的建立</h3><div class="code-block"><div class="code-head"><span>05｜查看完整建表語法</span><button type="button" class="copy-btn">複製</button></div><pre>SHOW CREATE TABLE score;</pre></div><p>找出 FOREIGN KEY、REFERENCES 和 ON UPDATE CASCADE。部分版本會省略預設的限制動作。若要讓刪除也連動，兩種寫法都能使用 ON DELETE CASCADE。</p><details><summary>建立外鍵失敗，要從哪裡找？</summary><p>先確認目前選取的資料庫及母表是否存在。兩表都使用 InnoDB，參照欄位與被參照欄位的整數型態及正負號設定要相符。若子表已有資料，還要檢查是否有找不到母表的值。</p></details></article>
+</section>
+<section class="section-block" id="part3">
+        <div class="section-header"><div class="section-tag step-d">D</div>
+        <div><h2>讀懂 DROP 的影響範圍</h2><p>本節只判讀語法，保留前面建立的練習資料。</p></div></div>
+        <article class="lesson"><h3>刪除前先確認物件與相依關係</h3><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">語法示意</th><th scope="col">影響範圍</th></tr></thead><tbody><tr><td>DROP TABLE 表名;</td><td>移除整張表，包含結構和資料。若有外鍵參照，通常須先處理子表的相依關係。</td></tr>
+<tr><td>DROP DATABASE 庫名;</td><td>移除整個資料庫及其中的資料表。</td></tr>
+</tbody></table></div><div class="callout warning">DROP 通常無法用 ROLLBACK 復原。執行前先確認授權、目標與備份。只想查看結構時，使用 DESC 即可。</div></article>
+</section>
+<section class="section-block" id="checklist">
+      <div class="section-header">
+        <div class="section-tag step-check">✓</div>
+        <div>
+          <h2>實作完成檢核表</h2>
+          <p>每完成一項即可打勾紀錄進度（進度自動儲存於目前瀏覽器）。</p>
+        </div>
+      </div>
+
+      <div class="checklist-card">
+        <div class="check-progress-wrap">
+          <div class="check-bar" aria-label="完成進度條">
+            <div class="check-bar-fill" id="checkBarFill"></div>
+          </div>
+          <span class="check-stat" id="checkStat">已完成 0 / 4 項</span>
+        </div>
+
+        <ul class="check-list" id="checkList"><li><label><input type="checkbox" data-id="c0"><span>SELECT DATABASE() 顯示自己建立的練習庫。</span></label></li>
+<li><label><input type="checkbox" data-id="c1"><span>能從 DESC 找到主鍵、自動編號及新增的 age 欄位。</span></label></li>
+<li><label><input type="checkbox" data-id="c2"><span>已選一種寫法建立 score，並核對外鍵方向。</span></label></li>
+<li><label><input type="checkbox" data-id="c3"><span>能說明 DROP TABLE 與 DROP DATABASE 各自影響哪些資料。</span></label></li>
+</ul>
+
+        <div class="check-actions">
+          <button type="button" class="reset-btn" id="resetChecks">重設檢核表</button>
+        </div>
+      </div>
+    </section>
+
+    <nav class="paging" aria-label="單元切換"><a href="../02_登入權限與資料型態及核心概念/index.html">← 登入權限、資料型態與核心概念</a><a href="../04_教師示範_學校管理系統/index.html">下一單元｜教師示範｜學校管理系統 →</a></nav>
+  </main>
+  <footer>資料庫實習｜CH01 資料庫環境設定與 DDL 基礎 · 第 6 節　<a href="#top">回到頁首 ↑</a></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

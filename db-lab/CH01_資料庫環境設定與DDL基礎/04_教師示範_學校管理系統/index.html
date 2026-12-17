@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CH01-04｜教師示範｜學校管理系統｜資料庫實習</title>
+  <link rel="stylesheet" href="../lesson.css">
+  <script defer src="../lesson.js"></script>
+</head>
+<body data-unit="04">
+  <div class="read-progress" id="readProgress"></div>
+  <nav class="top-nav" aria-label="教材導覽列"><div class="nav-inner">
+    <a href="../../index.html#chapters" class="nav-back">← 課程總覽</a>
+    <a href="#top" class="brand"><span class="brand-dot"></span>CH01-04 資料庫實習</a>
+    <div class="nav-links"><a href="#part0">規劃</a>
+<a href="#part1">建表</a>
+<a href="#part2">建立關聯</a>
+<a href="#part3">驗證</a>
+<a href="#checklist">檢核表</a></div>
+    <button type="button" class="nav-print-btn" onclick="window.print()">列印講義</button>
+  </div></nav>
+  <header class="hero" id="top"><div class="hero-inner">
+    <div class="hero-badges"><span class="badge highlight">CH01-04</span><span class="badge">原講義 第 7 節</span><span class="badge">資料庫環境設定與 DDL 基礎</span></div>
+    <h1>教師示範<em>｜學校管理系統</em></h1><p>一位學生一天可能登入好幾次。用學號找出學生，再用另一個流水號區分每次登入，才能保留完整紀錄。</p>
+    <div class="hero-meta-grid"><div class="meta-card"><div class="label">資料庫</div><div class="val">school_db</div></div><div class="meta-card"><div class="label">母表</div><div class="val">students 學生</div></div><div class="meta-card"><div class="label">子表</div><div class="val">log 登入紀錄</div></div><div class="meta-card"><div class="label">關聯</div><div class="val">每次登入屬於一位學生</div></div></div>
+  </div></header>
+  <main><section class="section-block" id="part0">
+        <div class="section-header"><div class="section-tag step-a">A</div>
+        <div><h2>在 DrawDB 畫出一對多關聯</h2><p>選擇 MySQL，建立下列兩張表。先依欄位表設定主鍵、必填與預設值，再連接兩個 sid。</p></div></div>
+        <div class="relation"><b>students.sid</b><span>1 ──── N</span><b>log.sid</b></div><article class="lesson"><h3>學生表 students</h3><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">欄位</th><th scope="col">資料型態</th><th scope="col">約束與預設值</th><th scope="col">用途</th></tr></thead><tbody><tr><td>sid</td><td>INT</td><td>PRIMARY KEY、NOT NULL、AUTO_INCREMENT</td><td>唯一學號</td></tr>
+<tr><td>name</td><td>VARCHAR(50)</td><td>NOT NULL</td><td>姓名</td></tr>
+<tr><td>department</td><td>VARCHAR(50)</td><td>NOT NULL</td><td>系所</td></tr>
+<tr><td>status</td><td>CHAR(1)</td><td>DEFAULT 'A'</td><td>A 在學，D 休學</td></tr>
+<tr><td>create_at</td><td>TIMESTAMP</td><td>DEFAULT CURRENT_TIMESTAMP</td><td>建立時間</td></tr>
+</tbody></table></div></article>
+<article class="lesson"><h3>登入紀錄表 log</h3><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">欄位</th><th scope="col">資料型態</th><th scope="col">約束與預設值</th><th scope="col">用途</th></tr></thead><tbody><tr><td>lid</td><td>INT</td><td>PRIMARY KEY、NOT NULL、AUTO_INCREMENT</td><td>每次登入的流水號</td></tr>
+<tr><td>sid</td><td>INT</td><td>NOT NULL、FOREIGN KEY</td><td>對應 students.sid</td></tr>
+<tr><td>loginTime</td><td>DATETIME</td><td>允許 NULL</td><td>登入時間</td></tr>
+<tr><td>logoutTime</td><td>DATETIME</td><td>允許 NULL</td><td>尚未登出時可留為 NULL</td></tr>
+</tbody></table></div><p>回看<a href='../01_資料庫環境設定_XAMPP安裝與MySQL啟動/index.html#step-e'>第一單元的 DrawDB 圖例</a>。這次要明確設定狀態和建立時間的預設值，並將刪除規則改成 CASCADE。匯出後先比對下方範例，建表只執行一份。</p></article>
+</section>
+<section class="section-block" id="part1">
+        <div class="section-header"><div class="section-tag step-b">B</div>
+        <div><h2>在 HeidiSQL 建立兩張表</h2><p>先建立資料庫，再建立母表與子表。每段執行一次，遇到錯誤先停下來確認。</p></div></div>
+        <div class="callout warning">若第一單元已使用 school_db，請將下方 CREATE DATABASE 和 USE 的名稱一起改成未使用的名稱，例如 school_demo_01。確認 SELECT DATABASE() 的結果後再建表。</div><article class="lesson"><h3>準備示範環境</h3><div class="code-block"><div class="code-head"><span>01｜建立並選取資料庫</span><button type="button" class="copy-btn">複製</button></div><pre>CREATE DATABASE school_db
+  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE school_db;
+SELECT DATABASE();</pre></div></article>
+<div class="pair"><article class="lesson"><h3>先建立學生表</h3><div class="code-block"><div class="code-head"><span>02｜母表</span><button type="button" class="copy-btn">複製</button></div><pre>CREATE TABLE students (
+  sid INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+  name VARCHAR(50) NOT NULL,
+  department VARCHAR(50) NOT NULL,
+  status CHAR(1) DEFAULT 'A',
+  create_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;</pre></div></article>
+<article class="lesson"><h3>再建立登入紀錄表</h3><div class="code-block"><div class="code-head"><span>03｜子表</span><button type="button" class="copy-btn">複製</button></div><pre>CREATE TABLE `log` (
+  lid INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+  sid INT NOT NULL,
+  loginTime DATETIME,
+  logoutTime DATETIME
+) ENGINE=InnoDB;</pre></div></article>
+</div></section>
+<section class="section-block" id="part2">
+        <div class="section-header"><div class="section-tag step-c">C</div>
+        <div><h2>把登入紀錄連回學生</h2><p>log.sid 接收學生表既有的學號。這個欄位可以重複，只有 lid 要為每次登入產生新編號。</p></div></div>
+        <article class="lesson"><h3>設定外鍵與連動規則</h3><div class="code-block"><div class="code-head"><span>04｜替子表加上外鍵</span><button type="button" class="copy-btn">複製</button></div><pre>ALTER TABLE `log`
+  ADD CONSTRAINT fk_log_student
+  FOREIGN KEY (sid) REFERENCES students(sid)
+  ON UPDATE NO ACTION
+  ON DELETE CASCADE;</pre></div><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">操作情境</th><th scope="col">假設學號 101 有兩筆登入紀錄</th></tr></thead><tbody><tr><td>修改學號</td><td>NO ACTION 阻止變更被參照的學號。</td></tr>
+<tr><td>刪除學生</td><td>CASCADE 同時刪除兩筆登入紀錄。</td></tr>
+<tr><td>修改姓名</td><td>沒有改到 sid，兩筆登入紀錄仍指向原學生。</td></tr>
+</tbody></table></div></article>
+</section>
+<section class="section-block" id="part3">
+        <div class="section-header"><div class="section-tag step-d">D</div>
+        <div><h2>從查詢結果檢查設計</h2><p>比對欄位、索引和外鍵規則，無須刪除資料來測試。</p></div></div>
+        <article class="lesson"><h3>查看資料表結構</h3><div class="code-block"><div class="code-head"><span>05｜核對兩表</span><button type="button" class="copy-btn">複製</button></div><pre>DESC students;
+DESC `log`;
+SHOW CREATE TABLE `log`;</pre></div><p>students 有 5 欄，log 有 4 欄。兩個主鍵的 Extra 都應包含 auto_increment。檢查 status 的預設值是 A，create_at 的預設值是目前時間。</p><div class="code-block"><div class="code-head"><span>06｜查看更新與刪除規則</span><button type="button" class="copy-btn">複製</button></div><pre>SELECT TABLE_NAME, REFERENCED_TABLE_NAME, UPDATE_RULE, DELETE_RULE
+FROM information_schema.REFERENTIAL_CONSTRAINTS
+WHERE CONSTRAINT_SCHEMA = DATABASE()
+  AND TABLE_NAME = 'log';</pre></div><p>應看到 log 參照 students，更新規則為 NO ACTION 或等效的 RESTRICT，刪除規則為 CASCADE。</p><details><summary>為什麼 DESC 看到 MUL 還要再查一次？</summary><p>MUL 表示這個欄位是允許重複值的索引首欄，無法單靠它確認參照哪張表或刪除規則。</p></details></article>
+</section>
+<section class="section-block" id="checklist">
+      <div class="section-header">
+        <div class="section-tag step-check">✓</div>
+        <div>
+          <h2>實作完成檢核表</h2>
+          <p>每完成一項即可打勾紀錄進度（進度自動儲存於目前瀏覽器）。</p>
+        </div>
+      </div>
+
+      <div class="checklist-card">
+        <div class="check-progress-wrap">
+          <div class="check-bar" aria-label="完成進度條">
+            <div class="check-bar-fill" id="checkBarFill"></div>
+          </div>
+          <span class="check-stat" id="checkStat">已完成 0 / 4 項</span>
+        </div>
+
+        <ul class="check-list" id="checkList"><li><label><input type="checkbox" data-id="c0"><span>已畫出 students 與 log 的一對多關聯。</span></label></li>
+<li><label><input type="checkbox" data-id="c1"><span>能區分學生編號 sid 與登入流水號 lid。</span></label></li>
+<li><label><input type="checkbox" data-id="c2"><span>已比對兩張表的欄位數與預設值。</span></label></li>
+<li><label><input type="checkbox" data-id="c3"><span>查詢結果顯示更新受限、刪除連動。</span></label></li>
+</ul>
+
+        <div class="check-actions">
+          <button type="button" class="reset-btn" id="resetChecks">重設檢核表</button>
+        </div>
+      </div>
+    </section>
+
+    <nav class="paging" aria-label="單元切換"><a href="../03_DDL語法說明/index.html">← DDL 語法說明</a><a href="../05_學生練習_公司資料庫/index.html">下一單元｜學生練習｜公司資料庫 →</a></nav>
+  </main>
+  <footer>資料庫實習｜CH01 資料庫環境設定與 DDL 基礎 · 第 7 節　<a href="#top">回到頁首 ↑</a></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

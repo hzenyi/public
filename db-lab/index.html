@@ -572,6 +572,14 @@
       .ch-card { padding: 20px 18px; }
       .lesson-link { flex-direction: column; align-items: flex-start; }
     }
+  .ch-card.ready { grid-column:1 / -1 }
+    .ready .lesson-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)) }
+    .ready .lesson-link { height:100% }
+    .ready .lesson-list li:first-child { grid-column:1 / -1 }
+    @media(max-width:800px) {
+      .ready .lesson-list { grid-template-columns:1fr }
+      .lesson-link .meta { min-width:0; overflow-wrap:anywhere }
+    }
   </style>
 </head>
 <body>
@@ -614,7 +622,7 @@
       <aside class="hero-stats" aria-label="課程進度摘要">
         <div class="stat-row">
           <div class="stat-box">
-            <div class="n">1</div>
+            <div class="n">5</div>
             <div class="t">已上線單元</div>
           </div>
           <div class="stat-box sky">
@@ -672,13 +680,13 @@
 
       <div class="chapters-grid">
         <!-- CH01 -->
-        <article class="ch-card mint ready reveal">
+        <article class="ch-card mint ready">
           <div class="ch-top">
             <span class="ch-code">CH01</span>
-            <span class="status-pill live">已上線 · 1 單元</span>
+            <span class="status-pill live">已上線 · 5 單元</span>
           </div>
           <h3>資料庫環境設定與 DDL 基礎</h3>
-          <p class="ch-desc">建立本機 MySQL 開發環境、解決中文亂碼，並使用 DrawDB 完成視覺化資料庫設計。</p>
+          <p class="ch-desc">從環境設定、資料型態與外鍵開始，跟著示範建立學校管理系統，再獨立完成公司資料庫。</p>
           <ul class="lesson-list">
             <li>
               <a class="lesson-link" href="./CH01_資料庫環境設定與DDL基礎/01_資料庫環境設定_XAMPP安裝與MySQL啟動/index.html">
@@ -686,6 +694,34 @@
                   <span>01｜資料庫環境設定：步驟 A～E 圖文教材</span>
                   <small>XAMPP・MySQL・HeidiSQL・utf8mb4・DrawDB（25 張實測截圖＋12 項檢核表）</small>
                 </div>
+                <span class="go">開啟 →</span>
+              </a>
+            </li>
+            <li>
+              <a class="lesson-link" href="./CH01_資料庫環境設定與DDL基礎/02_登入權限與資料型態及核心概念/index.html">
+                <div class="meta"><span>02｜登入權限、資料型態與核心概念</span>
+                  <small>第 3～5 節 · 登入與權限・欄位設計・主鍵與外鍵</small></div>
+                <span class="go">開啟 →</span>
+              </a>
+            </li>
+            <li>
+              <a class="lesson-link" href="./CH01_資料庫環境設定與DDL基礎/03_DDL語法說明/index.html">
+                <div class="meta"><span>03｜DDL 語法說明</span>
+                  <small>第 6 節 · 建立與修改資料表・兩種外鍵寫法・刪除指令</small></div>
+                <span class="go">開啟 →</span>
+              </a>
+            </li>
+            <li>
+              <a class="lesson-link" href="./CH01_資料庫環境設定與DDL基礎/04_教師示範_學校管理系統/index.html">
+                <div class="meta"><span>04｜教師示範｜學校管理系統</span>
+                  <small>第 7 節 · school_db・學生與登入紀錄・驗證關聯</small></div>
+                <span class="go">開啟 →</span>
+              </a>
+            </li>
+            <li>
+              <a class="lesson-link" href="./CH01_資料庫環境設定與DDL基礎/05_學生練習_公司資料庫/index.html">
+                <div class="meta"><span>05｜學生練習｜公司資料庫</span>
+                  <small>第 7 節 · company_db・部門與員工・實作自評</small></div>
                 <span class="go">開啟 →</span>
               </a>
             </li>
@@ -794,7 +830,7 @@
   <footer>
     <p>資料庫實習｜課程教材總覽 ｜ 國立彰化師範大學附屬高級工業職業學校 資訊科</p>
     <p style="margin-top:6px;">
-      <a href="../">返回公開頁面首頁</a> ｜ 更新日期：2026.12.16
+      <a href="../">返回公開頁面首頁</a> ｜ 更新日期：2026.12.17
     </p>
   </footer>
 

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CH01-02｜登入權限、資料型態與核心概念｜資料庫實習</title>
+  <link rel="stylesheet" href="../lesson.css">
+  <script defer src="../lesson.js"></script>
+</head>
+<body data-unit="02">
+  <div class="read-progress" id="readProgress"></div>
+  <nav class="top-nav" aria-label="教材導覽列"><div class="nav-inner">
+    <a href="../../index.html#chapters" class="nav-back">← 課程總覽</a>
+    <a href="#top" class="brand"><span class="brand-dot"></span>CH01-02 資料庫實習</a>
+    <div class="nav-links"><a href="#part0">登入權限</a>
+<a href="#part1">資料型態</a>
+<a href="#part2">主鍵與外鍵</a>
+<a href="#checklist">檢核表</a></div>
+    <button type="button" class="nav-print-btn" onclick="window.print()">列印講義</button>
+  </div></nav>
+  <header class="hero" id="top"><div class="hero-inner">
+    <div class="hero-badges"><span class="badge highlight">CH01-02</span><span class="badge">原講義 第 3～5 節</span><span class="badge">資料庫環境設定與 DDL 基礎</span></div>
+    <h1>登入權限、資料型態與<em>核心概念</em></h1><p>學號 0001 和成績 90 都只用了數字。哪一個適合做加減運算？哪一個去掉前面的 0 就會改變原意？從這兩個欄位開始設計成績表。</p>
+    <div class="hero-meta-grid"><div class="meta-card"><div class="label">連線工具</div><div class="val">HeidiSQL</div></div><div class="meta-card"><div class="label">資料型態</div><div class="val">數值、字串、日期時間</div></div><div class="meta-card"><div class="label">資料結構</div><div class="val">資料庫、表、欄、列</div></div><div class="meta-card"><div class="label">關聯</div><div class="val">學生 1 對 N 筆成績</div></div></div>
+  </div></header>
+  <main><section class="section-block" id="part0">
+        <div class="section-header"><div class="section-tag step-a">3</div>
+        <div><h2>登入與權限管理</h2><p>先確認連到哪一台主機、以誰的身分執行 SQL。</p></div></div>
+        <article class="lesson"><h3>在 HeidiSQL 檢查目前連線</h3><ol><li>開啟工作階段管理員，選擇上一單元設定的本機連線，確認主機與連接埠。</li><li>開啟連線，在「查詢」分頁分別執行下列指令。</li><li>第一個結果顯示登入身分、伺服器用來判斷權限的帳號及目前資料庫。尚未選庫時，第三欄會是 NULL。</li></ol><div class="code-block"><div class="code-head"><span>查詢目前身分與授權</span><button type="button" class="copy-btn">複製</button></div><pre>SELECT USER(), CURRENT_USER(), DATABASE();
+SHOW GRANTS;</pre></div><p>在授權結果中找 CREATE、ALTER 或 ALL PRIVILEGES，並查看 ON 後面的適用範圍。能登入不代表能在每個資料庫建表。</p></article>
+<div class="callout warning"><strong>需要變更密碼時</strong>　先確認是自己的練習帳號。由有權限的人員在伺服器端使用 ALTER USER 變更密碼，再更新 HeidiSQL 工作階段的密碼並重新連線。只修改用戶端儲存的密碼，伺服器端的設定仍會維持原值。</div></section>
+<section class="section-block" id="part1">
+        <div class="section-header"><div class="section-tag step-b">4</div>
+        <div><h2>依照用途選擇資料型態</h2><p>先寫出欄位可能出現的值，再決定長度、精度和是否允許 NULL。</p></div></div>
+        <article class="lesson"><h3>常用資料型態與場景</h3><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">資料型態</th><th scope="col">範例值</th><th scope="col">選用時機與限制</th></tr></thead><tbody><tr><td>INT</td><td>90</td><td>整數成績或內部流水號。需要保留前導零的代碼可改用字串。</td></tr>
+<tr><td>DECIMAL(6,2)</td><td>1250.50</td><td>總共 6 位，其中 2 位小數。正數最大為 9999.99。</td></tr>
+<tr><td>CHAR(4)</td><td>0001</td><td>固定 4 個字元的代碼。n 指字元數，實際位元組數依編碼而定。</td></tr>
+<tr><td>VARCHAR(50)</td><td>資訊科</td><td>長度可變，最多 50 個字元。</td></tr>
+<tr><td>DATE</td><td>2026-09-01</td><td>入學日期，只需要年月日。</td></tr>
+<tr><td>TIME</td><td>08:10:00</td><td>上課時間，只需要時分秒。</td></tr>
+<tr><td>DATETIME</td><td>2026-09-01 08:10:00</td><td>記錄特定日期與時間，例如登入時間。</td></tr>
+<tr><td>TIMESTAMP</td><td>CURRENT_TIMESTAMP</td><td>可搭配 DEFAULT CURRENT_TIMESTAMP，在新增時自動記下當下時間，讀寫時會依連線時區換算。</td></tr>
+</tbody></table></div></article>
+<article class="lesson"><h3>必填、未知與預設值</h3><p><strong>NOT NULL</strong> 禁止 NULL。空字串和數字 0 都是具體的值，仍可能通過這項限制。若姓名不能為空字串，還要另外檢查內容。</p><p>新增登入紀錄時，登出時間還不知道，可以先保留 NULL。狀態欄位設定 DEFAULT 'A' 後，新增時省略該欄，就會採用 A。</p><details><summary>想一想｜總價 10000.00 可以存入 DECIMAL(6,2) 嗎？</summary><p>整數部分有 5 位，超過可用的 4 位。若要容納這個數值，至少要用 DECIMAL(7,2)。</p></details></article>
+</section>
+<section class="section-block" id="part2">
+        <div class="section-header"><div class="section-tag step-c">5</div>
+        <div><h2>從一筆紀錄讀懂主鍵與外鍵</h2><p>資料庫可以包含多張資料表。每張表用欄位描述屬性，每一列就是一筆紀錄。</p></div></div>
+        <div class="pair"><article class="lesson"><h3>學生表 student｜母表</h3><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">sid</th><th scope="col">name</th></tr></thead><tbody><tr><td>101</td><td>甲生</td></tr>
+<tr><td>102</td><td>乙生</td></tr>
+</tbody></table></div><p>sid 是主鍵，值必須唯一且不可為 NULL。</p></article>
+<article class="lesson"><h3>成績表 score｜子表</h3><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">score_id</th><th scope="col">student_id</th><th scope="col">score</th></tr></thead><tbody><tr><td>1</td><td>101</td><td>90</td></tr>
+<tr><td>2</td><td>101</td><td>85</td></tr>
+<tr><td>3</td><td>102</td><td>88</td></tr>
+</tbody></table></div><p>每筆成績用 score_id 識別。student_id 是外鍵，可以重複。</p></article>
+</div><div class="relation"><b>student.sid</b><span>1 ──── N</span><b>score.student_id</b></div><article class="lesson"><h3>為什麼 101 出現了兩次？</h3><p>甲生有兩筆成績。沿著 student_id 回到學生表，都會找到同一位學生。這就是一對多。若 student_id 為必填，填入母表不存在的 103，外鍵會拒絕這筆資料。</p><p>整數主鍵常搭配 <strong>AUTO_INCREMENT</strong>，由系統產生流水號。自動編號欄位需要適當的索引，編號可能有空缺。</p><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">外鍵規則</th><th scope="col">當甲生仍有成績時</th></tr></thead><tbody><tr><td>ON DELETE CASCADE</td><td>刪除甲生，兩筆成績也一起刪除。</td></tr>
+<tr><td>ON DELETE NO ACTION</td><td>InnoDB 會拒絕刪除甲生。</td></tr>
+<tr><td>ON UPDATE CASCADE</td><td>將 101 改為 201，子表兩筆 101 同步改為 201。</td></tr>
+<tr><td>ON UPDATE NO ACTION</td><td>InnoDB 會拒絕把被參照的 101 改為 201。</td></tr>
+</tbody></table></div><details><summary>如果只改學生姓名，會觸發 ON UPDATE CASCADE 嗎？</summary><p>這裡參照的是 sid。只改姓名時，子表的 student_id 不需要改變。</p></details></article>
+</section>
+<section class="section-block" id="checklist">
+      <div class="section-header">
+        <div class="section-tag step-check">✓</div>
+        <div>
+          <h2>實作完成檢核表</h2>
+          <p>每完成一項即可打勾紀錄進度（進度自動儲存於目前瀏覽器）。</p>
+        </div>
+      </div>
+
+      <div class="checklist-card">
+        <div class="check-progress-wrap">
+          <div class="check-bar" aria-label="完成進度條">
+            <div class="check-bar-fill" id="checkBarFill"></div>
+          </div>
+          <span class="check-stat" id="checkStat">已完成 0 / 4 項</span>
+        </div>
+
+        <ul class="check-list" id="checkList"><li><label><input type="checkbox" data-id="c0"><span>能用查詢結果說明目前的登入身分與權限範圍。</span></label></li>
+<li><label><input type="checkbox" data-id="c1"><span>能依前導零與小數位數選擇欄位型態。</span></label></li>
+<li><label><input type="checkbox" data-id="c2"><span>能解釋 NULL、空字串和預設值的差異。</span></label></li>
+<li><label><input type="checkbox" data-id="c3"><span>能指出母表主鍵、子表外鍵，並預測更新與刪除的結果。</span></label></li>
+</ul>
+
+        <div class="check-actions">
+          <button type="button" class="reset-btn" id="resetChecks">重設檢核表</button>
+        </div>
+      </div>
+    </section>
+
+    <nav class="paging" aria-label="單元切換"><a href="../01_資料庫環境設定_XAMPP安裝與MySQL啟動/index.html">← 資料庫環境設定</a><a href="../03_DDL語法說明/index.html">下一單元｜DDL 語法說明 →</a></nav>
+  </main>
+  <footer>資料庫實習｜CH01 資料庫環境設定與 DDL 基礎 · 第 3～5 節　<a href="#top">回到頁首 ↑</a></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
