@@ -1381,6 +1381,21 @@
   </header>
 
   <main>
+    <section class="section-block" id="goals">
+      <div class="section-header"><div class="section-tag">1</div><div>
+        <h2>本章學習目標</h2>
+        <p>先建立可以使用中文的資料庫環境，再從關聯圖進入資料表設計與 SQL 實作。</p>
+      </div></div>
+      <div class="callout">
+        <ol>
+          <li>啟動 MySQL 服務，安裝 HeidiSQL 並設定連線。</li>
+          <li>設定中文字元編碼，排查中文變成問號的原因。</li>
+          <li>使用 DrawDB 繪製實體關係圖（ERD），呈現資料表之間的關聯。</li>
+          <li>依實際用途選擇資料型態與約束，設定主鍵與自動編號。</li>
+          <li>使用資料定義語言（DDL）建立與維護資料庫結構。</li>
+        </ol>
+      </div>
+    </section>
     <!-- 標記圖例 -->
     <div class="legend" aria-label="截圖標記圖例">
       <span class="legend-title">截圖標記說明：</span>
@@ -1939,6 +1954,7 @@
             <span class="fix-badge" style="background:#ede9fe;color:#5b21b6;">最建議！永久生效</span>
           </div>
           <h3>從設定檔永久修改（my.ini）</h3>
+<p><code class="inline-code">character-set-server</code> 決定伺服器預設字元集，<code class="inline-code">collation-server</code> 設定字串比較與排序規則。<code class="inline-code">init-connect</code> 指定用戶端連線時要執行的指令，這裡用 <code class="inline-code">SET NAMES</code> 設定連線編碼。部分管理員連線會略過這一步，所以下面還要實際查驗。</p>
           <p>這是讓 MySQL 每次啟動時，預設就支援 <strong><span class="inline-code">utf8mb4</span></strong> 的一勞永逸方法：</p>
           <ol>
             <li>在 XAMPP Control Panel 的 MySQL 列點擊 <strong>Config → my.ini</strong>（圖 D-1），或直接以記事本開啟 <span class="inline-code">C:\xampp\mysql\bin\my.ini</span>。</li>
@@ -1978,6 +1994,7 @@ character-set-server=utf8mb4</pre>
             <span class="step-pill green">實測驗證</span>
           </div>
           <h3>在 HeidiSQL 驗證 utf8mb4 已生效</h3>
+<p><code class="inline-code">SHOW VARIABLES</code> 用來查看系統變數。接上 <code class="inline-code">LIKE</code> 可以篩選變數名稱，其中 <code class="inline-code">%</code> 代表任意長度的字串，<code class="inline-code">_</code> 代表任一字元。下例要找的是字元集相關設定。</p>
           <p>重啟 MySQL 後，打開 HeidiSQL 的「<strong>查詢</strong>」分頁，貼上以下指令並按 <span class="kbd">F9</span> 執行：</p>
           <div class="code-block">
             <div class="code-head">
@@ -2011,6 +2028,7 @@ character-set-server=utf8mb4</pre>
               <span class="step-pill purple">（3）解決思路 B</span>
             </div>
             <h3>從 SQL 語法修改（建立資料庫時指定編碼）</h3>
+<p><code class="inline-code">CREATE DATABASE 資料庫名稱</code> 會建立新的資料庫。後面可加上 <code class="inline-code">CHARACTER SET</code> 指定字元集，再用 <code class="inline-code">COLLATE</code> 指定比較與排序規則。這些設定是新資料庫的預設值。</p>
             <p>若在學校公用電腦或沒有權限修改 <span class="inline-code">my.ini</span>，可以在建立資料庫時明確指定支援萬國碼的 <span class="inline-code">utf8mb4</span>（等同準備好正確的字典）：</p>
             <div class="code-block">
               <div class="code-head">
@@ -2029,6 +2047,7 @@ CREATE DATABASE school_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;</pre
               <span class="step-pill purple">（4）執行時的臨時修正</span>
             </div>
             <h3>使用 SET NAMES 確保本次連線編碼正確</h3>
+<p><code class="inline-code">SET NAMES 字元集名稱;</code> 告訴伺服器這次連線要用哪一種編碼收送文字。重新連線後要再確認，原本已經存成問號的文字也不會自動還原。</p>
             <p>即使資料庫本身編碼設定正確，若遇到連線端編碼不符（例如在 Windows 命令提示字元下操作），可在執行其他 SQL 語句前先下這行指令：</p>
             <div class="code-block">
               <div class="code-head">
@@ -2158,7 +2177,15 @@ SET NAMES utf8mb4;</pre>
             <li>點擊預覽區右下方的<strong>複製圖示</strong>（藍框 1），直接複製整段 SQL 貼到 HeidiSQL「查詢」分頁執行。</li>
             <li>或點擊右下角藍色 <strong>「匯出」</strong> 按鈕（紅框 2），下載 <span class="inline-code">.sql</span> 檔案留存。</li>
           </ol>
-          <div class="code-block">
+          <p><strong>先讀懂匯出的指令</strong></p>
+<ul>
+<li>先用 <code class="inline-code">USE 資料庫名稱;</code> 選取空白練習庫。<code class="inline-code">CREATE TABLE IF NOT EXISTS</code> 會在同名表不存在時建表，括號內依序列出欄位名稱、型態與限制。</li>
+<li><code class="inline-code">INTEGER</code> 表示整數，<code class="inline-code">VARCHAR</code> 和 <code class="inline-code">CHAR</code> 儲存文字，<code class="inline-code">TIMESTAMP</code> 和 <code class="inline-code">DATETIME</code> 記錄日期與時間。<code class="inline-code">NOT NULL</code> 表示不接受 NULL。</li>
+<li><code class="inline-code">PRIMARY KEY</code> 指定能唯一識別每筆資料的主鍵。<code class="inline-code">AUTO_INCREMENT</code> 讓系統產生遞增編號。</li>
+<li><code class="inline-code">ALTER TABLE</code> 用來修改既有資料表。<code class="inline-code">ADD FOREIGN KEY</code> 指定子表的外鍵，<code class="inline-code">REFERENCES</code> 指向母表的欄位。</li>
+<li><code class="inline-code">ON UPDATE</code> 和 <code class="inline-code">ON DELETE</code> 分別決定母表更新鍵值與刪除資料時的處理方式。下例的 <code class="inline-code">NO ACTION</code> 會阻止影響既有登入紀錄的操作。整段只執行一次，避免重複加入外鍵。</li>
+</ul>
+<div class="code-block">
             <div class="code-head">
               <span>實測匯出的 MySQL DDL（貼到 HeidiSQL 執行）</span>
               <button type="button" class="copy-btn" data-copy="CREATE TABLE IF NOT EXISTS `students` (&#10;&#9;`sid` INTEGER NOT NULL AUTO_INCREMENT,&#10;&#9;`name` VARCHAR(50) NOT NULL,&#10;&#9;`department` VARCHAR(50) NOT NULL,&#10;&#9;`status` CHAR(1),&#10;&#9;`create_at` TIMESTAMP,&#10;&#9;PRIMARY KEY(`sid`)&#10;);&#10;&#10;CREATE TABLE IF NOT EXISTS `log` (&#10;&#9;`lid` INTEGER NOT NULL AUTO_INCREMENT,&#10;&#9;`sid` INTEGER NOT NULL,&#10;&#9;`loginTime` DATETIME,&#10;&#9;`logoutTime` DATETIME,&#10;&#9;PRIMARY KEY(`lid`)&#10;);&#10;&#10;ALTER TABLE `log`&#10;ADD FOREIGN KEY(`sid`) REFERENCES `students`(`sid`)&#10;ON UPDATE NO ACTION ON DELETE NO ACTION;">複製</button>
@@ -2355,7 +2382,7 @@ ON UPDATE NO ACTION ON DELETE NO ACTION;</pre>
       // 4. Copy buttons
       document.querySelectorAll('.copy-btn').forEach(btn => {
         btn.addEventListener('click', async () => {
-          const text = btn.getAttribute('data-copy');
+          const text = btn.closest('.code-block')?.querySelector('pre')?.textContent ?? btn.getAttribute('data-copy');
           try {
             await navigator.clipboard.writeText(text);
           } catch {

@@ -15,6 +15,7 @@
     <div class="nav-links"><a href="#part0">設計</a>
 <a href="#part1">實作任務</a>
 <a href="#part2">驗證</a>
+<a href="#faq">常見問題</a>
 <a href="#checklist">檢核表</a></div>
     <button type="button" class="nav-print-btn" onclick="window.print()">列印講義</button>
   </div></nav>
@@ -26,10 +27,12 @@
   <main><section class="section-block" id="part0">
         <div class="section-header"><div class="section-tag step-a">A</div>
         <div><h2>讀懂部門和員工的資料需求</h2><p>先在 DrawDB 建立兩張表。找出兩表共用的欄位，想一想哪一端可以有重複值。</p></div></div>
-        <article class="lesson"><h3>部門表 departments</h3><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">欄位</th><th scope="col">資料型態</th><th scope="col">約束與預設值</th><th scope="col">用途</th></tr></thead><tbody><tr><td>did</td><td>INT</td><td>NOT NULL、PRIMARY KEY、AUTO_INCREMENT</td><td>唯一部門編號</td></tr>
+        <article class="lesson"><h3>部門表 departments</h3>
+<p>每個部門需要一個唯一的部門編號。先找出主鍵，確認哪個欄位要由系統自動編號，再檢查部門名稱是否必填。</p><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">欄位</th><th scope="col">資料型態</th><th scope="col">約束與預設值</th><th scope="col">用途</th></tr></thead><tbody><tr><td>did</td><td>INT</td><td>NOT NULL、PRIMARY KEY、AUTO_INCREMENT</td><td>唯一部門編號</td></tr>
 <tr><td>dept_name</td><td>VARCHAR(50)</td><td>NOT NULL</td><td>部門名稱</td></tr>
 </tbody></table></div></article>
-<article class="lesson"><h3>員工表 employees</h3><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">欄位</th><th scope="col">資料型態</th><th scope="col">約束與預設值</th><th scope="col">用途</th></tr></thead><tbody><tr><td>eid</td><td>INT</td><td>NOT NULL、PRIMARY KEY、AUTO_INCREMENT</td><td>唯一員工編號</td></tr>
+<article class="lesson"><h3>員工表 employees</h3>
+<p>員工編號用來識別個人，部門編號則用來找出這位員工隸屬的部門。想一想，兩位同部門的員工應該共用哪一個編號？</p><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">欄位</th><th scope="col">資料型態</th><th scope="col">約束與預設值</th><th scope="col">用途</th></tr></thead><tbody><tr><td>eid</td><td>INT</td><td>NOT NULL、PRIMARY KEY、AUTO_INCREMENT</td><td>唯一員工編號</td></tr>
 <tr><td>did</td><td>INT</td><td>NOT NULL、FOREIGN KEY</td><td>參照 departments.did</td></tr>
 <tr><td>emp_name</td><td>VARCHAR(50)</td><td>NOT NULL</td><td>員工姓名</td></tr>
 <tr><td>gender</td><td>CHAR(1)</td><td>允許 NULL</td><td>性別代碼 M 或 F</td></tr>
@@ -48,7 +51,8 @@
 <section class="section-block" id="part2">
         <div class="section-header"><div class="section-tag step-c">C</div>
         <div><h2>任務 5｜用資料庫回傳的結構自評</h2><p>在同一個連線中執行以下檢查指令，逐欄對照上方規格。</p></div></div>
-        <article class="lesson"><h3>檢查目前資料庫與欄位</h3><div class="code-block"><div class="code-head"><span>只查詢結構</span><button type="button" class="copy-btn">複製</button></div><pre><span class="sql-comment">-- 先確認目前選取的是 company_db</span>
+        <article class="lesson"><h3>檢查目前資料庫與欄位</h3>
+<p><code class="inline-code">SELECT DATABASE();</code> 顯示目前選取的資料庫。<code class="inline-code">DESC 表名;</code> 列出各欄位的結構。最後用 <code class="inline-code">SHOW CREATE TABLE 表名;</code> 確認外鍵參照的母表及連動規則。</p><div class="code-block"><div class="code-head"><span>只查詢結構</span><button type="button" class="copy-btn">複製</button></div><pre><span class="sql-comment">-- 先確認目前選取的是 company_db</span>
 SELECT DATABASE();
 <span class="sql-comment">-- 檢查部門表的欄位與主鍵</span>
 DESC departments;
@@ -62,6 +66,12 @@ SHOW CREATE TABLE employees;</pre></div><div class="scroll" tabindex="0"><table>
 <tr><td>SHOW CREATE TABLE</td><td>外鍵由員工表指向部門表。核對刪除連動與更新限制，預設限制動作有時會省略。</td></tr>
 </tbody></table></div><details><summary>找不到外鍵規則時怎麼查？</summary><p>參考教師示範最後一段查詢，把篩選的資料表名稱換成 employees。若結果為空，先核對目前資料庫，再檢查外鍵是否建立成功。</p></details></article>
 </section>
+<section class="section-block" id="faq">
+<div class="section-header"><div class="section-tag step-d">8</div><div><h2>常見問題與備註</h2><p>完成實作後，對照原講義第 8 節檢查執行結果。</p></div></div>
+<article class="lesson"><h3>執行 SQL 時要留意的三件事</h3>
+<ol><li><strong>分號</strong>　每一個完整的 SQL 指令結尾要有 <code class="inline-code">;</code>。建表語法可以分成多行，欄位之間用逗號，最後的右括號後才加分號。</li>
+<li><strong>自動編號</strong>　刪除一筆資料後，已有的編號不會重新排列。下一筆資料通常會繼續往後編號，不會自動補回中間的空缺。</li>
+<li><strong>Warnings</strong>　有警告時，請在同一連線緊接著執行 <code class="inline-code">SHOW WARNINGS;</code> 查看上一個指令的警告內容。若中文變成問號，回到<a href="../01_資料庫環境設定_XAMPP安裝與MySQL啟動/index.html#step-d">步驟 D</a>核對連線與資料表編碼。其他警告也可能來自資料過長或型態轉換，要依訊息判斷。</li></ol></article></section>
 <section class="section-block" id="checklist">
       <div class="section-header">
         <div class="section-tag step-check">✓</div>
