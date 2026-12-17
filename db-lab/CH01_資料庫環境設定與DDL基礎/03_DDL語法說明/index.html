@@ -21,12 +21,12 @@
   </div></nav>
   <header class="hero" id="top"><div class="hero-inner">
     <div class="hero-badges"><span class="badge highlight">CH01-03</span><span class="badge">第 6 節</span><span class="badge">資料庫環境設定與 DDL 基礎</span></div>
-    <h1>DDL 語法說明<em>｜建立資料表與外鍵</em></h1><p>用資料定義語言（Data Definition Language，DDL）建立學生表與成績表。每做完一步，就在 HeidiSQL 查一次結構，確認資料庫實際採用的設定。</p>
-    <div class="hero-meta-grid"><div class="meta-card"><div class="label">練習資料庫</div><div class="val">ddl_lab</div></div><div class="meta-card"><div class="label">建立</div><div class="val">CREATE</div></div><div class="meta-card"><div class="label">修改</div><div class="val">ALTER</div></div><div class="meta-card"><div class="label">驗證</div><div class="val">DESC、SHOW CREATE TABLE</div></div></div>
+    <h1>DDL 語法說明<em>｜建立資料表與外鍵</em></h1><p>用資料定義語言（Data Definition Language，DDL）建立學生表與成績表。先讀懂基本語法，再比較兩種外鍵寫法對學生成績的影響。</p>
+    <div class="hero-meta-grid"><div class="meta-card"><div class="label">練習資料表</div><div class="val">student、score</div></div><div class="meta-card"><div class="label">建立</div><div class="val">CREATE</div></div><div class="meta-card"><div class="label">修改</div><div class="val">ALTER</div></div><div class="meta-card"><div class="label">刪除</div><div class="val">DROP</div></div></div>
   </div></header>
   <main><section class="section-block" id="part0">
         <div class="section-header"><div class="section-tag step-a">A</div>
-        <div><h2>建立資料庫與母表</h2><p>先讀懂建立指令，再依序執行有「複製」按鈕的實例。請使用全新的練習庫。</p></div></div>
+        <div><h2>建立資料庫與資料表</h2><p>先選定資料庫，再定義資料表的欄位。下方各節為獨立範例。</p></div></div>
         <article class="lesson"><h3>（1）建立指令（CREATE）</h3>
 <p>建立資料庫與資料表是所有專案的起點。以下是核心指令的詳細說明。</p>
 <ul>
@@ -36,37 +36,18 @@
 </ul>
 <h3>基本語法</h3>
 <p>先讀三個指令的順序。下方的「資料庫名稱」和「資料表名稱」代表要自行命名的位置。每個欄位寫在括號內，欄位之間用逗號分隔，最後一個欄位後面不加逗號。</p>
-<div class="code-block"><div class="code-head">語法格式｜下方另有可執行的實例</div><pre><span class="sql-comment">-- 1. 建立一個名為「資料庫名稱」的新資料庫</span>
+<div class="code-block"><div class="code-head"><span>建立資料庫與資料表｜基本語法</span></div><pre><span class="sql-comment">-- 1. 建立一個名為「資料庫名稱」的新資料庫</span>
 CREATE DATABASE 資料庫名稱;
-
-<span class="sql-comment">-- 2. 選擇切換到該資料庫，之後的指令預設在此庫執行</span>
+<span class="sql-comment">-- 2. 選擇切換到該資料庫，之後的指令才會生效於此庫</span>
 USE 資料庫名稱;
-
 <span class="sql-comment">-- 3. 建立資料表，定義括號內的各個欄位</span>
 CREATE TABLE 資料表名稱 (
-  <span class="sql-comment">-- id 欄位：整數型態，設定為主鍵（唯一），編號會自動遞增</span>
-  id INT PRIMARY KEY AUTO_INCREMENT,
+    <span class="sql-comment">-- id 欄位：整數型態，設定為主鍵 (唯一) 且會自動跳號遞增</span>
+    id INT PRIMARY KEY AUTO_INCREMENT,
 
-  <span class="sql-comment">-- name 欄位：最大 50 字元的變長字串，必填，不允許 NULL</span>
-  name VARCHAR(50) NOT NULL
+    <span class="sql-comment">-- name 欄位：最大 50 字元的變長字串，且設定為不可留空 (必填)</span>
+    name VARCHAR(50) NOT NULL
 );</pre></div></article>
-<article class="lesson"><h3>建立並選取資料庫</h3>
-<p>若練習庫已存在，請將 CREATE DATABASE 與 USE 的庫名一起改成未使用的名稱。下例把資料庫名稱換成 <code class="inline-code">ddl_lab</code>。最後用 <code class="inline-code">SELECT DATABASE();</code> 查出目前選取的資料庫。</p><div class="code-block"><div class="code-head"><span>01｜建立練習空間</span><button type="button" class="copy-btn">複製</button></div><pre><span class="sql-comment">-- 1. 建立一個名為「ddl_lab」的新資料庫</span>
-CREATE DATABASE ddl_lab;
-<span class="sql-comment">-- 2. 切換到 ddl_lab，接下來未指定庫名的資料表都以此庫為準</span>
-USE ddl_lab;
-<span class="sql-comment">-- 確認目前選取的資料庫名稱</span>
-SELECT DATABASE();</pre></div><p>最後一行應回傳 ddl_lab。USE 只切換目前連線所使用的資料庫。換連線後要再次確認。</p></article>
-<article class="lesson"><h3>定義學生表</h3>
-<p>將資料表命名為 <code class="inline-code">student</code>，並用 <code class="inline-code">sid</code> 表示學號。建表後用 <code class="inline-code">DESC 表名;</code> 查看欄位名稱、資料型態、是否允許 NULL、索引、預設值與其他屬性。</p><div class="code-block"><div class="code-head"><span>02｜建立 student</span><button type="button" class="copy-btn">複製</button></div><pre><span class="sql-comment">-- 3. 建立學生資料表 student（母表，1），在括號內定義各個欄位</span>
-CREATE TABLE student (
-  <span class="sql-comment">-- sid 欄位：整數型態，主鍵值唯一，新增時可自動遞增編號</span>
-  sid INT PRIMARY KEY AUTO_INCREMENT,
-  <span class="sql-comment">-- name 欄位：最多 50 個字元的變長字串，必填，不允許 NULL</span>
-  name VARCHAR(50) NOT NULL
-);
-<span class="sql-comment">-- 查看學生表的欄位與主鍵設定</span>
-DESC student;</pre></div><p>檢查 sid 的 Key 為 PRI、Extra 包含 auto_increment，name 的 Null 為 NO。欄位之間用逗號分隔，整段指令結尾用分號。</p></article>
 </section>
 <section class="section-block" id="part1">
         <div class="section-header"><div class="section-tag step-b">B</div>
@@ -74,10 +55,7 @@ DESC student;</pre></div><p>檢查 sid 的 Key 為 PRI、Extra 包含 auto_incre
         <article class="lesson"><h3>（2）修改與刪除指令</h3>
 <p><code class="inline-code">ALTER TABLE</code> 用來修改已存在的資料表，<code class="inline-code">ADD</code> 表示新增欄位。在表名後面指定要新增的欄位名稱與資料型態。</p>
 <p><strong>基本語法</strong>　<code class="inline-code">ALTER TABLE 表名 ADD 欄位名 型態;</code></p>
-<p><strong>實例</strong>　在 <code class="inline-code">student</code> 資料表中新增一個名為 <code class="inline-code">age</code> 的年齡欄位，型態為整數 <code class="inline-code">INT</code>。</p><div class="code-block"><div class="code-head"><span>03｜ALTER TABLE</span><button type="button" class="copy-btn">複製</button></div><pre><span class="sql-comment">-- 在既有的 student 表新增整數欄位 age</span>
-ALTER TABLE student ADD age INT;
-<span class="sql-comment">-- 再次檢查欄位清單，確認已新增 age</span>
-DESC student;</pre></div><p>結構中應多出 age，允許 NULL。若重複執行 ADD，會出現欄位已存在的錯誤。只需再執行 DESC 即可查看結果。</p></article>
+<p><strong>實例</strong>　在 <code class="inline-code">student</code> 資料表中新增一個名為 <code class="inline-code">age</code> 的年齡欄位，型態為整數 <code class="inline-code">INT</code>。</p><div class="code-block"><div class="code-head"><span>新增年齡欄位</span><button type="button" class="copy-btn">複製</button></div><pre>ALTER TABLE student ADD age INT;</pre></div><p>這個範例假設 student 表已經存在。若要用下方的學生表練習，請先完成一種外鍵寫法，再回來新增 age。</p></article>
 </section>
 <section class="section-block" id="part3">
         <div class="section-header"><div class="section-tag step-c">C</div>
@@ -96,67 +74,65 @@ DESC student;</pre></div><p>結構中應多出 age，允許 NULL。若重複執�
 <p>外鍵用來建立資料表之間的關聯。成績表的學號必填，而且必須來自學生表裡已存在的學號，才能維持資料的正確性與一致性。</p>
 <ul><li><code class="inline-code">FOREIGN KEY (子表欄位)</code> 指定用來參照另一張表的欄位。</li>
 <li><code class="inline-code">REFERENCES 母表(主鍵欄位)</code> 指出要到哪張表、哪個欄位尋找對應值。</li>
-<li><code class="inline-code">CONSTRAINT 約束名稱</code> 用來替這項規則命名，方便日後辨識與維護。</li>
+<li>母表的主鍵與子表的外鍵要使用相容的資料型態。</li>
 <li><code class="inline-code">ON UPDATE</code> 規定母表鍵值變更時的處理方式，<code class="inline-code">ON DELETE</code> 規定母表紀錄刪除時的處理方式。<code class="inline-code">CASCADE</code> 表示連動，<code class="inline-code">NO ACTION</code> 在 InnoDB 會阻止破壞關聯的操作。</li></ul>
 <h3>基本語法一｜建立資料表時定義</h3>
 <p>將外鍵寫在子表的欄位定義後面。下面的規則會同步更新子表的外鍵值，仍有子表資料參照時則禁止刪除母表紀錄。</p>
-<div class="code-block"><div class="code-head">語法格式｜建表時定義</div><pre>CREATE TABLE 子表 (
-  <span class="sql-comment">-- 其他欄位設定略。子表的外鍵欄位要對應母表的主鍵。</span>
-  子表外鍵欄位 INT NOT NULL,
-  FOREIGN KEY (子表外鍵欄位) REFERENCES 母表(母表主鍵欄位)
-  ON UPDATE CASCADE
-  ON DELETE NO ACTION
+<div class="code-block"><div class="code-head"><span>語法格式｜建表時定義</span></div><pre>CREATE TABLE 子表 (
+    <span class="sql-comment">-- 其他欄位設定(略)</span>
+
+    <span class="sql-comment">-- fid 欄位：假設 子表外鍵欄位 對應到 母表主鍵欄位</span>
+    子表外鍵欄位 INT NOT NULL,
+    <span class="sql-comment">-- 其他欄位設定(略)</span>
+
+    FOREIGN KEY(子表外鍵欄位) REFERENCES 母表(母表主鍵欄位名稱)
+    ON UPDATE CASCADE
+    ON DELETE NO ACTION
 );</pre></div>
 <h3>基本語法二｜建立資料表後再描述關係</h3>
 <p>若兩張資料表都已建立，可以用 <code class="inline-code">ALTER TABLE</code> 搭配 <code class="inline-code">ADD FOREIGN KEY</code> 補上關聯。下例採用另一組規則。刪除某位學生時，該生的成績一併刪除。若成績仍存在，就不允許修改該生的學號。</p>
-<div class="code-block"><div class="code-head">語法格式｜建表後加入</div><pre>ALTER TABLE 子表
-  ADD FOREIGN KEY (子表欄位)
-  REFERENCES 母表(母表主鍵欄位)
-  ON DELETE CASCADE
-  ON UPDATE NO ACTION;</pre></div>
-<p><strong>比較兩種寫法</strong>　建立外鍵的時機與連動規則可以分別選擇。以學生與成績為例，若更新學號和刪除學生都要連動，可寫成 <code class="inline-code">ON UPDATE CASCADE ON DELETE CASCADE</code>。若學生仍有成績時要禁止刪除，就把刪除規則改成 <code class="inline-code">ON DELETE NO ACTION</code>。下方兩個實例都採用後者，請比較外鍵寫在哪裡。</p>
+<div class="code-block"><div class="code-head"><span>語法格式｜建表後加入</span></div><pre>ALTER TABLE 子表
+ADD FOREIGN KEY(子表欄位) REFERENCES 母表(母表主鍵欄位名稱)
+ON DELETE CASCADE
+ON UPDATE NO ACTION;</pre></div>
 </article>
-<div class="relation"><b>student.sid</b><span>1 ──── N</span><b>score.student_id</b></div><div class="pair"><article class="lesson"><h3>寫法一｜建表時直接定義</h3><p>欄位定義完成後，用逗號接上外鍵約束。</p><div class="code-block"><div class="code-head"><span>04A｜與 CREATE TABLE 一起建立</span><button type="button" class="copy-btn">複製</button></div><pre><span class="sql-comment">-- 建立學生成績表 score（子表，N）</span>
+<article class="lesson"><h3>建立「學生」與「成績」之間的關聯</h3>
+<p>學生表 student 的主鍵是 sid。成績表 score 的 student_id 指向這個學號，因此一位學生可以有多筆成績。兩種寫法都會建立這兩張表，請在空白練習庫中擇一執行。</p>
+<div class="relation"><b>student.sid</b><span>1 ──── N</span><b>score.student_id</b></div>
+<p>兩種寫法都會在學號變更時同步更新成績表。刪除學生時，寫法一會連動刪除成績，寫法二會在成績仍存在時阻止刪除。這個差異由 <code class="inline-code">ON DELETE</code> 決定。</p></article>
+<article class="lesson"><h3>寫法一｜建立子表時定義外鍵</h3>
+<p>在 score 欄位後用逗號接上外鍵約束。更新與刪除都採用 CASCADE。</p><div class="code-block"><div class="code-head"><span>04A｜與 CREATE TABLE 一起建立</span><button type="button" class="copy-btn">複製</button></div><pre><span class="sql-comment">-- 建立母表(學生資料表) &gt; 1</span>
+CREATE TABLE student (
+  sid INT PRIMARY KEY,
+  name VARCHAR(20)
+);
+<span class="sql-comment">-- 建立子表(學生成績表) &gt; N</span>
 CREATE TABLE score (
-  <span class="sql-comment">-- 每筆成績都有唯一的紀錄編號</span>
   score_id INT PRIMARY KEY,
-  <span class="sql-comment">-- 外鍵欄位，對應母表 student 的 sid</span>
-  student_id INT NOT NULL,
+  student_id INT NOT NULL, <span class="sql-comment">-- 外鍵，對應至student.sid</span>
   score INT,
-  <span class="sql-comment">-- 建表時一併命名並設定外鍵約束</span>
-  CONSTRAINT fk_score_student
-    <span class="sql-comment">-- 子表欄位：成績所屬的學生編號</span>
-    FOREIGN KEY (student_id)
-    <span class="sql-comment">-- 母表主鍵：學生表的學號</span>
-    REFERENCES student(sid)
-    <span class="sql-comment">-- 母表學號變更時，同步更新相關成績的學號</span>
-    ON UPDATE CASCADE
-    <span class="sql-comment">-- 學生仍有成績時，禁止刪除該學生</span>
-    ON DELETE NO ACTION
-);</pre></div></article>
-<article class="lesson"><h3>寫法二｜建表後再加上外鍵</h3><p>先建立欄位，再用 ALTER TABLE 加入約束。</p><div class="code-block"><div class="code-head"><span>04B｜分兩段建立</span><button type="button" class="copy-btn">複製</button></div><pre><span class="sql-comment">-- 建立學生成績表 score（子表，N）</span>
+  FOREIGN KEY(student_id) REFERENCES student(sid)
+  ON UPDATE CASCADE ON DELETE CASCADE
+);</pre></div>
+</article>
+<article class="lesson"><h3>寫法二｜建表後再加上外鍵</h3>
+<p>先建立兩張表，再用 ALTER TABLE 加入外鍵。刪除採用 NO ACTION，更新採用 CASCADE。</p><div class="code-block"><div class="code-head"><span>04B｜建表後加入</span><button type="button" class="copy-btn">複製</button></div><pre><span class="sql-comment">-- 建立母表(學生資料表) &gt; 1</span>
+CREATE TABLE student (
+  sid INT PRIMARY KEY,
+  name VARCHAR(20)
+);
+<span class="sql-comment">-- 建立子表(學生成績表) &gt; N</span>
 CREATE TABLE score (
   score_id INT PRIMARY KEY,
-  <span class="sql-comment">-- 預留外鍵欄位，稍後連到 student.sid</span>
-  student_id INT NOT NULL,
+  student_id INT NOT NULL, <span class="sql-comment">-- 外鍵，對應至student.sid</span>
   score INT
 );
-
-<span class="sql-comment">-- 修改已建立的子表 score</span>
-ALTER TABLE score
-  <span class="sql-comment">-- 為新增的外鍵約束命名</span>
-  ADD CONSTRAINT fk_score_student
-  <span class="sql-comment">-- 子表欄位：成績所屬的學生編號</span>
-  FOREIGN KEY (student_id)
-  <span class="sql-comment">-- 母表主鍵：學生表的學號</span>
-  REFERENCES student(sid)
-  <span class="sql-comment">-- 母表學號變更時，同步更新相關成績的學號</span>
-  ON UPDATE CASCADE
-  <span class="sql-comment">-- 學生仍有成績時，禁止刪除該學生</span>
-  ON DELETE NO ACTION;</pre></div></article>
-</div><article class="lesson"><h3>檢查外鍵是否真的建立</h3>
-<p><code class="inline-code">SHOW CREATE TABLE 表名;</code> 顯示資料庫保存的完整建表語法。<code class="inline-code">DESC</code> 可以快速查看欄位，若要確認參照對象及連動規則，就要查看完整定義。</p><div class="code-block"><div class="code-head"><span>05｜查看完整建表語法</span><button type="button" class="copy-btn">複製</button></div><pre><span class="sql-comment">-- 查看完整建表語法，確認外鍵參照的欄位與連動規則</span>
-SHOW CREATE TABLE score;</pre></div><p>找出 FOREIGN KEY、REFERENCES 和 ON UPDATE CASCADE。部分版本會省略預設的限制動作。若要讓刪除也連動，兩種寫法都能使用 ON DELETE CASCADE。</p><details><summary>建立外鍵失敗，要從哪裡找？</summary><p>先確認目前選取的資料庫及母表是否存在。兩表都使用 InnoDB，參照欄位與被參照欄位的整數型態及正負號設定要相符。若子表已有資料，還要檢查是否有找不到母表的值。</p></details></article>
+ALTER TABLE score            <span class="sql-comment">-- 子表</span>
+ADD FOREIGN KEY (student_id) <span class="sql-comment">-- 子表欄位</span>
+REFERENCES student(sid)      <span class="sql-comment">-- 母表(主鍵)</span>
+ON DELETE NO ACTION          <span class="sql-comment">-- 刪除母表某學生，如子表有該生資料禁止刪除</span>
+ON UPDATE CASCADE;           <span class="sql-comment">-- 更新母表某學生，如子表有該生資料一起更新</span></pre></div>
+<details><summary>建立外鍵失敗，要從哪裡找？</summary><p>先確認目前選取的資料庫及母表是否存在。兩表都使用 InnoDB，參照欄位與被參照欄位的整數型態及正負號設定要相符。若子表已有資料，還要檢查是否有找不到母表的值。</p></details></article>
 </section>
 <section class="section-block" id="checklist">
       <div class="section-header">
@@ -175,8 +151,8 @@ SHOW CREATE TABLE score;</pre></div><p>找出 FOREIGN KEY、REFERENCES 和 ON UP
           <span class="check-stat" id="checkStat">已完成 0 / 4 項</span>
         </div>
 
-        <ul class="check-list" id="checkList"><li><label><input type="checkbox" data-id="c0"><span>SELECT DATABASE() 顯示自己建立的練習庫。</span></label></li>
-<li><label><input type="checkbox" data-id="c1"><span>能從 DESC 找到主鍵、自動編號及新增的 age 欄位。</span></label></li>
+        <ul class="check-list" id="checkList"><li><label><input type="checkbox" data-id="c0"><span>已在 HeidiSQL 選取自己的練習庫。</span></label></li>
+<li><label><input type="checkbox" data-id="c1"><span>能分辨基本語法中的自動編號 id 與學生表的主鍵 sid。</span></label></li>
 <li><label><input type="checkbox" data-id="c2"><span>已選一種寫法建立 score，並核對外鍵方向。</span></label></li>
 <li><label><input type="checkbox" data-id="c3"><span>能說明 DROP TABLE 與 DROP DATABASE 各自影響哪些資料。</span></label></li>
 </ul>

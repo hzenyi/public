@@ -38,7 +38,7 @@
 <tr><td>gender</td><td>CHAR(1)</td><td>允許 NULL</td><td>性別代碼 M 或 F</td></tr>
 <tr><td>hire_date</td><td>DATE</td><td>NOT NULL</td><td>到職日期</td></tr>
 <tr><td>last_update</td><td>TIMESTAMP</td><td>DEFAULT CURRENT_TIMESTAMP</td><td>新增時預設為目前時間</td></tr>
-</tbody></table></div><div class="callout warning">依題目規格，last_update 在新增時預設為目前時間。若要在日後修改資料時自動更新，還需要另設 ON UPDATE CURRENT_TIMESTAMP。</div></article>
+</tbody></table></div><div class="callout warning">依題目規格，last_update 在新增時預設為目前時間。</div></article>
 </section>
 <section class="section-block" id="part1">
         <div class="section-header"><div class="section-tag step-b">B</div>
@@ -52,26 +52,19 @@
         <div class="section-header"><div class="section-tag step-c">C</div>
         <div><h2>任務 5｜用資料庫回傳的結構自評</h2><p>在同一個連線中執行以下檢查指令，逐欄對照上方規格。</p></div></div>
         <article class="lesson"><h3>檢查目前資料庫與欄位</h3>
-<p><code class="inline-code">SELECT DATABASE();</code> 顯示目前選取的資料庫。<code class="inline-code">DESC 表名;</code> 列出各欄位的結構。最後用 <code class="inline-code">SHOW CREATE TABLE 表名;</code> 確認外鍵參照的母表及連動規則。</p><div class="code-block"><div class="code-head"><span>只查詢結構</span><button type="button" class="copy-btn">複製</button></div><pre><span class="sql-comment">-- 先確認目前選取的是 company_db</span>
-SELECT DATABASE();
-<span class="sql-comment">-- 檢查部門表的欄位與主鍵</span>
-DESC departments;
-<span class="sql-comment">-- 檢查員工表的欄位、必填條件與預設值</span>
-DESC employees;
-<span class="sql-comment">-- 比對外鍵方向及更新、刪除規則是否符合題意</span>
-SHOW CREATE TABLE employees;</pre></div><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">檢查位置</th><th scope="col">應觀察到的結果</th></tr></thead><tbody><tr><td>DATABASE()</td><td>目前使用 company_db。</td></tr>
+<p>先確認已選取 company_db。<code class="inline-code">DESC 表名;</code> 會列出資料表的欄位、資料型態與約束。請分別檢查部門表和員工表。</p><div class="code-block"><div class="code-head"><span>驗證兩張資料表的結構</span><button type="button" class="copy-btn">複製</button></div><pre>DESC departments;
+DESC employees;</pre></div><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">檢查位置</th><th scope="col">應觀察到的結果</th></tr></thead><tbody>
 <tr><td>Field 與 Type</td><td>部門表 2 欄、員工表 6 欄。兩個 did 都是相同的整數型態。</td></tr>
 <tr><td>Null、Key、Extra</td><td>主鍵為 PRI 且自動編號。員工的 did 不允許 NULL，也不會自動編號。</td></tr>
 <tr><td>Default</td><td>last_update 的預設值為目前時間。</td></tr>
-<tr><td>SHOW CREATE TABLE</td><td>外鍵由員工表指向部門表。核對刪除連動與更新限制，預設限制動作有時會省略。</td></tr>
-</tbody></table></div><details><summary>找不到外鍵規則時怎麼查？</summary><p>參考教師示範最後一段查詢，把篩選的資料表名稱換成 employees。若結果為空，先核對目前資料庫，再檢查外鍵是否建立成功。</p></details></article>
+</tbody></table></div><p>DESC 可檢查欄位，但不會列出外鍵的連動規則。請在 HeidiSQL 的外鍵設定中核對參照方向與更新、刪除規則。</p></article>
 </section>
 <section class="section-block" id="faq">
 <div class="section-header"><div class="section-tag step-d">8</div><div><h2>常見問題與備註</h2><p>完成實作後，請從分號、自動編號和警告訊息三方面檢查執行結果。</p></div></div>
 <article class="lesson"><h3>執行 SQL 時要留意的三件事</h3>
 <ol><li><strong>分號</strong>　每一個完整的 SQL 指令結尾要有 <code class="inline-code">;</code>。建表語法可以分成多行，欄位之間用逗號，最後的右括號後才加分號。</li>
 <li><strong>自動編號</strong>　刪除一筆資料後，已有的編號不會重新排列。下一筆資料通常會繼續往後編號，不會自動補回中間的空缺。</li>
-<li><strong>Warnings</strong>　有警告時，請在同一連線緊接著執行 <code class="inline-code">SHOW WARNINGS;</code> 查看上一個指令的警告內容。若中文變成問號，回到<a href="../01_資料庫環境設定_XAMPP安裝與MySQL啟動/index.html#step-d">步驟 D</a>核對連線與資料表編碼。其他警告也可能來自資料過長或型態轉換，要依訊息判斷。</li></ol></article></section>
+<li><strong>Warnings</strong>　有警告時，請查看上一個指令的警告內容。若中文變成問號，回到<a href="../01_資料庫環境設定_XAMPP安裝與MySQL啟動/index.html#step-d">步驟 D</a>核對連線與資料表編碼。其他警告也可能來自資料過長或型態轉換，要依訊息判斷。</li></ol></article></section>
 <section class="section-block" id="checklist">
       <div class="section-header">
         <div class="section-tag step-check">✓</div>
@@ -93,7 +86,7 @@ SHOW CREATE TABLE employees;</pre></div><div class="scroll" tabindex="0"><table>
 <li><label><input type="checkbox" data-id="c1"><span>已自行寫出建立與選取 company_db 的指令。</span></label></li>
 <li><label><input type="checkbox" data-id="c2"><span>已完成兩張表，核對主鍵、自動編號、必填欄位與預設值。</span></label></li>
 <li><label><input type="checkbox" data-id="c3"><span>能解釋部門仍有員工時，更新與刪除的不同結果。</span></label></li>
-<li><label><input type="checkbox" data-id="c4"><span>已用 DESC 與 SHOW CREATE TABLE 驗證實作結果。</span></label></li>
+<li><label><input type="checkbox" data-id="c4"><span>已用 DESC 驗證兩張表的欄位結構。</span></label></li>
 </ul>
 
         <div class="check-actions">

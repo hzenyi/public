@@ -47,83 +47,56 @@
         <div><h2>在 HeidiSQL 建立兩張表</h2><p>先建立資料庫，再建立母表與子表。每段執行一次，遇到錯誤先停下來確認。</p></div></div>
         <article class="lesson"><h3>準備示範環境</h3>
 <p>每次重新示範時，先用 <code class="inline-code">DROP DATABASE</code> 刪除舊的練習資料庫。加上 <code class="inline-code">IF EXISTS</code>，表示只有在資料庫存在時才刪除。第一次練習時，即使還沒有這個資料庫，也可以繼續執行下一行。</p>
-<p>先用 <code class="inline-code">CREATE DATABASE</code> 建立資料庫，再用 <code class="inline-code">USE</code> 選取它。<code class="inline-code">SELECT DATABASE();</code> 可以核對目前的庫名。</p>
+<p>先用 <code class="inline-code">CREATE DATABASE</code> 建立資料庫，再用 <code class="inline-code">USE</code> 選取它。</p>
 <div class="callout warning"><strong>執行前請確認</strong>　第一行 SQL 會刪除 <code class="inline-code">school_db</code> 內的所有資料表與資料。請確認連到自己的練習環境，若要保留第一單元的成果，請先備份。</div>
-<div class="code-block"><div class="code-head"><span>01｜重建並選取資料庫</span><button type="button" class="copy-btn">複製</button></div><pre><span class="sql-comment">-- 0. 環境建立</span>
+<div class="code-block"><div class="code-head"><span>0｜環境建立</span><button type="button" class="copy-btn">複製</button></div><pre><span class="sql-comment">-- 0. 環境建立</span>
 DROP DATABASE IF EXISTS school_db;
-
 <span class="sql-comment">-- 建立資料庫</span>
 CREATE DATABASE school_db;
-
 <span class="sql-comment">-- 使用資料庫</span>
-USE school_db;
-<span class="sql-comment">-- 確認目前操作的資料庫</span>
-SELECT DATABASE();</pre></div></article>
+USE school_db;</pre></div></article>
 <div class="pair"><article class="lesson"><h3>先建立學生表</h3>
-<p><code class="inline-code">CREATE TABLE</code> 後接表名，括號中逐欄填入名稱、型態與限制。</p><div class="code-block"><div class="code-head"><span>02｜母表</span><button type="button" class="copy-btn">複製</button></div><pre><span class="sql-comment">-- 1. 建立學生表 students（父表）</span>
+<p><code class="inline-code">CREATE TABLE</code> 後接表名，括號中逐欄填入名稱、型態與限制。</p><div class="code-block"><div class="code-head"><span>1｜建立學生表</span><button type="button" class="copy-btn">複製</button></div><pre><span class="sql-comment">-- 1. 建立學生表 (父表)</span>
 CREATE TABLE students (
-  <span class="sql-comment">-- 學號：自動遞增的整數主鍵</span>
-  sid INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
-  <span class="sql-comment">-- 姓名：最多 50 個字元，必填</span>
-  name VARCHAR(50) NOT NULL,
-  <span class="sql-comment">-- 系所：最多 50 個字元，必填</span>
-  department VARCHAR(50) NOT NULL,
-  <span class="sql-comment">-- 在學狀態：A 為在學，D 為休學，預設為 A</span>
-  status CHAR(1) DEFAULT 'A',
-  <span class="sql-comment">-- 建立時間：新增時若省略此欄，自動記錄當下時間</span>
-  create_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    sid INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(50) NOT NULL,
+    department VARCHAR(50) NOT NULL,
+    status CHAR(1) DEFAULT 'A',
+    create_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );</pre></div></article>
 <article class="lesson"><h3>再建立登入紀錄表</h3>
-<p>將表名 log 用反引號括起來，表示它是資料表名稱。兩表的 sid 都使用 INT，只有學生表的 sid 會自動編號。</p><div class="code-block"><div class="code-head"><span>03｜子表</span><button type="button" class="copy-btn">複製</button></div><pre><span class="sql-comment">-- 2. 建立登入紀錄表 log（子表）</span>
-CREATE TABLE `log` (
-  <span class="sql-comment">-- 每次登入產生一個新的流水號</span>
-  lid INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
-  <span class="sql-comment">-- 紀錄所屬的學號，稍後設為外鍵</span>
-  sid INT NOT NULL,
-  <span class="sql-comment">-- 記錄登入日期與時間</span>
-  loginTime DATETIME,
-  <span class="sql-comment">-- 尚未登出時，可先保留 NULL</span>
-  logoutTime DATETIME
+<p>兩表的 sid 都使用 INT，只有學生表的 sid 會自動編號。</p><div class="code-block"><div class="code-head"><span>2｜建立日誌表</span><button type="button" class="copy-btn">複製</button></div><pre><span class="sql-comment">-- 2. 建立日誌表 (子表)</span>
+CREATE TABLE log (
+    lid INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    sid INT NOT NULL,
+    loginTime DATETIME,
+logoutTime DATETIME
 );</pre></div></article>
 </div></section>
 <section class="section-block" id="part2">
         <div class="section-header"><div class="section-tag step-c">C</div>
         <div><h2>把登入紀錄連回學生</h2><p>log.sid 接收學生表既有的學號。這個欄位可以重複，只有 lid 要為每次登入產生新編號。</p></div></div>
         <article class="lesson"><h3>設定外鍵與連動規則</h3>
-<p>使用 <code class="inline-code">ALTER TABLE</code> 修改子表，<code class="inline-code">ADD CONSTRAINT</code> 為新增的約束命名。<code class="inline-code">FOREIGN KEY</code> 指定子表欄位，<code class="inline-code">REFERENCES</code> 指向母表主鍵。</p>
-<p>學生仍有登入紀錄時，<code class="inline-code">ON UPDATE NO ACTION</code> 禁止修改學號。<code class="inline-code">ON DELETE CASCADE</code> 則讓刪除學生的操作連動刪除該生的登入紀錄。</p><div class="code-block"><div class="code-head"><span>04｜替子表加上外鍵</span><button type="button" class="copy-btn">複製</button></div><pre><span class="sql-comment">-- 3. 建立外鍵關聯</span>
+<p>使用 <code class="inline-code">ALTER TABLE</code> 修改子表，<code class="inline-code">ADD FOREIGN KEY</code> 指定子表欄位，<code class="inline-code">REFERENCES</code> 指向母表主鍵。</p>
+<p>學生仍有登入紀錄時，<code class="inline-code">ON UPDATE NO ACTION</code> 禁止修改學號。<code class="inline-code">ON DELETE CASCADE</code> 則讓刪除學生的操作連動刪除該生的登入紀錄。</p><div class="code-block"><div class="code-head"><span>3｜建立外鍵關聯</span><button type="button" class="copy-btn">複製</button></div><pre><span class="sql-comment">-- 3. 建立外鍵關聯</span>
 <span class="sql-comment">-- 讓 log 表的 sid 指向 students 表的 sid，建立父子關係</span>
-ALTER TABLE `log`
-  ADD CONSTRAINT fk_log_student
-  <span class="sql-comment">-- 子表的學號必須存在於學生表中</span>
-  FOREIGN KEY (sid) REFERENCES students(sid)
-  <span class="sql-comment">-- 仍有登入紀錄時，禁止變更被參照的學號</span>
-  ON UPDATE NO ACTION
-  <span class="sql-comment">-- 刪除學生時，同步刪除該生的登入紀錄</span>
-  ON DELETE CASCADE;</pre></div><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">操作情境</th><th scope="col">假設學號 101 有兩筆登入紀錄</th></tr></thead><tbody><tr><td>修改學號</td><td>NO ACTION 阻止變更被參照的學號。</td></tr>
+ALTER TABLE log
+ADD FOREIGN KEY(sid)
+REFERENCES students(sid)
+ON UPDATE NO ACTION
+ON DELETE CASCADE;</pre></div><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">操作情境</th><th scope="col">假設學號 101 有兩筆登入紀錄</th></tr></thead><tbody><tr><td>修改學號</td><td>NO ACTION 阻止變更被參照的學號。</td></tr>
 <tr><td>刪除學生</td><td>CASCADE 同時刪除兩筆登入紀錄。</td></tr>
 <tr><td>修改姓名</td><td>沒有改到 sid，兩筆登入紀錄仍指向原學生。</td></tr>
 </tbody></table></div></article>
 </section>
 <section class="section-block" id="part3">
         <div class="section-header"><div class="section-tag step-d">D</div>
-        <div><h2>從查詢結果檢查設計</h2><p>比對欄位、索引和外鍵規則，無須刪除資料來測試。</p></div></div>
-        <article class="lesson"><h3>查看資料表結構</h3>
-<p>先用 <code class="inline-code">DESC 表名;</code> 逐欄核對兩張表，再用 <code class="inline-code">SHOW CREATE TABLE 表名;</code> 查看外鍵的參照方向和連動規則。</p><div class="code-block"><div class="code-head"><span>05｜核對兩表</span><button type="button" class="copy-btn">複製</button></div><pre><span class="sql-comment">-- 核對學生表的主鍵、必填欄位與預設值</span>
-DESC students;
-<span class="sql-comment">-- 核對登入紀錄表的流水號和學號</span>
-DESC `log`;
-<span class="sql-comment">-- 查看完整的外鍵定義</span>
-SHOW CREATE TABLE `log`;</pre></div><p>students 有 5 欄，log 有 4 欄。兩個主鍵的 Extra 都應包含 auto_increment。檢查 status 的預設值是 A，create_at 的預設值是目前時間。</p><p><strong>進一步查詢外鍵規則</strong>　系統把外鍵的設定記錄在 <code class="inline-code">information_schema.REFERENTIAL_CONSTRAINTS</code>。想直接看到更新與刪除規則，可以向這張系統表查詢。</p>
-<ul><li><code class="inline-code">SELECT</code> 列出想看的欄位，依序是子表、母表、更新規則與刪除規則。</li>
-<li><code class="inline-code">FROM</code> 指定資料來源，<code class="inline-code">WHERE</code> 限定要查的紀錄。</li>
-<li><code class="inline-code">AND</code> 要求兩個條件同時符合。下例只查目前資料庫裡名為 log 的子表。</li></ul>
-<div class="code-block"><div class="code-head"><span>06｜查看更新與刪除規則</span><button type="button" class="copy-btn">複製</button></div><pre><span class="sql-comment">-- 從系統資料表查出外鍵的更新與刪除規則</span>
-SELECT TABLE_NAME, REFERENCED_TABLE_NAME, UPDATE_RULE, DELETE_RULE
-FROM information_schema.REFERENTIAL_CONSTRAINTS
-<span class="sql-comment">-- 只看目前資料庫中 log 表的外鍵</span>
-WHERE CONSTRAINT_SCHEMA = DATABASE()
-  AND TABLE_NAME = 'log';</pre></div><p>應看到 log 參照 students，更新規則為 NO ACTION 或等效的 RESTRICT，刪除規則為 CASCADE。</p><details><summary>為什麼 DESC 看到 MUL 還要再查一次？</summary><p>MUL 表示這個欄位是允許重複值的索引首欄，無法單靠它確認參照哪張表或刪除規則。</p></details></article>
+        <div><h2>核對資料表與關聯</h2><p>在 HeidiSQL 選取資料表，對照前面的欄位規格和 DrawDB 關聯圖。</p></div></div>
+<article class="lesson"><h3>檢查欄位與外鍵</h3><ol>
+<li>students 有 5 欄，log 有 4 欄。確認兩表的主鍵分別是 sid 與 lid，均已設定自動編號。</li>
+<li>核對 status 的預設值為 A，create_at 的預設值為 CURRENT_TIMESTAMP。</li>
+<li>在 log 的外鍵設定中，核對 sid 參照 students.sid，更新規則為 NO ACTION，刪除規則為 CASCADE。</li>
+</ol></article>
 </section>
 <section class="section-block" id="checklist">
       <div class="section-header">
@@ -145,7 +118,7 @@ WHERE CONSTRAINT_SCHEMA = DATABASE()
         <ul class="check-list" id="checkList"><li><label><input type="checkbox" data-id="c0"><span>已畫出 students 與 log 的一對多關聯。</span></label></li>
 <li><label><input type="checkbox" data-id="c1"><span>能區分學生編號 sid 與登入流水號 lid。</span></label></li>
 <li><label><input type="checkbox" data-id="c2"><span>已比對兩張表的欄位數與預設值。</span></label></li>
-<li><label><input type="checkbox" data-id="c3"><span>查詢結果顯示更新受限、刪除連動。</span></label></li>
+<li><label><input type="checkbox" data-id="c3"><span>已確認外鍵設定為更新受限、刪除連動。</span></label></li>
 </ul>
 
         <div class="check-actions">

@@ -25,20 +25,13 @@
   </div></header>
   <main><section class="section-block" id="part0">
         <div class="section-header"><div class="section-tag step-a">3</div>
-        <div><h2>登入與權限管理</h2><p>先確認連到哪一台主機、以誰的身分執行 SQL。</p></div></div>
-        <article class="lesson"><h3>在 HeidiSQL 檢查目前連線</h3>
-<p>登入用來確認身分，權限則決定登入後可以對哪些資料庫進行哪些操作。<code class="inline-code">SELECT</code> 可以顯示查詢結果。下列三個函數用逗號隔開，就能在同一列比對結果。</p>
-<ul><li><code class="inline-code">USER()</code> 顯示連線時提供的使用者名稱與來源主機。</li>
-<li><code class="inline-code">CURRENT_USER()</code> 顯示伺服器實際採用的授權帳號。</li>
-<li><code class="inline-code">DATABASE()</code> 顯示目前選取的資料庫。尚未選取時會回傳 NULL。</li></ul>
-<p><code class="inline-code">SHOW GRANTS</code> 用來列出目前帳號的授權。每一段完整的 SQL 指令用分號結束。</p><ol><li>開啟工作階段管理員，選擇上一單元設定的本機連線，確認主機與連接埠。</li><li>開啟連線，在「查詢」分頁分別執行下列指令。</li><li>第一個結果顯示登入身分、伺服器用來判斷權限的帳號及目前資料庫。尚未選庫時，第三欄會是 NULL。</li></ol><div class="code-block"><div class="code-head"><span>查詢目前身分與授權</span><button type="button" class="copy-btn">複製</button></div><pre><span class="sql-comment">-- 查看登入身分、權限判定身分與目前選取的資料庫</span>
-SELECT USER(), CURRENT_USER(), DATABASE();
-<span class="sql-comment">-- 列出目前帳號獲得的權限及適用範圍</span>
-SHOW GRANTS;</pre></div><p>在授權結果中找 CREATE、ALTER 或 ALL PRIVILEGES，並查看 ON 後面的適用範圍。能登入不代表能在每個資料庫建表。</p></article>
-<div class="callout warning"><strong>修改密碼的語法</strong>　<code class="inline-code">ALTER USER</code> 指定要修改的帳號，<code class="inline-code">IDENTIFIED BY</code> 後面接新密碼。一般寫法如下，請依自己的練習環境替換引號內的內容。
-<p><code class="inline-code">ALTER USER '使用者'@'主機' IDENTIFIED BY '新密碼';</code></p>
-<p><code class="inline-code">FLUSH PRIVILEGES;</code> 用來重新載入授權表。使用 <code class="inline-code">ALTER USER</code> 成功修改後，權限系統已套用變更，無須再執行這一行。</p>
-<strong>需要變更密碼時</strong>　先確認是自己的練習帳號。由有權限的人員在伺服器端使用 ALTER USER 變更密碼，再更新 HeidiSQL 工作階段的密碼並重新連線。只修改用戶端儲存的密碼，伺服器端的設定仍會維持原值。</div></section>
+        <div><h2>登入與權限管理</h2><p>連線時，伺服器會核對帳號和密碼。若有需要，可在自己的練習環境修改密碼。</p></div></div>
+<article class="lesson"><h3>修改密碼（若有需要）</h3>
+<p><code class="inline-code">ALTER USER</code> 指定要修改的帳號，@ 後面是允許登入的主機。<code class="inline-code">IDENTIFIED BY</code> 後面填入新密碼。<code class="inline-code">FLUSH PRIVILEGES</code> 用來重新載入授權表。</p>
+<p>以下以本機的 root 為例。「新密碼」是要自行替換的文字。若有修改，請一併更新 HeidiSQL 工作階段中的密碼，再重新連線。</p>
+<div class="code-block"><div class="code-head"><span>修改本機練習帳號的密碼</span><button type="button" class="copy-btn">複製</button></div><pre>ALTER USER 'root'@'localhost' IDENTIFIED BY '新密碼';
+FLUSH PRIVILEGES;</pre></div></article>
+</section>
 <section class="section-block" id="part1">
         <div class="section-header"><div class="section-tag step-b">4</div>
         <div><h2>依照用途選擇資料型態</h2><p>先寫出欄位可能出現的值，再決定長度、精度和是否允許 NULL。</p></div></div>
@@ -106,7 +99,7 @@ SHOW GRANTS;</pre></div><p>在授權結果中找 CREATE、ALTER 或 ALL PRIVILEG
           <span class="check-stat" id="checkStat">已完成 0 / 4 項</span>
         </div>
 
-        <ul class="check-list" id="checkList"><li><label><input type="checkbox" data-id="c0"><span>能用查詢結果說明目前的登入身分與權限範圍。</span></label></li>
+        <ul class="check-list" id="checkList"><li><label><input type="checkbox" data-id="c0"><span>知道變更密碼後，必須同步更新 HeidiSQL 的連線設定。</span></label></li>
 <li><label><input type="checkbox" data-id="c1"><span>能依前導零與小數位數選擇欄位型態。</span></label></li>
 <li><label><input type="checkbox" data-id="c2"><span>能解釋 NULL、空字串和預設值的差異。</span></label></li>
 <li><label><input type="checkbox" data-id="c3"><span>能指出母表主鍵、子表外鍵，並預測更新與刪除的結果。</span></label></li>
