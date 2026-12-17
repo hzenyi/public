@@ -1356,3 +1356,9 @@
       td,th { min-width:0; white-space:normal; padding:5px; font-size:10pt }
     }
     .pair .lesson { min-width:0 }
+
+    .sql-comment { color: #ffbe80; white-space: pre-wrap; overflow-wrap: anywhere; }
+    @media print {
+      .sql-comment { color: #8a4200; }
+      .code-block { break-inside: auto; }
+    }

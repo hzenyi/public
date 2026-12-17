@@ -48,9 +48,13 @@
 <section class="section-block" id="part2">
         <div class="section-header"><div class="section-tag step-c">C</div>
         <div><h2>任務 5｜用資料庫回傳的結構自評</h2><p>在同一個連線中執行以下檢查指令，逐欄對照上方規格。</p></div></div>
-        <article class="lesson"><h3>檢查目前資料庫與欄位</h3><div class="code-block"><div class="code-head"><span>只查詢結構</span><button type="button" class="copy-btn">複製</button></div><pre>SELECT DATABASE();
+        <article class="lesson"><h3>檢查目前資料庫與欄位</h3><div class="code-block"><div class="code-head"><span>只查詢結構</span><button type="button" class="copy-btn">複製</button></div><pre><span class="sql-comment">-- 先確認目前選取的是 company_db</span>
+SELECT DATABASE();
+<span class="sql-comment">-- 檢查部門表的欄位與主鍵</span>
 DESC departments;
+<span class="sql-comment">-- 檢查員工表的欄位、必填條件與預設值</span>
 DESC employees;
+<span class="sql-comment">-- 比對外鍵方向及更新、刪除規則是否符合題意</span>
 SHOW CREATE TABLE employees;</pre></div><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">檢查位置</th><th scope="col">應觀察到的結果</th></tr></thead><tbody><tr><td>DATABASE()</td><td>目前使用 company_db。</td></tr>
 <tr><td>Field 與 Type</td><td>部門表 2 欄、員工表 6 欄。兩個 did 都是相同的整數型態。</td></tr>
 <tr><td>Null、Key、Extra</td><td>主鍵為 PRI 且自動編號。員工的 did 不允許 NULL，也不會自動編號。</td></tr>
