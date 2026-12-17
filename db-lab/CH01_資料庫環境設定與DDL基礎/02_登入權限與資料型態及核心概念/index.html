@@ -75,12 +75,18 @@ FLUSH PRIVILEGES;</pre></div></article>
 <tr><td>2</td><td>101</td><td>85</td></tr>
 <tr><td>3</td><td>102</td><td>88</td></tr>
 </tbody></table></div><p>每筆成績用 score_id 識別。student_id 是外鍵，可以重複。</p></article>
-</div><div class="relation"><b>student.sid</b><span>1 ──── N</span><b>score.student_id</b></div><article class="lesson"><h3>為什麼 101 出現了兩次？</h3><p>甲生有兩筆成績。沿著 student_id 回到學生表，都會找到同一位學生。這就是一對多。若 student_id 為必填，填入母表不存在的 103，外鍵會拒絕這筆資料。</p><p>自動編號欄位需要適當的索引，編號可能有空缺。</p><p><code class="inline-code">ON DELETE</code> 說明刪除母表紀錄時怎麼處理子表，<code class="inline-code">ON UPDATE</code> 說明修改母表被參照的鍵值時怎麼處理。<code class="inline-code">CASCADE</code> 會連動處理相關紀錄。使用 InnoDB 時，<code class="inline-code">NO ACTION</code> 會拒絕破壞關聯的操作。</p>
+</div><div class="relation"><b>student.sid</b><span>1 ──── N</span><b>score.student_id</b></div><article class="lesson"><h3>為什麼 101 出現了兩次？</h3><p>甲生有兩筆成績。沿著 student_id 回到學生表，都會找到同一位學生。這就是一對多。若 student_id 為必填，填入母表不存在的 103，外鍵會拒絕這筆資料。</p><p>自動編號欄位需要適當的索引，編號可能有空缺。</p><p><code class="inline-code">ON DELETE</code> 說明刪除母表紀錄時怎麼處理子表，<code class="inline-code">ON UPDATE</code> 說明修改母表被參照的鍵值時怎麼處理。<code class="inline-code">CASCADE</code> 會連動處理相關紀錄。若設定為 <code class="inline-code">NO ACTION</code>，只要成績表還在使用該學號，資料庫系統就會阻止相應的刪除或修改。</p>
 <div class="scroll" tabindex="0"><table><thead><tr><th scope="col">外鍵規則</th><th scope="col">當甲生仍有成績時</th></tr></thead><tbody><tr><td>ON DELETE CASCADE</td><td>刪除甲生，兩筆成績也一起刪除。</td></tr>
-<tr><td>ON DELETE NO ACTION</td><td>InnoDB 會拒絕刪除甲生。</td></tr>
+<tr><td>ON DELETE NO ACTION</td><td>資料庫系統會拒絕刪除甲生在學生表中的紀錄。</td></tr>
 <tr><td>ON UPDATE CASCADE</td><td>將 101 改為 201，子表兩筆 101 同步改為 201。</td></tr>
-<tr><td>ON UPDATE NO ACTION</td><td>InnoDB 會拒絕把被參照的 101 改為 201。</td></tr>
-</tbody></table></div><details><summary>如果只改學生姓名，會觸發 ON UPDATE CASCADE 嗎？</summary><p>這裡參照的是 sid。只改姓名時，子表的 student_id 不需要改變。</p></details></article>
+<tr><td>ON UPDATE NO ACTION</td><td>資料庫系統會拒絕將甲生的學號從 101 改為 201。</td></tr>
+</tbody></table></div>
+<aside class="callout" aria-labelledby="innodb">
+  <strong id="innodb">什麼是 InnoDB？</strong>
+  <p>資料庫系統裡，負責儲存、讀取和更新資料表內容的元件叫做「儲存引擎」。InnoDB 是 MySQL 和 MariaDB 都能使用的一種儲存引擎，也負責檢查外鍵規則。</p>
+  <p>以甲生的兩筆成績為例，兩筆紀錄都用學號 101 找到甲生。如果只刪除學生資料，這兩筆成績就找不到對應的學生了。因此，當外鍵設定為 <code class="inline-code">ON DELETE NO ACTION</code> 時，InnoDB 會阻止這次刪除。</p>
+</aside>
+<details><summary>如果只改學生姓名，會觸發 ON UPDATE CASCADE 嗎？</summary><p>這裡參照的是 sid。只改姓名時，子表的 student_id 不需要改變。</p></details></article>
 </section>
 <section class="section-block" id="checklist">
       <div class="section-header">
