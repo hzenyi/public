@@ -47,15 +47,14 @@
         <div><h2>在 HeidiSQL 建立兩張表</h2><p>先建立資料庫，再建立母表與子表。每段執行一次，遇到錯誤先停下來確認。</p></div></div>
         <div class="callout warning">若第一單元已使用 school_db，請將下方 CREATE DATABASE 和 USE 的名稱一起改成未使用的名稱，例如 school_demo_01。確認 SELECT DATABASE() 的結果後再建表。</div><article class="lesson"><h3>準備示範環境</h3>
 <p>原講義從清空舊練習庫開始。<code class="inline-code">IF EXISTS</code> 表示目標存在時才進行操作，<code class="inline-code">DROP DATABASE IF EXISTS school_db;</code> 仍會刪除既有資料庫及資料。這裡改用全新的空白庫，保留第一單元的成果。</p><p>先用 <code class="inline-code">CREATE DATABASE</code> 建立資料庫，再用 <code class="inline-code">USE</code> 選取它。<code class="inline-code">SELECT DATABASE();</code> 可以核對目前的庫名。</p><div class="code-block"><div class="code-head"><span>01｜建立並選取資料庫</span><button type="button" class="copy-btn">複製</button></div><pre><span class="sql-comment">-- 0. 環境建立</span>
-<span class="sql-comment">-- 建立資料庫 school_db，指定 utf8mb4 編碼</span>
-CREATE DATABASE school_db
-  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+<span class="sql-comment">-- 建立資料庫 school_db</span>
+CREATE DATABASE school_db;
 <span class="sql-comment">-- 使用剛建立的資料庫</span>
 USE school_db;
 <span class="sql-comment">-- 確認目前操作的資料庫</span>
 SELECT DATABASE();</pre></div></article>
 <div class="pair"><article class="lesson"><h3>先建立學生表</h3>
-<p><code class="inline-code">CREATE TABLE</code> 後接表名，括號中逐欄填入名稱、型態與限制。<code class="inline-code">ENGINE=InnoDB</code> 指定支援外鍵的儲存引擎。</p><div class="code-block"><div class="code-head"><span>02｜母表</span><button type="button" class="copy-btn">複製</button></div><pre><span class="sql-comment">-- 1. 建立學生表 students（父表）</span>
+<p><code class="inline-code">CREATE TABLE</code> 後接表名，括號中逐欄填入名稱、型態與限制。</p><div class="code-block"><div class="code-head"><span>02｜母表</span><button type="button" class="copy-btn">複製</button></div><pre><span class="sql-comment">-- 1. 建立學生表 students（父表）</span>
 CREATE TABLE students (
   <span class="sql-comment">-- 學號：自動遞增的整數主鍵</span>
   sid INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
@@ -67,7 +66,7 @@ CREATE TABLE students (
   status CHAR(1) DEFAULT 'A',
   <span class="sql-comment">-- 建立時間：新增時若省略此欄，自動記錄當下時間</span>
   create_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB;</pre></div></article>
+);</pre></div></article>
 <article class="lesson"><h3>再建立登入紀錄表</h3>
 <p>將表名 log 用反引號括起來，表示它是資料表名稱。兩表的 sid 都使用 INT，只有學生表的 sid 會自動編號。</p><div class="code-block"><div class="code-head"><span>03｜子表</span><button type="button" class="copy-btn">複製</button></div><pre><span class="sql-comment">-- 2. 建立登入紀錄表 log（子表）</span>
 CREATE TABLE `log` (
@@ -79,7 +78,7 @@ CREATE TABLE `log` (
   loginTime DATETIME,
   <span class="sql-comment">-- 尚未登出時，可先保留 NULL</span>
   logoutTime DATETIME
-) ENGINE=InnoDB;</pre></div></article>
+);</pre></div></article>
 </div></section>
 <section class="section-block" id="part2">
         <div class="section-header"><div class="section-tag step-c">C</div>

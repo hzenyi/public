@@ -1946,11 +1946,11 @@
         </div>
       </article>
 
-      <!-- (2) 解決思路 A -->
+      <!-- (2) 設定伺服器預設編碼 -->
       <article class="step-card">
         <div class="step-text">
           <div class="step-num-row">
-            <span class="step-pill purple">（2）解決思路 A</span>
+            <span class="step-pill purple">（2）設定伺服器預設編碼</span>
             <span class="fix-badge" style="background:#ede9fe;color:#5b21b6;">最建議！永久生效</span>
           </div>
           <h3>從設定檔永久修改（my.ini）</h3>
@@ -2020,23 +2020,23 @@ character-set-server=utf8mb4</pre>
         </div>
       </article>
 
-      <!-- (3) 解決思路 B & (4) 臨時修正 -->
+      <!-- (3) 套用預設編碼 & (4) 臨時修正 -->
       <article class="step-card single-col">
         <div class="step-text" style="gap:16px;">
           <div>
             <div class="step-num-row" style="margin-bottom:6px;">
-              <span class="step-pill purple">（3）解決思路 B</span>
+              <span class="step-pill purple">（3）套用預設編碼</span>
             </div>
-            <h3>從 SQL 語法修改（建立資料庫時指定編碼）</h3>
-<p><code class="inline-code">CREATE DATABASE 資料庫名稱</code> 會建立新的資料庫。後面可加上 <code class="inline-code">CHARACTER SET</code> 指定字元集，再用 <code class="inline-code">COLLATE</code> 指定比較與排序規則。這些設定是新資料庫的預設值。</p>
-            <p>若在學校公用電腦或沒有權限修改 <span class="inline-code">my.ini</span>，可以在建立資料庫時明確指定支援萬國碼的 <span class="inline-code">utf8mb4</span>（等同準備好正確的字典）：</p>
+            <h3>建立資料庫，沿用 my.ini 的設定</h3>
+            <p><code class="inline-code">CREATE DATABASE 資料庫名稱;</code> 用來建立新的資料庫。前面已在 <code class="inline-code">my.ini</code> 設定並驗證伺服器的預設編碼，新建的資料庫會沿用這項設定。</p>
+            <p>下例建立 <code class="inline-code">school_db</code>，供步驟 E 練習使用。若已有同名資料庫，請另取新名稱。</p>
             <div class="code-block">
               <div class="code-head">
                 <span>SQL</span>
-                <button type="button" class="copy-btn" data-copy="CREATE DATABASE school_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;">複製</button>
+                <button type="button" class="copy-btn" data-copy="CREATE DATABASE school_db;">複製</button>
               </div>
-              <pre><span class="sql-comment">-- 建立時指定支援萬國碼的 utf8mb4</span>
-CREATE DATABASE school_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;</pre>
+              <pre><span class="sql-comment">-- 建立學校資料庫，沿用伺服器的預設編碼</span>
+CREATE DATABASE school_db;</pre>
             </div>
           </div>
 

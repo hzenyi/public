@@ -43,7 +43,7 @@
 <section class="section-block" id="part1">
         <div class="section-header"><div class="section-tag step-b">B</div>
         <div><h2>自行完成建庫、建表與關聯</h2><p>在 HeidiSQL 開啟查詢分頁，將每一項任務寫成 SQL。每完成一段，先檢查結果再往下做。</p></div></div>
-        <article class="lesson"><h3>任務 1～3｜建立資料結構</h3><ol><li>建立 company_db，指定 utf8mb4，切換到該資料庫。若已有同名練習庫，先核對內容，避免重複建表。</li><li>依設計建立 departments 和 employees，兩表都使用 InnoDB。將兩個主鍵設為自動編號。</li><li>逐欄核對資料型態、長度、必填條件和預設值。確認員工的部門編號可對應到既有部門。</li></ol><details><summary>提示｜兩個 did 都要自動編號嗎？</summary><p>先想想兩位員工同屬一個部門時，他們的 did 是否應該相同。</p></details></article>
+        <article class="lesson"><h3>任務 1～3｜建立資料結構</h3><ol><li>建立 company_db，再切換到該資料庫。若已有同名練習庫，先核對內容，避免重複建表。</li><li>依設計建立 departments 和 employees。將兩個主鍵設為自動編號。</li><li>逐欄核對資料型態、長度、必填條件和預設值。確認員工的部門編號可對應到既有部門。</li></ol><details><summary>提示｜兩個 did 都要自動編號嗎？</summary><p>先想想兩位員工同屬一個部門時，他們的 did 是否應該相同。</p></details></article>
 <article class="lesson"><h3>任務 4｜設定外鍵行為</h3><p>假設部門 10 有兩位員工。請依下表決定外鍵應設定的更新與刪除規則。用文字預測結果即可。</p><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">操作</th><th scope="col">必須達成的結果</th></tr></thead><tbody><tr><td>將部門 10 改為 20</td><td>仍有員工參照時，拒絕變更部門編號。</td></tr>
 <tr><td>刪除部門 10</td><td>連動刪除隸屬該部門的兩筆員工資料。</td></tr>
 </tbody></table></div><details><summary>提示｜外鍵要寫在哪一張表？</summary><p>找出保存「所屬部門編號」的那張表，再決定要在建表時定義外鍵，或於建表後加入。</p></details></article>
