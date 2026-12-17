@@ -1357,8 +1357,15 @@
     }
     .pair .lesson { min-width:0 }
 
-    .sql-comment { color: #ffbe80; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+    .code-block pre .sql-comment {
+      color: #ffb454;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
     @media print {
-      .sql-comment { color: #8a4200; }
+      .code-block pre .sql-comment { color: #8a4200; }
+    }
+    @media print {
       .code-block { break-inside: auto; }
     }

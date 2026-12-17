@@ -1314,6 +1314,15 @@
         grid-template-columns: 1fr 1.1fr;
       }
     }
+
+    .code-block pre .sql-comment {
+      color: #ffb454;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    @media print {
+      .code-block pre .sql-comment { color: #8a4200; }
+    }
   </style>
 </head>
 <body>
@@ -2008,7 +2017,7 @@ character-set-server=utf8mb4</pre>
                 <span>SQL</span>
                 <button type="button" class="copy-btn" data-copy="CREATE DATABASE school_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;">複製</button>
               </div>
-              <pre>-- 建立時指定支援萬國碼的 utf8mb4
+              <pre><span class="sql-comment">-- 建立時指定支援萬國碼的 utf8mb4</span>
 CREATE DATABASE school_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;</pre>
             </div>
           </div>
@@ -2026,7 +2035,7 @@ CREATE DATABASE school_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;</pre
                 <span>SQL</span>
                 <button type="button" class="copy-btn" data-copy="SET NAMES utf8mb4;">複製</button>
               </div>
-              <pre>-- 確保本次連線採用的編碼正確
+              <pre><span class="sql-comment">-- 確保本次連線採用的編碼正確</span>
 SET NAMES utf8mb4;</pre>
             </div>
           </div>
