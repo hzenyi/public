@@ -513,6 +513,7 @@
           <button type="button" id="btnSaveConfig" class="btn btn-primary" onclick="saveConfigSettings()">💾 儲存活動設定</button>
           <button type="button" id="btnDeleteEvent" class="btn btn-danger" onclick="deleteCurrentEvent()">🗑️ 刪除此活動（含資料與雲端檔案）</button>
         </div>
+        <div id="configMsg" class="msg-bar" style="margin-top:12px; margin-bottom:0;"></div>
       </div>
 
       <!-- 附件管理 -->
@@ -618,6 +619,7 @@
         <div style="margin-top:14px;">
           <button type="button" id="btnSaveFields" class="btn btn-success" onclick="saveFieldSettings()">💾 儲存欄位設定</button>
         </div>
+        <div id="fieldsMsg" class="msg-bar" style="margin-top:12px; margin-bottom:0;"></div>
       </div>
 
       <!-- 3. 即時明細與 PDF 匯出 -->
@@ -761,8 +763,11 @@
       var d = adminState.data;
       var cfg = d.config || {};
       var events = d.events || [];
+      var hasEvent = Boolean(cfg && cfg.eventId && events.length > 0);
 
-      document.getElementById('topMeetingTitle').textContent = '後台管理｜' + (cfg.meetingName || '簽到系統');
+      document.getElementById('topMeetingTitle').textContent = hasEvent
+        ? ('後台管理｜' + (cfg.meetingName || '簽到系統'))
+        : '後台管理｜線上會議／研習簽到系統';
       document.getElementById('btnOpenDrive').href = d.driveFolderUrl || '#';
       document.getElementById('btnOpenSheet').href = d.sheetUrl || '#';
 
@@ -772,37 +777,51 @@
       grid.innerHTML = '';
       copySel.innerHTML = '<option value="">套用系統預設欄位</option>';
 
-      events.forEach(function (ev) {
-        var opt = document.createElement('option');
-        opt.value = ev.eventId;
-        opt.textContent = '複製「' + ev.meetingName + '」欄位';
-        copySel.appendChild(opt);
+      if (!hasEvent) {
+        grid.innerHTML = '<div style="grid-column:1/-1; background:#f4fbf9; border:2px dashed var(--line); border-radius:16px; padding:18px; text-align:center; color:var(--ink2); font-weight:700;">目前尚未建立任何研習或會議場次，請點擊上方「＋ 開闢新研習／會議」建立第一個場次。</div>';
+        toggleCreateEventBox(true);
+      } else {
+        events.forEach(function (ev) {
+          var opt = document.createElement('option');
+          opt.value = ev.eventId;
+          opt.textContent = '複製「' + ev.meetingName + '」欄位';
+          copySel.appendChild(opt);
 
-        var card = document.createElement('button');
-        card.type = 'button';
-        card.className = 'event-chip-card' + (ev.eventId === adminState.activeEventId ? ' active' : '');
-        card.innerHTML =
-          '<div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">' +
-            '<span class="badge badge-sky">' + escapeHtml(ev.eventType) + '</span>' +
-            '<span class="badge ' + (ev.openStatus === 'open' ? 'badge-in' : 'badge-out') + '">' +
-              (ev.openStatus === 'open' ? '開放中' : '已截止') +
-            '</span>' +
-          '</div>' +
-          '<div class="event-chip-title">' + escapeHtml(ev.meetingName) + '</div>' +
-          '<div class="event-chip-meta">' + escapeHtml(ev.meetingDate) + ' ｜ 紀錄 ' + (ev.recordCount || 0) + ' 筆</div>';
-        card.onclick = function () {
-          if (ev.eventId !== adminState.activeEventId) {
-            refreshDashboard(ev.eventId);
-          }
-        };
-        grid.appendChild(card);
-      });
+          var card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'event-chip-card' + (ev.eventId === adminState.activeEventId ? ' active' : '');
+          card.innerHTML =
+            '<div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">' +
+              '<span class="badge badge-sky">' + escapeHtml(ev.eventType) + '</span>' +
+              '<span class="badge ' + (ev.openStatus === 'open' ? 'badge-in' : 'badge-out') + '">' +
+                (ev.openStatus === 'open' ? '開放中' : '已截止') +
+              '</span>' +
+            '</div>' +
+            '<div class="event-chip-title">' + escapeHtml(ev.meetingName) + '</div>' +
+            '<div class="event-chip-meta">' + escapeHtml(ev.meetingDate) + ' ｜ 紀錄 ' + (ev.recordCount || 0) + ' 筆</div>';
+          card.onclick = function () {
+            if (ev.eventId !== adminState.activeEventId) {
+              refreshDashboard(ev.eventId);
+            }
+          };
+          grid.appendChild(card);
+        });
+      }
 
-      document.getElementById('statEventName').textContent = '[' + (cfg.eventType || '') + '] ' + (cfg.meetingName || '');
+      document.getElementById('statEventName').textContent = hasEvent
+        ? ('[' + (cfg.eventType || '活動') + '] ' + (cfg.meetingName || ''))
+        : '尚未建立場次';
       document.getElementById('statCheckin').textContent = d.stats.totalCheckin;
       document.getElementById('statCheckout').textContent = d.stats.totalCheckout;
-      document.getElementById('statCheckoutCard').style.display = cfg.checkinMode === 'dual' ? 'block' : 'none';
-      document.getElementById('statStatus').textContent = cfg.openStatus === 'open' ? '🟢 開放簽到中' : '🔴 已截止';
+      document.getElementById('statCheckoutCard').style.display = (!hasEvent || cfg.checkinMode === 'dual') ? 'block' : 'none';
+      document.getElementById('statStatus').textContent = !hasEvent
+        ? '尚無場次'
+        : (cfg.openStatus === 'open' ? '🟢 開放簽到中' : '🔴 已截止');
+
+      ['btnSaveConfig', 'btnDeleteEvent', 'btnSaveFields', 'btnExportPdf', 'btnUploadAtt'].forEach(function (id) {
+        var b = document.getElementById(id);
+        if (b) b.disabled = !hasEvent;
+      });
 
       document.getElementById('cfgType').value = cfg.eventType || '會議';
       document.getElementById('cfgName').value = cfg.meetingName || '';
@@ -881,19 +900,19 @@
         .then(function (res) {
           btn.disabled = false;
           if (newPwd) adminState.password = newPwd;
-          showGlobalMsg(res.message || '活動設定已儲存', false);
+          showSectionMsg('configMsg', res.message || '活動設定已儲存', false);
           refreshDashboard();
         })
         .catch(function (err) {
           btn.disabled = false;
-          showGlobalMsg('儲存失敗：' + (err && err.message ? err.message : err), true);
+          showSectionMsg('configMsg', '儲存失敗：' + (err && err.message ? err.message : err), true);
         });
     }
 
     function addPreset(id, label, type, required, options, description) {
       var exists = adminState.fields.some(function (f) { return f.id === id; });
       if (exists) {
-        showGlobalMsg('欄位「' + label + '」已存在於清單中。', true);
+        showSectionMsg('fieldsMsg', '欄位「' + label + '」已存在於清單中。', true);
         return;
       }
       adminState.fields.push({
@@ -901,7 +920,7 @@
         options: options, description: description || '', order: adminState.fields.length + 1
       });
       renderFieldsTable();
-      showGlobalMsg('已加入「' + label + '」，請記得點擊「儲存欄位設定」。', false);
+      showSectionMsg('fieldsMsg', '已加入「' + label + '」，請記得點擊「儲存欄位設定」。', false);
     }
 
     function addCustomField() {
@@ -912,11 +931,11 @@
       var required = document.getElementById('newFldReq').checked;
 
       if (!label) {
-        showGlobalMsg('請輸入自訂欄位標題。', true);
+        showSectionMsg('fieldsMsg', '請輸入自訂欄位標題。', true);
         return;
       }
       if ((type === 'select' || type === 'radio') && !options) {
-        showGlobalMsg('下拉選單與單選按鈕須填寫選項清單（以逗號分隔）。', true);
+        showSectionMsg('fieldsMsg', '下拉選單與單選按鈕須填寫選項清單（以逗號分隔）。', true);
         return;
       }
 
@@ -931,7 +950,7 @@
       document.getElementById('newFldDesc').value = '';
       document.getElementById('newFldReq').checked = false;
       renderFieldsTable();
-      showGlobalMsg('已加入「' + label + '」，請記得點擊「儲存欄位設定」。', false);
+      showSectionMsg('fieldsMsg', '已加入「' + label + '」，請記得點擊「儲存欄位設定」。', false);
     }
 
     function moveField(idx, dir) {
@@ -980,11 +999,11 @@
           btn.disabled = false;
           adminState.fields = res.fields || [];
           renderFieldsTable();
-          showGlobalMsg(res.message || '欄位設定已更新', false);
+          showSectionMsg('fieldsMsg', res.message || '欄位設定已更新', false);
         })
         .catch(function (err) {
           btn.disabled = false;
-          showGlobalMsg('儲存欄位失敗：' + (err && err.message ? err.message : err), true);
+          showSectionMsg('fieldsMsg', '儲存欄位失敗：' + (err && err.message ? err.message : err), true);
         });
     }
 
@@ -1282,6 +1301,14 @@
       } else {
         prompt('請複製此活動專屬簽到網址：', url);
       }
+    }
+
+    function showSectionMsg(id, text, isErr) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = text;
+      el.className = 'msg-bar ' + (isErr ? 'msg-err' : 'msg-ok');
+      el.style.display = 'block';
     }
 
     function showGlobalMsg(text, isErr) {
