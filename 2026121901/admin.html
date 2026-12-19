@@ -257,6 +257,14 @@
       border-color: var(--mint);
       box-shadow: 0 0 0 3px rgba(43, 181, 148, 0.14);
     }
+    input[type="time"],
+    input[type="date"] {
+      cursor: pointer;
+    }
+    input[type="time"]::-webkit-calendar-picker-indicator,
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      cursor: pointer;
+    }
 
     .btn {
       border: none;
@@ -435,23 +443,23 @@
               </div>
               <div>
                 <label class="lbl" for="newEvDate">活動日期（YYYY-MM-DD）</label>
-                <input type="date" id="newEvDate" />
+                <input type="date" id="newEvDate" onclick="openNativePicker(this)" />
               </div>
               <div>
                 <label class="lbl" for="newEvStartTime">活動開始時間（自動計時數用）</label>
-                <input type="time" id="newEvStartTime" />
+                <input type="time" id="newEvStartTime" onclick="openNativePicker(this)" />
               </div>
               <div>
                 <label class="lbl" for="newEvEndTime">活動結束時間（自動計時數用）</label>
-                <input type="time" id="newEvEndTime" />
+                <input type="time" id="newEvEndTime" onclick="openNativePicker(this)" />
               </div>
               <div>
                 <label class="lbl" for="newEvCheckinStart">簽到開始時間（自動開放用）</label>
-                <input type="time" id="newEvCheckinStart" />
+                <input type="time" id="newEvCheckinStart" onclick="openNativePicker(this)" />
               </div>
               <div>
                 <label class="lbl" for="newEvCheckinEnd">簽到結束時間（自動截止用）</label>
-                <input type="time" id="newEvCheckinEnd" />
+                <input type="time" id="newEvCheckinEnd" onclick="openNativePicker(this)" />
               </div>
               <div>
                 <label class="lbl" for="newEvMode">簽到模式</label>
@@ -487,6 +495,21 @@
 
           <div style="font-size:13px; color:var(--ink2); margin-bottom:10px;">點擊下方任一場次卡片，即可進入細部設定、欄位管理、附件與名單匯出頁面：</div>
           <div id="eventsGrid" class="events-grid"></div>
+        </div>
+
+        <!-- 獨立區段：全域管理員密碼設定 -->
+        <div class="card">
+          <h2><span class="eyebrow-num">🔐</span> 系統安全設定｜變更全域管理員密碼</h2>
+          <div class="form-row cols-2" style="align-items:end;">
+            <div>
+              <label class="lbl" for="globalNewPwd">新管理員密碼（不改請留空）</label>
+              <input type="password" id="globalNewPwd" placeholder="輸入新的全域管理員密碼" />
+            </div>
+            <div>
+              <button type="button" id="btnSavePwd" class="btn btn-primary" onclick="saveGlobalPassword()">🔑 更新管理員密碼</button>
+            </div>
+          </div>
+          <div id="pwdMsg" class="msg-bar" style="margin-top:12px; margin-bottom:0;"></div>
         </div>
       </div>
 
@@ -538,7 +561,7 @@
               </div>
               <div>
                 <label class="lbl" for="cfgDate">活動日期（西元年 YYYY-MM-DD）</label>
-                <input type="date" id="cfgDate" />
+                <input type="date" id="cfgDate" onclick="openNativePicker(this)" />
               </div>
             </div>
 
@@ -546,11 +569,11 @@
             <div class="form-row cols-2">
               <div>
                 <label class="lbl" for="cfgEventStartTime">活動開始時間（計算研習時數）</label>
-                <input type="time" id="cfgEventStartTime" />
+                <input type="time" id="cfgEventStartTime" onclick="openNativePicker(this)" />
               </div>
               <div>
                 <label class="lbl" for="cfgEventEndTime">活動結束時間（計算研習時數）</label>
-                <input type="time" id="cfgEventEndTime" />
+                <input type="time" id="cfgEventEndTime" onclick="openNativePicker(this)" />
               </div>
             </div>
 
@@ -558,11 +581,11 @@
             <div class="form-row cols-2">
               <div>
                 <label class="lbl" for="cfgCheckinStart">簽到開始時間</label>
-                <input type="time" id="cfgCheckinStart" />
+                <input type="time" id="cfgCheckinStart" onclick="openNativePicker(this)" />
               </div>
               <div>
                 <label class="lbl" for="cfgCheckinEnd">簽到結束時間</label>
-                <input type="time" id="cfgCheckinEnd" />
+                <input type="time" id="cfgCheckinEnd" onclick="openNativePicker(this)" />
               </div>
             </div>
 
@@ -577,8 +600,8 @@
               </div>
             </div>
 
-            <!-- 第 5 列：系統開放狀態、變更全域管理員密碼 -->
-            <div class="form-row cols-2">
+            <!-- 第 5 列：系統開放狀態 -->
+            <div class="form-row cols-1">
               <div>
                 <label class="lbl" for="cfgStatus">系統開放狀態</label>
                 <select id="cfgStatus">
@@ -586,10 +609,6 @@
                   <option value="auto">依簽到起迄時間自動開放</option>
                   <option value="closed">手動關閉（已截止）</option>
                 </select>
-              </div>
-              <div>
-                <label class="lbl" for="cfgNewPwd">變更全域管理員密碼（不改請留空）</label>
-                <input type="password" id="cfgNewPwd" placeholder="輸入新密碼" />
               </div>
             </div>
 
@@ -977,7 +996,6 @@
       document.getElementById('cfgMode').value = cfg.checkinMode || 'dual';
       document.getElementById('cfgStatus').value = cfg.openStatus || 'open';
       document.getElementById('cfgDesc').value = cfg.description || '';
-      document.getElementById('cfgNewPwd').value = '';
 
       var autoHours = calcEventHours(cfg.eventStartTime, cfg.eventEndTime);
       document.getElementById('csvHours').value = autoHours || '2';
@@ -1052,10 +1070,47 @@
         });
     }
 
+    function saveGlobalPassword() {
+      var newPwd = document.getElementById('globalNewPwd').value.trim();
+      if (!newPwd) {
+        showSectionMsg('pwdMsg', '請輸入新的管理員密碼。', true);
+        return;
+      }
+      var btn = document.getElementById('btnSavePwd');
+      btn.disabled = true;
+      btn.textContent = '更新中...';
+
+      apiCall('updateAdminPassword', {
+        password: adminState.password,
+        newPassword: newPwd
+      })
+        .then(function (res) {
+          btn.disabled = false;
+          btn.textContent = '🔑 更新管理員密碼';
+          adminState.password = newPwd;
+          document.getElementById('globalNewPwd').value = '';
+          showSectionMsg('pwdMsg', (res && res.message) || '全域管理員密碼已更新。', false);
+        })
+        .catch(function (err) {
+          btn.disabled = false;
+          btn.textContent = '🔑 更新管理員密碼';
+          showSectionMsg('pwdMsg', '更新失敗：' + (err && err.message ? err.message : err), true);
+        });
+    }
+
+    function openNativePicker(el) {
+      if (el && typeof el.showPicker === 'function') {
+        try {
+          el.showPicker();
+        } catch (e) {
+          // 瀏覽器不允許或已開啟時安全略過
+        }
+      }
+    }
+
     function saveConfigSettings() {
       var btn = document.getElementById('btnSaveConfig');
       btn.disabled = true;
-      var newPwd = document.getElementById('cfgNewPwd').value.trim();
 
       var payload = {
         eventId: adminState.activeEventId,
@@ -1068,14 +1123,12 @@
         checkinEndTime: document.getElementById('cfgCheckinEnd').value,
         checkinMode: document.getElementById('cfgMode').value,
         openStatus: document.getElementById('cfgStatus').value,
-        description: document.getElementById('cfgDesc').value.trim(),
-        newPassword: newPwd
+        description: document.getElementById('cfgDesc').value.trim()
       };
 
       apiCall('saveConfig', { password: adminState.password, config: payload })
         .then(function (res) {
           btn.disabled = false;
-          if (newPwd) adminState.password = newPwd;
           showSectionMsg('configMsg', res.message || '活動設定已儲存', false);
           refreshDashboard();
         })
