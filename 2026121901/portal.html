@@ -1,0 +1,676 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>活動介紹、附件與 QR Code｜線上會議／研習簽到系統</title>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <style>
+    :root {
+      --ink: #1f3d3a;
+      --ink2: #4b6a66;
+      --mint: #2bb594;
+      --mint-d: #1b8f74;
+      --mint-l: #dff6ee;
+      --sky: #3b9de0;
+      --sky-d: #1d6ea8;
+      --sky-l: #e1f1fd;
+      --sun: #f6c453;
+      --sun-d: #8a6106;
+      --sun-l: #fff4d6;
+      --coral: #ff8a7a;
+      --coral-d: #b4443a;
+      --coral-l: #ffe9e5;
+      --line: #d6ebe5;
+      --shadow-sm: 0 8px 22px rgba(43, 181, 148, 0.08);
+      --shadow-md: 0 14px 36px rgba(43, 181, 148, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+      color: var(--ink);
+      background: linear-gradient(135deg, #e8f7f1 0%, #effaf7 45%, #e6f2fc 100%);
+      -webkit-text-size-adjust: 100%;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    .bg-blobs {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(48px);
+      opacity: 0.55;
+      animation: float 14s ease-in-out infinite;
+    }
+    .b1 { width: 420px; height: 420px; background: #bdeedd; left: -120px; top: -120px; }
+    .b2 { width: 380px; height: 380px; background: #c9e6fb; right: -100px; bottom: -110px; animation-delay: -5s; }
+    .b3 { width: 240px; height: 240px; background: #fbeaa8; right: 16%; top: 12%; animation-delay: -9s; opacity: 0.4; }
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(22px, 14px); }
+    }
+
+    .top-strip {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(248, 253, 251, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--line);
+    }
+    .top-strip::before {
+      content: "";
+      display: block;
+      height: 5px;
+      background: linear-gradient(90deg, var(--mint), var(--sky));
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 16px;
+    }
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--mint), var(--sky));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(43, 181, 148, 0.25);
+    }
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 99px;
+      padding: 8px 15px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-family: inherit;
+      transition: transform 0.12s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: linear-gradient(135deg, var(--mint), var(--sky)); color: #fff; box-shadow: 0 6px 16px rgba(43, 181, 148, 0.24); }
+    .btn-outline { background: #fff; color: var(--ink); border: 1.5px solid var(--line); }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 26px 18px 56px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 22px;
+      align-items: stretch;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 820px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+
+    .hero-info {
+      background: linear-gradient(160deg, #ffffff 0%, #f4fbf9 100%);
+      border: 2px solid var(--line);
+      border-radius: 26px;
+      padding: 28px 30px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .eyebrow-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 4px 13px;
+      border-radius: 99px;
+      background: var(--mint-l);
+      color: var(--mint-d);
+    }
+    .eyebrow.sky { background: var(--sky-l); color: var(--sky-d); }
+    .eyebrow.coral { background: var(--coral-l); color: var(--coral-d); }
+
+    .hero-info h1 {
+      margin: 0 0 10px;
+      font-size: clamp(26px, 3.6vw, 38px);
+      line-height: 1.28;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .desc-box {
+      background: #ffffff;
+      border: 1.5px solid var(--line);
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin-top: 14px;
+      color: var(--ink);
+      font-size: 15.5px;
+      white-space: pre-line;
+      line-height: 1.75;
+    }
+
+    .qr-hero-card {
+      background: #ffffff;
+      border: 2px solid #a8e6d2;
+      border-radius: 26px;
+      padding: 24px 20px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qr-box {
+      width: 210px;
+      height: 210px;
+      background: #ffffff;
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      padding: 10px;
+      cursor: zoom-in;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+    }
+    .qr-box svg, .qr-box img {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .qr-label {
+      margin-top: 12px;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--mint-d);
+    }
+    .qr-hint {
+      font-size: 12.5px;
+      color: var(--ink2);
+      margin-top: 2px;
+      word-break: break-all;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 0 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .att-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .att-card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 2px solid var(--line);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+    .att-qr {
+      width: 104px;
+      height: 104px;
+      flex: none;
+      background: #ffffff;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 6px;
+      cursor: zoom-in;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .att-qr svg, .att-qr img {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .att-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .att-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 6px 0 8px;
+      word-break: break-word;
+    }
+
+    .event-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .event-item {
+      border: 2px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+      background: #fff;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+    }
+    .event-item:hover { border-color: var(--mint); transform: translateY(-2px); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 61, 58, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 20px;
+    }
+    .modal-card {
+      background: #ffffff;
+      border-radius: 26px;
+      padding: 28px;
+      max-width: 92vw;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+    }
+    .modal-qr {
+      width: min(360px, 72vw);
+      height: min(360px, 72vw);
+      margin: 0 auto 14px;
+      border: 2px solid var(--line);
+      border-radius: 18px;
+      padding: 14px;
+      background: #fff;
+    }
+    .modal-qr svg, .modal-qr img { width: 100%; height: 100%; display: block; }
+
+    @media print {
+      .top-strip, .bg-blobs, .no-print { display: none !important; }
+      body { background: #ffffff !important; }
+      .container { padding: 0; max-width: 100%; }
+      .hero-info, .qr-hero-card, .att-card { box-shadow: none !important; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-blobs">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+  </div>
+
+  <header class="top-strip">
+    <div class="nav-inner">
+      <div class="brand">
+        <span class="brand-badge">會</span>
+        <span>研習／會議資訊與 QR Code</span>
+      </div>
+      <div class="nav-actions">
+        <button type="button" id="btnSwitch" class="btn btn-outline" style="display:none;" onclick="showSelector()">切換場次</button>
+        <button type="button" class="btn btn-outline" onclick="copyCurrentUrl()">🔗 複製本頁連結</button>
+        <button type="button" class="btn btn-outline" onclick="toggleFullscreen()">⛶ 全螢幕投影</button>
+        <button type="button" class="btn btn-primary" onclick="window.print()">🖨 列印／另存海報 PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div id="loadingView" style="text-align:center; padding:60px 16px; color:var(--ink2); font-weight:700;">
+      正在載入活動介紹與 QR Code...
+    </div>
+
+    <div id="selectorView" style="display:none;">
+      <h2 class="section-title">請選擇要投影或瀏覽的研習／會議</h2>
+      <div id="eventList" class="event-list"></div>
+    </div>
+
+    <div id="portalView" style="display:none;">
+      <div class="hero-grid">
+        <div class="hero-info">
+          <div>
+            <div class="eyebrow-row">
+              <span class="eyebrow" id="pType">會議</span>
+              <span class="eyebrow sky" id="pDate">日期</span>
+              <span class="eyebrow" id="pStatus">開放簽到中</span>
+            </div>
+            <h1 id="pTitle">活動名稱</h1>
+            <div id="pDesc" class="desc-box"></div>
+          </div>
+          <div style="margin-top:16px; font-size:13px; color:var(--ink2);">
+            提示：點擊右側或下方任一 QR Code 即可放大全螢幕，方便現場後排人員掃描。
+          </div>
+        </div>
+
+        <div class="qr-hero-card">
+          <div class="qr-box" id="checkinQrBox" onclick="zoomQr('checkin')" title="點擊放大 QR Code"></div>
+          <div class="qr-label">📱 掃描立即簽到／簽退</div>
+          <div class="qr-hint" id="checkinUrlText"></div>
+          <a id="btnGoCheckin" class="btn btn-primary no-print" style="margin-top:14px; width:100%; justify-content:center;" target="_blank" rel="noopener">✍️ 開啟簽到頁面</a>
+        </div>
+      </div>
+
+      <div id="attSection">
+        <h2 class="section-title">📎 研習／會議附件下載（含專屬 QR Code）</h2>
+        <div id="attGrid" class="att-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR Code 放大 Modal -->
+  <div id="qrModal" class="modal-backdrop" onclick="this.style.display='none'">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <h3 id="qrModalTitle" style="margin:0 0 12px; font-size:22px; color:var(--ink);">掃描 QR Code</h3>
+      <div class="modal-qr" id="qrModalBox"></div>
+      <div id="qrModalUrl" style="font-size:13px; color:var(--ink2); word-break:break-all; max-width:380px; margin:0 auto 14px;"></div>
+      <button type="button" class="btn btn-primary" onclick="document.getElementById('qrModal').style.display='none'">關閉</button>
+    </div>
+  </div>
+
+  <script>
+    // 內嵌 GAS 版保持空字串；發布至 GitHub Pages 公開網頁時注入 /exec 網址
+    var API_URL = 'https://script.google.com/macros/s/AKfycbxGJhqL1jpmSioEF0fl6AEuoAn2xyXk3lntoEV1fIIWHtIAHEM7Xo-knL8HleuVEuIVQQ/exec';
+
+    var portalState = {
+      event: null,
+      openEvents: [],
+      checkinUrl: '',
+      attachments: []
+    };
+
+    function apiCall(action, payload) {
+      if (!API_URL) {
+        return new Promise(function (resolve, reject) {
+          google.script.run
+            .withSuccessHandler(resolve)
+            .withFailureHandler(reject)[action](payload);
+        });
+      }
+      return fetch(API_URL, {
+        method: 'POST',
+        credentials: 'omit',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: action, payload: payload || {} })
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (res && res.apiError) throw new Error(res.apiError);
+          return res;
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      var params = new URLSearchParams(window.location.search);
+      loadPortal(params.get('event') || '');
+    });
+
+    function loadPortal(eventId) {
+      document.getElementById('loadingView').style.display = 'block';
+      document.getElementById('selectorView').style.display = 'none';
+      document.getElementById('portalView').style.display = 'none';
+
+      apiCall('getPublicInitData', { eventId: eventId })
+        .then(function (res) {
+          document.getElementById('loadingView').style.display = 'none';
+          if (!res || !res.ok) {
+            document.getElementById('loadingView').textContent = '無法載入活動資訊。';
+            document.getElementById('loadingView').style.display = 'block';
+            return;
+          }
+
+          portalState.openEvents = res.openEvents || [];
+          document.getElementById('btnSwitch').style.display =
+            portalState.openEvents.length > 1 ? 'inline-flex' : 'none';
+
+          if (!res.config) {
+            if (portalState.openEvents.length > 0) {
+              showSelector();
+            } else {
+              document.getElementById('loadingView').textContent = '目前沒有開放中的活動。';
+              document.getElementById('loadingView').style.display = 'block';
+            }
+            return;
+          }
+
+          renderPortal(res.config, res.webAppUrl);
+        })
+        .catch(function (err) {
+          document.getElementById('loadingView').textContent = '載入失敗：' + (err && err.message ? err.message : err);
+          document.getElementById('loadingView').style.display = 'block';
+        });
+    }
+
+    function showSelector() {
+      document.getElementById('portalView').style.display = 'none';
+      var listEl = document.getElementById('eventList');
+      listEl.innerHTML = '';
+      portalState.openEvents.forEach(function (ev) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'event-item';
+        btn.innerHTML =
+          '<span class="eyebrow">' + escapeHtml(ev.eventType) + '</span>' +
+          '<div style="font-size:17px; font-weight:800; margin:6px 0 4px;">' + escapeHtml(ev.meetingName) + '</div>' +
+          '<div style="font-size:13px; color:var(--ink2);">日期：' + escapeHtml(ev.meetingDate) + '</div>';
+        btn.onclick = function () { loadPortal(ev.eventId); };
+        listEl.appendChild(btn);
+      });
+      document.getElementById('selectorView').style.display = 'block';
+    }
+
+    function buildCheckinUrl(eventId, gasWebAppUrl) {
+      if (API_URL) {
+        var base = window.location.href.split('?')[0].replace(/portal\.html$/, '');
+        return base + '?event=' + encodeURIComponent(eventId);
+      }
+      var gasBase = gasWebAppUrl || window.location.href.split('?')[0];
+      return gasBase + '?event=' + encodeURIComponent(eventId);
+    }
+
+    function renderQrInto(container, text) {
+      if (typeof qrcode === 'function') {
+        try {
+          var qr = qrcode(0, 'M');
+          qr.addData(text);
+          qr.make();
+          var count = qr.getModuleCount();
+          var pad = 2;
+          var size = count + pad * 2;
+          var paths = [];
+          for (var r = 0; r < count; r++) {
+            for (var c = 0; c < count; c++) {
+              if (qr.isDark(r, c)) {
+                paths.push('M' + (c + pad) + ',' + (r + pad) + 'h1v1h-1z');
+              }
+            }
+          }
+          container.innerHTML =
+            '<svg viewBox="0 0 ' + size + ' ' + size + '" shape-rendering="crispEdges" role="img" aria-label="QR Code">' +
+              '<rect width="' + size + '" height="' + size + '" fill="#ffffff"/>' +
+              '<path d="' + paths.join('') + '" fill="#1f3d3a"/>' +
+            '</svg>';
+          return;
+        } catch (e) {
+          // fallback below
+        }
+      }
+      container.innerHTML = '<img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=' + encodeURIComponent(text) + '" alt="QR Code" />';
+    }
+
+    function renderPortal(ev, gasWebAppUrl) {
+      portalState.event = ev;
+      portalState.attachments = ev.attachments || [];
+      portalState.checkinUrl = buildCheckinUrl(ev.eventId, gasWebAppUrl);
+
+      document.title = ev.meetingName + '｜介紹與 QR Code';
+      document.getElementById('pType').textContent = ev.eventType || '活動';
+      document.getElementById('pDate').textContent = '📅 ' + (ev.meetingDate || '');
+
+      var st = document.getElementById('pStatus');
+      if (ev.openStatus === 'open') {
+        st.textContent = '🟢 開放簽到中';
+        st.className = 'eyebrow';
+      } else {
+        st.textContent = '🔴 已截止';
+        st.className = 'eyebrow coral';
+      }
+
+      document.getElementById('pTitle').textContent = ev.meetingName || '';
+      var descBox = document.getElementById('pDesc');
+      if (ev.description) {
+        descBox.textContent = ev.description;
+        descBox.style.display = 'block';
+      } else {
+        descBox.textContent = '歡迎參加「' + ev.meetingName + '」，請掃描右側 QR Code 完成線上簽到。';
+        descBox.style.display = 'block';
+      }
+
+      renderQrInto(document.getElementById('checkinQrBox'), portalState.checkinUrl);
+      document.getElementById('checkinUrlText').textContent = portalState.checkinUrl;
+      document.getElementById('btnGoCheckin').href = portalState.checkinUrl;
+
+      var attSection = document.getElementById('attSection');
+      var attGrid = document.getElementById('attGrid');
+      attGrid.innerHTML = '';
+
+      if (portalState.attachments.length === 0) {
+        attGrid.innerHTML = '<div style="grid-column:1/-1; background:rgba(255,255,255,0.85); border:2px dashed var(--line); border-radius:18px; padding:20px; text-align:center; color:var(--ink2);">本場次尚未附掛會議／研習附件</div>';
+      } else {
+        portalState.attachments.forEach(function (att, idx) {
+          var dlUrl = att.downloadUrl || att.url;
+          var card = document.createElement('div');
+          card.className = 'att-card';
+
+          var qrDiv = document.createElement('div');
+          qrDiv.className = 'att-qr';
+          qrDiv.title = '點擊放大附件 QR Code';
+          qrDiv.onclick = function () { zoomQr('att', idx); };
+          renderQrInto(qrDiv, dlUrl);
+
+          var body = document.createElement('div');
+          body.className = 'att-body';
+          body.innerHTML =
+            '<span class="eyebrow ' + (att.type === 'drive' ? '' : 'sky') + '" style="font-size:11.5px; padding:2px 9px;">' +
+              (att.type === 'drive' ? 'Drive 附件' : '附件連結') +
+            '</span>' +
+            '<div class="att-name">' + escapeHtml(att.name) + '</div>' +
+            '<a class="btn btn-outline no-print" style="padding:6px 12px; font-size:12.5px;" href="' + escapeHtml(dlUrl) + '" target="_blank" rel="noopener">⬇ 下載／開啟附件</a>';
+
+          card.appendChild(qrDiv);
+          card.appendChild(body);
+          attGrid.appendChild(card);
+        });
+      }
+
+      document.getElementById('portalView').style.display = 'block';
+    }
+
+    function zoomQr(kind, idx) {
+      var title = '';
+      var url = '';
+      if (kind === 'checkin') {
+        title = '📱 掃描簽到／簽退：' + (portalState.event ? portalState.event.meetingName : '');
+        url = portalState.checkinUrl;
+      } else {
+        var att = portalState.attachments[idx];
+        if (!att) return;
+        title = '📎 下載附件：' + att.name;
+        url = att.downloadUrl || att.url;
+      }
+      document.getElementById('qrModalTitle').textContent = title;
+      document.getElementById('qrModalUrl').textContent = url;
+      renderQrInto(document.getElementById('qrModalBox'), url);
+      document.getElementById('qrModal').style.display = 'flex';
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+      } else {
+        document.exitFullscreen && document.exitFullscreen();
+      }
+    }
+
+    function copyCurrentUrl() {
+      var url = window.location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () {
+          alert('已複製一頁式介紹與 QR Code 網址：\n' + url);
+        });
+      } else {
+        prompt('請複製網址：', url);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+  </script>
+</body>
+</html>
+

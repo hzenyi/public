@@ -223,6 +223,8 @@
     input[type="text"],
     input[type="password"],
     input[type="date"],
+    input[type="url"],
+    textarea,
     select {
       width: 100%;
       padding: 9px 12px;
@@ -233,7 +235,7 @@
       background: #ffffff;
       color: var(--ink);
     }
-    input:focus, select:focus {
+    input:focus, textarea:focus, select:focus {
       outline: none;
       border-color: var(--mint);
       box-shadow: 0 0 0 3px rgba(43, 181, 148, 0.14);
@@ -361,7 +363,9 @@
         <span id="topMeetingTitle">後台管理｜線上會議／研習簽到系統</span>
       </div>
       <div class="topbar-actions" id="topActions" style="display:none;">
-        <button type="button" class="btn btn-outline" onclick="copyFrontUrl()">🔗 複製此活動連結</button>
+        <button type="button" class="btn btn-sky" onclick="openPortalPage()">📺 開啟一頁式介紹與 QR</button>
+        <button type="button" class="btn btn-outline" onclick="copyPortalUrl()">🔗 複製一頁式網址</button>
+        <button type="button" class="btn btn-outline" onclick="copyFrontUrl()">🔗 複製簽到連結</button>
         <a id="btnOpenDrive" class="btn btn-outline" target="_blank" rel="noopener">📁 簽名資料夾</a>
         <a id="btnOpenSheet" class="btn btn-outline" target="_blank" rel="noopener">📊 原始試算表</a>
         <button type="button" class="btn btn-primary" onclick="refreshDashboard()">↻ 重新整理</button>
@@ -427,6 +431,10 @@
                 <option value="">套用系統預設欄位</option>
               </select>
             </div>
+          </div>
+          <div style="margin-top:10px;">
+            <label class="lbl" for="newEvDesc">研習／會議介紹（選填，將顯示於一頁式介紹頁）</label>
+            <textarea id="newEvDesc" rows="3" placeholder="例：本次研習將介紹 AI 輔助備課與實作流程，請自備筆電..."></textarea>
           </div>
           <div style="margin-top:12px; display:flex; gap:8px;">
             <button type="button" id="btnCreateEvent" class="btn btn-success" onclick="createNewEvent()">確認建立場次</button>
@@ -497,8 +505,47 @@
             <input type="password" id="cfgNewPwd" placeholder="輸入新密碼" />
           </div>
         </div>
+        <div style="margin-top:12px;">
+          <label class="lbl" for="cfgDesc">研習／會議介紹（選填，將自動顯示於一頁式介紹與 QR Code 頁面）</label>
+          <textarea id="cfgDesc" rows="4" placeholder="請輸入會議議程摘要、研習目標或注意事項..."></textarea>
+        </div>
         <div style="margin-top:14px;">
           <button type="button" id="btnSaveConfig" class="btn btn-primary" onclick="saveConfigSettings()">💾 儲存活動設定</button>
+        </div>
+      </div>
+
+      <!-- 附件管理 -->
+      <div class="card">
+        <h2><span class="eyebrow-num">2.5</span> 研習／會議附件管理（自動生成下載連結與 QR Code）</h2>
+        <div class="form-grid" style="background:#f4fbf9; padding:14px; border-radius:14px; border:1.5px solid var(--line); margin-bottom:14px;">
+          <div>
+            <label class="lbl" for="attFile">直接上傳附件至 Google Drive（單檔建議 10MB 內）</label>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <input type="file" id="attFile" style="font-size:13px;" />
+              <button type="button" id="btnUploadAtt" class="btn btn-success" onclick="uploadAttachmentFile()">⬆ 上傳檔案</button>
+            </div>
+          </div>
+          <div>
+            <label class="lbl" for="attLinkName">或新增外部附件連結</label>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <input type="text" id="attLinkName" placeholder="附件名稱（例：會議簡報 PDF）" style="flex:1; min-width:140px;" />
+              <input type="url" id="attLinkUrl" placeholder="https://..." style="flex:1.4; min-width:180px;" />
+              <button type="button" class="btn btn-outline" onclick="addLinkAttachment()">+ 加入連結</button>
+            </div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>附件名稱</th>
+                <th>來源</th>
+                <th>連結</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="attTbody"></tbody>
+          </table>
         </div>
       </div>
 
@@ -759,8 +806,10 @@
       document.getElementById('cfgDate').value = cfg.meetingDate || '';
       document.getElementById('cfgMode').value = cfg.checkinMode || 'dual';
       document.getElementById('cfgStatus').value = cfg.openStatus || 'open';
+      document.getElementById('cfgDesc').value = cfg.description || '';
       document.getElementById('cfgNewPwd').value = '';
 
+      renderAttachmentsTable();
       renderFieldsTable();
       renderLogsTable();
     }
@@ -789,13 +838,15 @@
           meetingName: name,
           meetingDate: date,
           checkinMode: document.getElementById('newEvMode').value,
-          copyFromEventId: document.getElementById('newEvCopy').value
+          copyFromEventId: document.getElementById('newEvCopy').value,
+          description: document.getElementById('newEvDesc').value.trim()
         }
       })
         .then(function (res) {
           btn.disabled = false;
           btn.textContent = '確認建立場次';
           document.getElementById('newEvName').value = '';
+          document.getElementById('newEvDesc').value = '';
           toggleCreateEventBox(false);
           showGlobalMsg(res.message || '新場次建立成功', false);
           refreshDashboard(res.event && res.event.eventId);
@@ -819,6 +870,7 @@
         meetingDate: document.getElementById('cfgDate').value.trim(),
         checkinMode: document.getElementById('cfgMode').value,
         openStatus: document.getElementById('cfgStatus').value,
+        description: document.getElementById('cfgDesc').value.trim(),
         newPassword: newPwd
       };
 
@@ -1030,6 +1082,137 @@
     function openSigModal(url) {
       document.getElementById('sigModalImg').src = url;
       document.getElementById('sigModal').style.display = 'flex';
+    }
+
+    function renderAttachmentsTable() {
+      var tbody = document.getElementById('attTbody');
+      var list = (adminState.data && adminState.data.config && adminState.data.config.attachments) || [];
+      if (list.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--ink2); padding:16px;">尚未新增任何附件</td></tr>';
+        return;
+      }
+      tbody.innerHTML = list.map(function (att, idx) {
+        var dl = att.downloadUrl || att.url;
+        return '<tr>' +
+          '<td><strong>' + escapeHtml(att.name) + '</strong></td>' +
+          '<td><span class="badge ' + (att.type === 'drive' ? 'badge-in' : 'badge-sky') + '">' +
+            (att.type === 'drive' ? 'Google Drive' : '外部連結') + '</span></td>' +
+          '<td><a href="' + escapeHtml(dl) + '" target="_blank" rel="noopener" style="color:var(--sky-d); font-weight:700;">開啟／下載</a></td>' +
+          '<td><button type="button" class="btn btn-danger btn-sm" onclick="removeAttachment(' + idx + ')">移除</button></td>' +
+        '</tr>';
+      }).join('');
+    }
+
+    function uploadAttachmentFile() {
+      var input = document.getElementById('attFile');
+      var file = input.files && input.files[0];
+      if (!file) {
+        showGlobalMsg('請先選擇要上傳的檔案。', true);
+        return;
+      }
+      if (file.size > 10 * 1024 * 1024) {
+        showGlobalMsg('單檔請勿超過 10MB（較大檔案建議改用 Google Drive 共用連結）。', true);
+        return;
+      }
+      var btn = document.getElementById('btnUploadAtt');
+      btn.disabled = true;
+      btn.textContent = '上傳中...';
+
+      var reader = new FileReader();
+      reader.onload = function () {
+        var resStr = String(reader.result || '');
+        var b64 = resStr.indexOf(',') !== -1 ? resStr.split(',')[1] : resStr;
+        apiCall('uploadEventAttachment', {
+          password: adminState.password,
+          eventId: adminState.activeEventId,
+          fileName: file.name,
+          mimeType: file.type || 'application/octet-stream',
+          base64Data: b64
+        })
+          .then(function (res) {
+            btn.disabled = false;
+            btn.textContent = '⬆ 上傳檔案';
+            input.value = '';
+            adminState.data.config.attachments = res.attachments || [];
+            renderAttachmentsTable();
+            showGlobalMsg(res.message || '附件上傳成功', false);
+          })
+          .catch(function (err) {
+            btn.disabled = false;
+            btn.textContent = '⬆ 上傳檔案';
+            showGlobalMsg('上傳失敗：' + (err && err.message ? err.message : err), true);
+          });
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function addLinkAttachment() {
+      var name = document.getElementById('attLinkName').value.trim();
+      var url = document.getElementById('attLinkUrl').value.trim();
+      if (!name || !url) {
+        showGlobalMsg('請輸入附件名稱與完整網址。', true);
+        return;
+      }
+      var list = ((adminState.data && adminState.data.config && adminState.data.config.attachments) || []).slice();
+      list.push({
+        id: 'ATT-' + Date.now(),
+        name: name,
+        type: 'link',
+        fileId: '',
+        url: url,
+        downloadUrl: url
+      });
+      persistAttachments(list, function () {
+        document.getElementById('attLinkName').value = '';
+        document.getElementById('attLinkUrl').value = '';
+      });
+    }
+
+    function removeAttachment(idx) {
+      var list = ((adminState.data && adminState.data.config && adminState.data.config.attachments) || []).slice();
+      list.splice(idx, 1);
+      persistAttachments(list);
+    }
+
+    function persistAttachments(list, onDone) {
+      apiCall('saveAttachments', {
+        password: adminState.password,
+        eventId: adminState.activeEventId,
+        attachments: list
+      })
+        .then(function (res) {
+          adminState.data.config.attachments = res.attachments || [];
+          renderAttachmentsTable();
+          showGlobalMsg(res.message || '附件清單已更新', false);
+          if (onDone) onDone();
+        })
+        .catch(function (err) {
+          showGlobalMsg('更新附件失敗：' + (err && err.message ? err.message : err), true);
+        });
+    }
+
+    function getPortalUrl() {
+      if (API_URL) {
+        var base = window.location.href.replace(/admin\.html.*$/, '').split('?')[0];
+        return base + 'portal.html?event=' + encodeURIComponent(adminState.activeEventId);
+      }
+      var gasBase = (adminState.data && adminState.data.webAppUrl) || window.location.href.split('?')[0];
+      return gasBase + '?page=portal&event=' + encodeURIComponent(adminState.activeEventId);
+    }
+
+    function openPortalPage() {
+      window.open(getPortalUrl(), '_blank', 'noopener');
+    }
+
+    function copyPortalUrl() {
+      var url = getPortalUrl();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () {
+          showGlobalMsg('已複製一頁式介紹與 QR Code 網址：' + url, false);
+        });
+      } else {
+        prompt('請複製一頁式介紹與 QR Code 網址：', url);
+      }
     }
 
     function copyFrontUrl() {

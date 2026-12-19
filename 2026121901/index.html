@@ -429,7 +429,10 @@
         <span class="brand-badge">簽</span>
         <span>線上會議／研習簽到系統</span>
       </div>
-      <button type="button" id="btnSwitchEvent" class="nav-btn" style="display:none;" onclick="showEventSelector()">切換活動</button>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button type="button" id="btnOpenPortal" class="nav-btn" style="display:none;" onclick="goPortal()">📺 活動介紹與附件</button>
+        <button type="button" id="btnSwitchEvent" class="nav-btn" style="display:none;" onclick="showEventSelector()">切換活動</button>
+      </div>
     </div>
   </header>
 
@@ -569,6 +572,7 @@
           appState.config = res.config;
           appState.eventId = res.config.eventId;
           appState.fields = res.fields || [];
+          document.getElementById('btnOpenPortal').style.display = 'inline-block';
           renderHeader();
 
           if (appState.config.openStatus !== 'open') {
@@ -584,6 +588,17 @@
           document.getElementById('loadingView').style.display = 'none';
           showFatalError('載入失敗：' + (err && err.message ? err.message : err));
         });
+    }
+
+    function goPortal() {
+      if (!appState.eventId) return;
+      if (API_URL) {
+        var base = window.location.href.split('?')[0].replace(/index\.html$/, '');
+        window.open(base + 'portal.html?event=' + encodeURIComponent(appState.eventId), '_blank', 'noopener');
+      } else {
+        var gasBase = window.location.href.split('?')[0];
+        window.open(gasBase + '?page=portal&event=' + encodeURIComponent(appState.eventId), '_blank', 'noopener');
+      }
     }
 
     function showEventSelector() {
