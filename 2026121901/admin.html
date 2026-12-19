@@ -625,9 +625,17 @@
       <!-- 3. 即時明細與 PDF 匯出 -->
       <div class="card">
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
-          <h2 style="margin:0;"><span class="eyebrow-num">04</span> 即時簽到／簽退明細與 PDF 表格</h2>
-          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <h2 style="margin:0;"><span class="eyebrow-num">04</span> 即時簽到／簽退明細與 PDF／進修網 CSV 匯出</h2>
+          <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+            <label style="display:inline-flex; align-items:center; gap:5px; font-size:13px; font-weight:700; color:var(--ink); background:#f4fbf9; padding:6px 12px; border-radius:99px; border:1.5px solid var(--line); cursor:pointer;">
+              <input type="checkbox" id="pdfIncludeNationalId" style="width:15px; height:15px; margin:0;" /> PDF 顯示身分證欄位
+            </label>
             <button type="button" id="btnExportPdf" class="btn btn-sky" onclick="exportPdfTable()">📄 產生 A4 直式簽名手冊 PDF</button>
+            <div style="display:inline-flex; align-items:center; gap:6px; background:#f4fbf9; padding:4px 6px 4px 12px; border-radius:99px; border:1.5px solid var(--line);">
+              <span style="font-size:13px; font-weight:700; color:var(--ink);">核發時數</span>
+              <input type="number" id="csvHours" value="2" min="0.5" step="0.5" style="width:66px; padding:5px 8px; border-radius:99px; text-align:center;" />
+              <button type="button" id="btnExportCsv" class="btn btn-success" onclick="exportInserviceCsv()">📊 匯出進修網 CSV</button>
+            </div>
           </div>
         </div>
 
@@ -818,7 +826,7 @@
         ? '尚無場次'
         : (cfg.openStatus === 'open' ? '🟢 開放簽到中' : '🔴 已截止');
 
-      ['btnSaveConfig', 'btnDeleteEvent', 'btnSaveFields', 'btnExportPdf', 'btnUploadAtt'].forEach(function (id) {
+      ['btnSaveConfig', 'btnDeleteEvent', 'btnSaveFields', 'btnExportPdf', 'btnExportCsv', 'btnUploadAtt'].forEach(function (id) {
         var b = document.getElementById(id);
         if (b) b.disabled = !hasEvent;
       });
@@ -1015,10 +1023,12 @@
       bar.style.display = 'none';
 
       var actionFilter = document.getElementById('filterAction').value;
+      var includeNationalId = document.getElementById('pdfIncludeNationalId').checked;
       apiCall('exportEventPdf', {
         password: adminState.password,
         eventId: adminState.activeEventId,
-        actionFilter: actionFilter
+        actionFilter: actionFilter,
+        includeNationalId: includeNationalId
       })
         .then(function (res) {
           btn.disabled = false;
@@ -1053,6 +1063,129 @@
           btn.textContent = '📄 產生 A4 直式簽名手冊 PDF';
           showGlobalMsg('產生 PDF 失敗：' + (err && err.message ? err.message : err), true);
         });
+    }
+
+    function csvEscapeCell(val) {
+      var s = String(val == null ? '' : val);
+      if (/[",\r\n]/.test(s)) {
+        return '"' + s.replace(/"/g, '""') + '"';
+      }
+      return s;
+    }
+
+    function exportInserviceCsv() {
+      if (!adminState.data || !adminState.data.config) {
+        showGlobalMsg('請先選擇活動場次。', true);
+        return;
+      }
+      var hoursRaw = document.getElementById('csvHours').value.trim();
+      var hours = Number(hoursRaw);
+      if (!hoursRaw || isNaN(hours) || hours <= 0) {
+        showSectionMsg('pdfResultBar', '請輸入有效的核發時數（大於 0）。', true);
+        return;
+      }
+
+      var cfg = adminState.data.config;
+      var isDual = cfg.checkinMode === 'dual';
+      var logs = (adminState.data.logs || []).slice().reverse();
+      var fields = adminState.fields || [];
+
+      var nameCol = '姓名';
+      var idCol = '';
+      fields.forEach(function (f) {
+        if (f.id === 'name' || f.label.indexOf('姓名') !== -1) nameCol = f.label;
+        if (!idCol && (f.id === 'nationalId' || f.label.indexOf('身分證') !== -1 || f.label.indexOf('居留證') !== -1 || f.label.indexOf('識別碼') !== -1)) {
+          idCol = f.label;
+        }
+      });
+
+      var keyCols = [];
+      if (idCol) keyCols.push(idCol);
+      if (keyCols.indexOf(nameCol) === -1) keyCols.push(nameCol);
+      ['學校', '單位／科別', '職稱'].forEach(function (k) {
+        if (fields.some(function (f) { return f.label === k; }) && keyCols.indexOf(k) === -1) {
+          keyCols.push(k);
+        }
+      });
+
+      var peopleMap = {};
+      var orderedKeys = [];
+      logs.forEach(function (rec) {
+        var key = keyCols.map(function (c) { return String(rec[c] || '').trim(); }).join('||');
+        if (!key.replace(/\|/g, '')) key = rec['紀錄ID'] || String(Math.random());
+        if (!peopleMap[key]) {
+          peopleMap[key] = { rec: rec, hasIn: false, hasOut: false };
+          orderedKeys.push(key);
+        }
+        var act = String(rec['動作類型'] || '簽到').trim();
+        if (act === '簽退') {
+          peopleMap[key].hasOut = true;
+        } else {
+          peopleMap[key].hasIn = true;
+        }
+      });
+
+      var qualified = [];
+      var excludedCount = 0;
+      orderedKeys.forEach(function (k) {
+        var p = peopleMap[k];
+        var ok = isDual ? (p.hasIn && p.hasOut) : p.hasIn;
+        if (ok) {
+          qualified.push(p.rec);
+        } else {
+          excludedCount++;
+        }
+      });
+
+      var lines = ['身分證統一編號,居留證號,個人識別碼,姓名,核發時數'];
+      qualified.forEach(function (rec) {
+        var nameVal = String(rec[nameCol] || '').trim();
+        var rawId = idCol ? String(rec[idCol] || '').trim().toUpperCase() : '';
+        var twId = '';
+        var arcId = '';
+        var personalCode = '';
+
+        if (rawId) {
+          if (/^[A-Z][12]\d{8}$/.test(rawId)) {
+            twId = rawId;
+          } else if (/^[A-Z]{2}\d{8}$/.test(rawId) || /^[A-Z][89]\d{8}$/.test(rawId)) {
+            arcId = rawId;
+          } else if (/^\d+$/.test(rawId)) {
+            personalCode = rawId;
+          } else {
+            twId = rawId;
+          }
+        }
+
+        lines.push([
+          csvEscapeCell(twId),
+          csvEscapeCell(arcId),
+          csvEscapeCell(personalCode),
+          csvEscapeCell(nameVal),
+          csvEscapeCell(hours)
+        ].join(','));
+      });
+
+      var csvContent = '\uFEFF' + lines.join('\r\n');
+      var blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      var safeName = (cfg.meetingName || '活動').replace(/[\\/:*?"<>|]+/g, '_');
+      var fileName = '進修網時數匯入_' + (cfg.meetingDate || '') + '_' + safeName + '.csv';
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 3000);
+
+      var ruleText = isDual ? '須同時完成簽到與簽退' : '完成簽到即可';
+      showSectionMsg(
+        'pdfResultBar',
+        '✅ 已匯出進修網 CSV「' + fileName + '」（依規則「' + ruleText + '」：符合資格 ' + qualified.length + ' 人' +
+        (excludedCount > 0 ? '，未達標準已排除 ' + excludedCount + ' 人' : '') + '）。',
+        false
+      );
     }
 
     function deleteCurrentEvent() {
