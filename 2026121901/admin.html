@@ -509,8 +509,9 @@
           <label class="lbl" for="cfgDesc">研習／會議介紹（選填，將自動顯示於一頁式介紹與 QR Code 頁面）</label>
           <textarea id="cfgDesc" rows="4" placeholder="請輸入會議議程摘要、研習目標或注意事項..."></textarea>
         </div>
-        <div style="margin-top:14px;">
+        <div style="margin-top:14px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; align-items:center;">
           <button type="button" id="btnSaveConfig" class="btn btn-primary" onclick="saveConfigSettings()">💾 儲存活動設定</button>
+          <button type="button" id="btnDeleteEvent" class="btn btn-danger" onclick="deleteCurrentEvent()">🗑️ 刪除此活動（含資料與雲端檔案）</button>
         </div>
       </div>
 
@@ -554,14 +555,16 @@
         <h2><span class="eyebrow-num">03</span> 表單欄位管理（專屬目前場次）</h2>
         <div style="font-size:13px; color:var(--ink2); margin-bottom:8px; font-weight:700;">常用欄位一鍵加入：</div>
         <div class="preset-bar">
-          <button type="button" class="preset-chip" onclick="addPreset('name','姓名','text',true,'')">+ 姓名</button>
-          <button type="button" class="preset-chip" onclick="addPreset('unit','單位／科別','text',true,'')">+ 單位／科別</button>
-          <button type="button" class="preset-chip" onclick="addPreset('title','職稱','text',false,'')">+ 職稱</button>
-          <button type="button" class="preset-chip" onclick="addPreset('phone','聯絡電話','text',false,'')">+ 聯絡電話</button>
-          <button type="button" class="preset-chip" onclick="addPreset('email','電子信箱','text',false,'')">+ 電子信箱</button>
-          <button type="button" class="preset-chip" onclick="addPreset('diet','飲食習慣（葷／素）','radio',false,'葷,素')">+ 飲食習慣（葷／素）</button>
-          <button type="button" class="preset-chip" onclick="addPreset('birthday','生日','birthday',false,'')">+ 生日</button>
-          <button type="button" class="preset-chip" onclick="addPreset('signature','手寫簽名','signature',true,'')">+ 手寫簽名</button>
+          <button type="button" class="preset-chip" onclick="addPreset('name','姓名','text',true,'','')">+ 姓名</button>
+          <button type="button" class="preset-chip" onclick="addPreset('school','學校','text',false,'','')">+ 學校</button>
+          <button type="button" class="preset-chip" onclick="addPreset('unit','單位／科別','text',true,'','')">+ 單位／科別</button>
+          <button type="button" class="preset-chip" onclick="addPreset('title','職稱','text',false,'','')">+ 職稱</button>
+          <button type="button" class="preset-chip" onclick="addPreset('nationalId','身分證字號','text',false,'','如果需要在全國教師在職進修網研習時數，請填寫')">+ 身分證字號</button>
+          <button type="button" class="preset-chip" onclick="addPreset('phone','聯絡電話','text',false,'','')">+ 聯絡電話</button>
+          <button type="button" class="preset-chip" onclick="addPreset('email','電子信箱','text',false,'','')">+ 電子信箱</button>
+          <button type="button" class="preset-chip" onclick="addPreset('diet','飲食習慣（葷／素）','radio',false,'葷,素','')">+ 飲食習慣（葷／素）</button>
+          <button type="button" class="preset-chip" onclick="addPreset('birthday','生日','birthday',false,'','')">+ 生日</button>
+          <button type="button" class="preset-chip" onclick="addPreset('signature','手寫簽名','signature',true,'','')">+ 手寫簽名</button>
         </div>
 
         <div class="form-grid" style="background:#f4fbf9; padding:14px; border-radius:14px; border:1.5px solid var(--line); margin-bottom:14px;">
@@ -622,7 +625,7 @@
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
           <h2 style="margin:0;"><span class="eyebrow-num">04</span> 即時簽到／簽退明細與 PDF 表格</h2>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
-            <button type="button" id="btnExportPdf" class="btn btn-sky" onclick="exportPdfTable()">📄 產生 PDF 簽到表格</button>
+            <button type="button" id="btnExportPdf" class="btn btn-sky" onclick="exportPdfTable()">📄 產生 A4 直式簽名手冊 PDF</button>
           </div>
         </div>
 
@@ -887,7 +890,7 @@
         });
     }
 
-    function addPreset(id, label, type, required, options) {
+    function addPreset(id, label, type, required, options, description) {
       var exists = adminState.fields.some(function (f) { return f.id === id; });
       if (exists) {
         showGlobalMsg('欄位「' + label + '」已存在於清單中。', true);
@@ -895,7 +898,7 @@
       }
       adminState.fields.push({
         id: id, label: label, type: type, required: required,
-        options: options, description: '', order: adminState.fields.length + 1
+        options: options, description: description || '', order: adminState.fields.length + 1
       });
       renderFieldsTable();
       showGlobalMsg('已加入「' + label + '」，請記得點擊「儲存欄位設定」。', false);
@@ -1000,7 +1003,7 @@
       })
         .then(function (res) {
           btn.disabled = false;
-          btn.textContent = '📄 產生 PDF 簽到表格';
+          btn.textContent = '📄 產生 A4 直式簽名手冊 PDF';
           if (!res || !res.ok) {
             showGlobalMsg('產生 PDF 失敗', true);
             return;
@@ -1015,21 +1018,71 @@
             var url = URL.createObjectURL(blob);
             var a = document.createElement('a');
             a.href = url;
-            a.download = res.fileName || '簽到表.pdf';
+            a.download = res.fileName || '簽名手冊.pdf';
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
             setTimeout(function () { URL.revokeObjectURL(url); }, 3000);
           }
 
-          bar.innerHTML = '✅ 已產生 PDF 表格「' + escapeHtml(res.fileName) + '」（共 ' + res.count + ' 筆）並同步歸檔至 Drive！ ' +
+          bar.innerHTML = '✅ 已產生 A4 直式簽名手冊「' + escapeHtml(res.fileName) + '」（共 ' + res.count + ' 列）並同步歸檔至 Drive！ ' +
             '<a href="' + escapeHtml(res.pdfUrl) + '" target="_blank" rel="noopener" style="color:#1b8f74; text-decoration:underline; margin-left:6px;">開啟雲端 PDF</a>';
           bar.style.display = 'block';
         })
         .catch(function (err) {
           btn.disabled = false;
-          btn.textContent = '📄 產生 PDF 簽到表格';
+          btn.textContent = '📄 產生 A4 直式簽名手冊 PDF';
           showGlobalMsg('產生 PDF 失敗：' + (err && err.message ? err.message : err), true);
+        });
+    }
+
+    function deleteCurrentEvent() {
+      if (!adminState.activeEventId || !adminState.data || !adminState.data.config) {
+        showGlobalMsg('目前沒有可刪除的活動。', true);
+        return;
+      }
+      var name = adminState.data.config.meetingName || adminState.activeEventId;
+      if (!confirm('確定要永久刪除「' + name + '」嗎？\n\n此操作將同步刪除：\n1. 該活動設定與欄位設定\n2. 該活動的所有簽到／簽退紀錄\n3. Google Drive 中該活動的資料夾、簽名圖、附件與 PDF！')) {
+        return;
+      }
+      var btn = document.getElementById('btnDeleteEvent');
+      btn.disabled = true;
+      btn.textContent = '刪除中...';
+
+      apiCall('deleteEvent', {
+        password: adminState.password,
+        eventId: adminState.activeEventId
+      })
+        .then(function (res) {
+          btn.disabled = false;
+          btn.textContent = '🗑️ 刪除此活動（含資料與雲端檔案）';
+          adminState.activeEventId = (res && res.nextEventId) || '';
+          showGlobalMsg((res && res.message) || '已刪除活動', false);
+          refreshDashboard(adminState.activeEventId);
+        })
+        .catch(function (err) {
+          btn.disabled = false;
+          btn.textContent = '🗑️ 刪除此活動（含資料與雲端檔案）';
+          showGlobalMsg('刪除活動失敗：' + (err && err.message ? err.message : err), true);
+        });
+    }
+
+    function deleteSingleLog(recordId) {
+      if (!recordId) return;
+      if (!confirm('確定要刪除紀錄「' + recordId + '」嗎？\n將同步刪除試算表該列與 Google Drive 中的簽名圖檔。')) {
+        return;
+      }
+      apiCall('deleteLogRecord', {
+        password: adminState.password,
+        eventId: adminState.activeEventId,
+        recordId: recordId
+      })
+        .then(function (res) {
+          showGlobalMsg((res && res.message) || '已刪除該筆紀錄', false);
+          refreshDashboard(adminState.activeEventId);
+        })
+        .catch(function (err) {
+          showGlobalMsg('刪除紀錄失敗：' + (err && err.message ? err.message : err), true);
         });
     }
 
@@ -1043,7 +1096,7 @@
 
       thead.innerHTML = '<tr>' + headers.map(function (h) {
         return '<th>' + escapeHtml(h) + '</th>';
-      }).join('') + '</tr>';
+      }).join('') + '<th>操作</th></tr>';
 
       var kw = document.getElementById('searchKeyword').value.trim().toLowerCase();
       var actFilter = document.getElementById('filterAction').value;
@@ -1057,7 +1110,7 @@
       });
 
       if (rows.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="' + Math.max(headers.length, 1) + '" style="text-align:center; color:#4b6a66; padding:24px;">尚無符合條件的簽到紀錄</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="' + (headers.length + 1) + '" style="text-align:center; color:#4b6a66; padding:24px;">尚無符合條件的簽到紀錄</td></tr>';
         return;
       }
 
@@ -1075,7 +1128,9 @@
           }
           return '<td>' + escapeHtml(rec[h] || '') + '</td>';
         }).join('');
-        return '<tr>' + cells + '</tr>';
+        var recId = rec['紀錄ID'] || '';
+        var actionCell = '<td><button type="button" class="btn btn-danger btn-sm" onclick="deleteSingleLog(\'' + escapeHtml(recId) + '\')">🗑️ 刪除</button></td>';
+        return '<tr>' + cells + actionCell + '</tr>';
       }).join('');
     }
 
