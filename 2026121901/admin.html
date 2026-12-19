@@ -211,6 +211,22 @@
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 12px;
     }
+    .form-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .form-row {
+      display: grid;
+      gap: 12px;
+    }
+    .form-row.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .form-row.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .form-row.cols-1 { grid-template-columns: minmax(0, 1fr); }
+    @media (max-width: 720px) {
+      .form-row.cols-3,
+      .form-row.cols-2 { grid-template-columns: minmax(0, 1fr); }
+    }
 
     label.lbl {
       display: block;
@@ -364,10 +380,11 @@
         <span id="topMeetingTitle">後台管理｜線上會議／研習簽到系統</span>
       </div>
       <div class="topbar-actions" id="topActions" style="display:none;">
-        <button type="button" class="btn btn-sky" onclick="openPortalPage()">📺 開啟一頁式介紹與 QR</button>
-        <button type="button" class="btn btn-outline" onclick="copyPortalUrl()">🔗 複製一頁式網址</button>
-        <button type="button" class="btn btn-outline" onclick="copyFrontUrl()">🔗 複製簽到連結</button>
-        <a id="btnOpenDrive" class="btn btn-outline" target="_blank" rel="noopener">📁 簽名資料夾</a>
+        <button type="button" id="btnBackOverview" class="btn btn-outline detail-only" onclick="showOverviewPage()">← 返回場次總覽</button>
+        <button type="button" class="btn btn-sky detail-only" onclick="openPortalPage()">📺 開啟一頁式介紹與 QR</button>
+        <button type="button" class="btn btn-outline detail-only" onclick="copyPortalUrl()">🔗 複製一頁式網址</button>
+        <button type="button" class="btn btn-outline detail-only" onclick="copyFrontUrl()">🔗 複製簽到連結</button>
+        <a id="btnOpenDrive" class="btn btn-outline detail-only" target="_blank" rel="noopener">📁 簽名資料夾</a>
         <a id="btnOpenSheet" class="btn btn-outline" target="_blank" rel="noopener">📊 原始試算表</a>
         <button type="button" class="btn btn-primary" onclick="refreshDashboard()">↻ 重新整理</button>
       </div>
@@ -392,171 +409,205 @@
     <div id="dashboard" style="display:none;">
       <div id="globalMsg" class="msg-bar"></div>
 
-      <!-- 0. 多研習／會議切換與開闢 -->
-      <div class="card">
-        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
-          <h2 style="margin:0;"><span class="eyebrow-num">01</span> 研習／會議場次總覽與切換</h2>
-          <button type="button" class="btn btn-primary" onclick="toggleCreateEventBox()">＋ 開闢新研習／會議</button>
-        </div>
+      <!-- 第一頁：研習／會議場次總覽 -->
+      <div id="overviewPage">
+        <div class="card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+            <h2 style="margin:0;"><span class="eyebrow-num">01</span> 研習／會議場次總覽與切換</h2>
+            <button type="button" class="btn btn-primary" onclick="toggleCreateEventBox()">＋ 開闢新研習／會議</button>
+          </div>
 
-        <div id="createEventBox" style="display:none; background:#f4fbf9; border:1.5px solid var(--line); border-radius:16px; padding:16px; margin-bottom:16px;">
-          <div style="font-weight:800; margin-bottom:10px; color:var(--mint-d);">建立新場次</div>
-          <div class="form-grid">
-            <div>
-              <label class="lbl" for="newEvType">活動類別</label>
-              <select id="newEvType">
-                <option value="研習">研習</option>
-                <option value="會議">會議</option>
-                <option value="座談">座談</option>
-                <option value="其他">其他</option>
-              </select>
+          <div id="createEventBox" style="display:none; background:#f4fbf9; border:1.5px solid var(--line); border-radius:16px; padding:16px; margin-bottom:16px;">
+            <div style="font-weight:800; margin-bottom:10px; color:var(--mint-d);">建立新場次</div>
+            <div class="form-grid">
+              <div>
+                <label class="lbl" for="newEvType">活動類別</label>
+                <select id="newEvType">
+                  <option value="研習">研習</option>
+                  <option value="會議">會議</option>
+                  <option value="座談">座談</option>
+                  <option value="其他">其他</option>
+                </select>
+              </div>
+              <div>
+                <label class="lbl" for="newEvName">活動／會議名稱</label>
+                <input type="text" id="newEvName" placeholder="例：AI 輔助教學實作研習" />
+              </div>
+              <div>
+                <label class="lbl" for="newEvDate">活動日期（YYYY-MM-DD）</label>
+                <input type="date" id="newEvDate" />
+              </div>
+              <div>
+                <label class="lbl" for="newEvStartTime">活動開始時間（自動計時數用）</label>
+                <input type="time" id="newEvStartTime" />
+              </div>
+              <div>
+                <label class="lbl" for="newEvEndTime">活動結束時間（自動計時數用）</label>
+                <input type="time" id="newEvEndTime" />
+              </div>
+              <div>
+                <label class="lbl" for="newEvCheckinStart">簽到開始時間（自動開放用）</label>
+                <input type="time" id="newEvCheckinStart" />
+              </div>
+              <div>
+                <label class="lbl" for="newEvCheckinEnd">簽到結束時間（自動截止用）</label>
+                <input type="time" id="newEvCheckinEnd" />
+              </div>
+              <div>
+                <label class="lbl" for="newEvMode">簽到模式</label>
+                <select id="newEvMode">
+                  <option value="dual">簽到＋簽退（2次）</option>
+                  <option value="single">僅簽到（1次）</option>
+                </select>
+              </div>
+              <div>
+                <label class="lbl" for="newEvStatus">系統開放狀態</label>
+                <select id="newEvStatus">
+                  <option value="open">手動開啟（開放簽到中）</option>
+                  <option value="auto">依簽到起迄時間自動開放</option>
+                  <option value="closed">手動關閉（已截止）</option>
+                </select>
+              </div>
+              <div>
+                <label class="lbl" for="newEvCopy">欄位範本來源</label>
+                <select id="newEvCopy">
+                  <option value="">套用系統預設欄位</option>
+                </select>
+              </div>
             </div>
-            <div>
-              <label class="lbl" for="newEvName">活動／會議名稱</label>
-              <input type="text" id="newEvName" placeholder="例：AI 輔助教學實作研習" />
+            <div style="margin-top:10px;">
+              <label class="lbl" for="newEvDesc">研習／會議介紹（選填，將顯示於一頁式介紹頁）</label>
+              <textarea id="newEvDesc" rows="3" placeholder="例：本次研習將介紹 AI 輔助備課與實作流程，請自備筆電..."></textarea>
             </div>
-            <div>
-              <label class="lbl" for="newEvDate">活動日期（YYYY-MM-DD）</label>
-              <input type="date" id="newEvDate" />
-            </div>
-            <div>
-              <label class="lbl" for="newEvStartTime">活動開始時間（自動計時數用）</label>
-              <input type="time" id="newEvStartTime" />
-            </div>
-            <div>
-              <label class="lbl" for="newEvEndTime">活動結束時間（自動計時數用）</label>
-              <input type="time" id="newEvEndTime" />
-            </div>
-            <div>
-              <label class="lbl" for="newEvCheckinStart">簽到開始時間（自動開放用）</label>
-              <input type="time" id="newEvCheckinStart" />
-            </div>
-            <div>
-              <label class="lbl" for="newEvCheckinEnd">簽到結束時間（自動截止用）</label>
-              <input type="time" id="newEvCheckinEnd" />
-            </div>
-            <div>
-              <label class="lbl" for="newEvMode">簽到模式</label>
-              <select id="newEvMode">
-                <option value="dual">簽到＋簽退（2次）</option>
-                <option value="single">僅簽到（1次）</option>
-              </select>
-            </div>
-            <div>
-              <label class="lbl" for="newEvStatus">系統開放狀態</label>
-              <select id="newEvStatus">
-                <option value="open">手動開啟（開放簽到中）</option>
-                <option value="auto">依簽到起迄時間自動開放</option>
-                <option value="closed">手動關閉（已截止）</option>
-              </select>
-            </div>
-            <div>
-              <label class="lbl" for="newEvCopy">欄位範本來源</label>
-              <select id="newEvCopy">
-                <option value="">套用系統預設欄位</option>
-              </select>
+            <div style="margin-top:12px; display:flex; gap:8px;">
+              <button type="button" id="btnCreateEvent" class="btn btn-success" onclick="createNewEvent()">確認建立場次</button>
+              <button type="button" class="btn btn-outline" onclick="toggleCreateEventBox(false)">取消</button>
             </div>
           </div>
-          <div style="margin-top:10px;">
-            <label class="lbl" for="newEvDesc">研習／會議介紹（選填，將顯示於一頁式介紹頁）</label>
-            <textarea id="newEvDesc" rows="3" placeholder="例：本次研習將介紹 AI 輔助備課與實作流程，請自備筆電..."></textarea>
-          </div>
-          <div style="margin-top:12px; display:flex; gap:8px;">
-            <button type="button" id="btnCreateEvent" class="btn btn-success" onclick="createNewEvent()">確認建立場次</button>
-            <button type="button" class="btn btn-outline" onclick="toggleCreateEventBox(false)">取消</button>
-          </div>
-        </div>
 
-        <div id="eventsGrid" class="events-grid"></div>
-      </div>
-
-      <!-- 統計卡片 -->
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-label">目前管理場次</div>
-          <div class="stat-value" id="statEventName" style="font-size:18px; color:var(--ink);">--</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">總簽到人次</div>
-          <div class="stat-value" id="statCheckin" style="color:var(--mint-d);">0</div>
-        </div>
-        <div class="stat-card" id="statCheckoutCard">
-          <div class="stat-label">總簽退人次</div>
-          <div class="stat-value" id="statCheckout" style="color:var(--coral-d);">0</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">開放狀態</div>
-          <div class="stat-value" id="statStatus" style="font-size:18px; padding-top:6px;">開放中</div>
+          <div style="font-size:13px; color:var(--ink2); margin-bottom:10px;">點擊下方任一場次卡片，即可進入細部設定、欄位管理、附件與名單匯出頁面：</div>
+          <div id="eventsGrid" class="events-grid"></div>
         </div>
       </div>
 
-      <!-- 1. 活動資訊與規則設定 -->
-      <div class="card">
-        <h2><span class="eyebrow-num">02</span> 活動資訊與規則設定</h2>
-        <div class="form-grid">
-          <div>
-            <label class="lbl" for="cfgType">活動類別</label>
-            <select id="cfgType">
-              <option value="研習">研習</option>
-              <option value="會議">會議</option>
-              <option value="座談">座談</option>
-              <option value="其他">其他</option>
-            </select>
+      <!-- 第二頁：單一場次細部管理 -->
+      <div id="detailPage" style="display:none;">
+        <div style="margin-bottom:14px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+          <button type="button" class="btn btn-outline" onclick="showOverviewPage()">← 返回研習／會議場次總覽</button>
+          <span style="font-size:13px; color:var(--ink2); font-weight:700;" id="detailBreadcrumb"></span>
+        </div>
+
+        <!-- 統計卡片 -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">目前管理場次</div>
+            <div class="stat-value" id="statEventName" style="font-size:18px; color:var(--ink);">--</div>
           </div>
-          <div>
-            <label class="lbl" for="cfgName">活動名稱（同步為 Drive 資料夾名稱）</label>
-            <input type="text" id="cfgName" />
+          <div class="stat-card">
+            <div class="stat-label">總簽到人次</div>
+            <div class="stat-value" id="statCheckin" style="color:var(--mint-d);">0</div>
           </div>
-          <div>
-            <label class="lbl" for="cfgDate">活動日期（西元年 YYYY-MM-DD）</label>
-            <input type="date" id="cfgDate" />
+          <div class="stat-card" id="statCheckoutCard">
+            <div class="stat-label">總簽退人次</div>
+            <div class="stat-value" id="statCheckout" style="color:var(--coral-d);">0</div>
           </div>
-          <div>
-            <label class="lbl" for="cfgEventStartTime">活動開始時間（計算研習時數）</label>
-            <input type="time" id="cfgEventStartTime" />
-          </div>
-          <div>
-            <label class="lbl" for="cfgEventEndTime">活動結束時間（計算研習時數）</label>
-            <input type="time" id="cfgEventEndTime" />
-          </div>
-          <div>
-            <label class="lbl" for="cfgCheckinStart">簽到開始時間</label>
-            <input type="time" id="cfgCheckinStart" />
-          </div>
-          <div>
-            <label class="lbl" for="cfgCheckinEnd">簽到結束時間</label>
-            <input type="time" id="cfgCheckinEnd" />
-          </div>
-          <div>
-            <label class="lbl" for="cfgMode">簽到模式</label>
-            <select id="cfgMode">
-              <option value="single">僅簽到（1次）</option>
-              <option value="dual">簽到＋簽退（2次）</option>
-            </select>
-          </div>
-          <div>
-            <label class="lbl" for="cfgStatus">系統開放狀態</label>
-            <select id="cfgStatus">
-              <option value="open">手動開啟（開放簽到中）</option>
-              <option value="auto">依簽到起迄時間自動開放</option>
-              <option value="closed">手動關閉（已截止）</option>
-            </select>
-          </div>
-          <div>
-            <label class="lbl" for="cfgNewPwd">變更全域管理員密碼（不改請留空）</label>
-            <input type="password" id="cfgNewPwd" placeholder="輸入新密碼" />
+          <div class="stat-card">
+            <div class="stat-label">開放狀態</div>
+            <div class="stat-value" id="statStatus" style="font-size:18px; padding-top:6px;">開放中</div>
           </div>
         </div>
-        <div style="margin-top:12px;">
-          <label class="lbl" for="cfgDesc">研習／會議介紹（選填，將自動顯示於一頁式介紹與 QR Code 頁面）</label>
-          <textarea id="cfgDesc" rows="4" placeholder="請輸入會議議程摘要、研習目標或注意事項..."></textarea>
+
+        <!-- 1. 活動資訊與規則設定（依指定 6 列排版） -->
+        <div class="card">
+          <h2><span class="eyebrow-num">02</span> 活動資訊與規則設定</h2>
+          <div class="form-rows">
+            <!-- 第 1 列：活動類別、活動名稱、活動日期 -->
+            <div class="form-row cols-3">
+              <div>
+                <label class="lbl" for="cfgType">活動類別</label>
+                <select id="cfgType">
+                  <option value="研習">研習</option>
+                  <option value="會議">會議</option>
+                  <option value="座談">座談</option>
+                  <option value="其他">其他</option>
+                </select>
+              </div>
+              <div>
+                <label class="lbl" for="cfgName">活動名稱（同步為 Drive 資料夾名稱）</label>
+                <input type="text" id="cfgName" />
+              </div>
+              <div>
+                <label class="lbl" for="cfgDate">活動日期（西元年 YYYY-MM-DD）</label>
+                <input type="date" id="cfgDate" />
+              </div>
+            </div>
+
+            <!-- 第 2 列：活動開始時間、活動結束時間 -->
+            <div class="form-row cols-2">
+              <div>
+                <label class="lbl" for="cfgEventStartTime">活動開始時間（計算研習時數）</label>
+                <input type="time" id="cfgEventStartTime" />
+              </div>
+              <div>
+                <label class="lbl" for="cfgEventEndTime">活動結束時間（計算研習時數）</label>
+                <input type="time" id="cfgEventEndTime" />
+              </div>
+            </div>
+
+            <!-- 第 3 列：簽到開始時間、簽到結束時間 -->
+            <div class="form-row cols-2">
+              <div>
+                <label class="lbl" for="cfgCheckinStart">簽到開始時間</label>
+                <input type="time" id="cfgCheckinStart" />
+              </div>
+              <div>
+                <label class="lbl" for="cfgCheckinEnd">簽到結束時間</label>
+                <input type="time" id="cfgCheckinEnd" />
+              </div>
+            </div>
+
+            <!-- 第 4 列：簽到模式 -->
+            <div class="form-row cols-1">
+              <div>
+                <label class="lbl" for="cfgMode">簽到模式</label>
+                <select id="cfgMode">
+                  <option value="single">僅簽到（1次）</option>
+                  <option value="dual">簽到＋簽退（2次）</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- 第 5 列：系統開放狀態、變更全域管理員密碼 -->
+            <div class="form-row cols-2">
+              <div>
+                <label class="lbl" for="cfgStatus">系統開放狀態</label>
+                <select id="cfgStatus">
+                  <option value="open">手動開啟（開放簽到中）</option>
+                  <option value="auto">依簽到起迄時間自動開放</option>
+                  <option value="closed">手動關閉（已截止）</option>
+                </select>
+              </div>
+              <div>
+                <label class="lbl" for="cfgNewPwd">變更全域管理員密碼（不改請留空）</label>
+                <input type="password" id="cfgNewPwd" placeholder="輸入新密碼" />
+              </div>
+            </div>
+
+            <!-- 第 6 列：研習／會議介紹 -->
+            <div class="form-row cols-1">
+              <div>
+                <label class="lbl" for="cfgDesc">研習／會議介紹（選填，將自動顯示於一頁式介紹與 QR Code 頁面）</label>
+                <textarea id="cfgDesc" rows="4" placeholder="請輸入會議議程摘要、研習目標或注意事項..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; align-items:center;">
+            <button type="button" id="btnSaveConfig" class="btn btn-primary" onclick="saveConfigSettings()">💾 儲存活動設定</button>
+            <button type="button" id="btnDeleteEvent" class="btn btn-danger" onclick="deleteCurrentEvent()">🗑️ 刪除此活動（含資料與雲端檔案）</button>
+          </div>
+          <div id="configMsg" class="msg-bar" style="margin-top:12px; margin-bottom:0;"></div>
         </div>
-        <div style="margin-top:14px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; align-items:center;">
-          <button type="button" id="btnSaveConfig" class="btn btn-primary" onclick="saveConfigSettings()">💾 儲存活動設定</button>
-          <button type="button" id="btnDeleteEvent" class="btn btn-danger" onclick="deleteCurrentEvent()">🗑️ 刪除此活動（含資料與雲端檔案）</button>
-        </div>
-        <div id="configMsg" class="msg-bar" style="margin-top:12px; margin-bottom:0;"></div>
-      </div>
 
       <!-- 附件管理 -->
       <div class="card">
@@ -702,6 +753,7 @@
           </table>
         </div>
       </div>
+      </div><!-- /detailPage -->
     </div>
   </div>
 
@@ -722,6 +774,7 @@
 
     var adminState = {
       password: '',
+      viewMode: 'overview',
       activeEventId: '',
       data: null,
       fields: []
@@ -809,15 +862,51 @@
         });
     }
 
+    function showOverviewPage() {
+      adminState.viewMode = 'overview';
+      document.getElementById('globalMsg').style.display = 'none';
+      syncPageVisibility();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openEventDetail(eventId) {
+      adminState.viewMode = 'detail';
+      document.getElementById('globalMsg').style.display = 'none';
+      var cm = document.getElementById('configMsg');
+      var fm = document.getElementById('fieldsMsg');
+      if (cm) cm.style.display = 'none';
+      if (fm) fm.style.display = 'none';
+      refreshDashboard(eventId);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function syncPageVisibility() {
+      var isDetail = adminState.viewMode === 'detail';
+      document.getElementById('overviewPage').style.display = isDetail ? 'none' : 'block';
+      document.getElementById('detailPage').style.display = isDetail ? 'block' : 'none';
+      var detailBtns = document.querySelectorAll('.detail-only');
+      for (var i = 0; i < detailBtns.length; i++) {
+        detailBtns[i].style.display = isDetail ? 'inline-flex' : 'none';
+      }
+    }
+
     function renderDashboard() {
       var d = adminState.data;
       var cfg = d.config || {};
       var events = d.events || [];
       var hasEvent = Boolean(cfg && cfg.eventId && events.length > 0);
+      if (!hasEvent) {
+        adminState.viewMode = 'overview';
+      }
+      syncPageVisibility();
 
-      document.getElementById('topMeetingTitle').textContent = hasEvent
+      var showDetailTitle = hasEvent && adminState.viewMode === 'detail';
+      document.getElementById('topMeetingTitle').textContent = showDetailTitle
         ? ('後台管理｜' + (cfg.meetingName || '簽到系統'))
-        : '後台管理｜線上會議／研習簽到系統';
+        : '後台管理｜研習／會議場次總覽';
+      document.getElementById('detailBreadcrumb').textContent = hasEvent
+        ? ('目前管理：[' + (cfg.eventType || '活動') + '] ' + (cfg.meetingName || ''))
+        : '';
       document.getElementById('btnOpenDrive').href = d.driveFolderUrl || '#';
       document.getElementById('btnOpenSheet').href = d.sheetUrl || '#';
 
@@ -854,9 +943,7 @@
               (ev.eventStartTime && ev.eventEndTime ? ' ' + escapeHtml(ev.eventStartTime + '~' + ev.eventEndTime) : '') +
               ' ｜ 紀錄 ' + (ev.recordCount || 0) + ' 筆</div>';
           card.onclick = function () {
-            if (ev.eventId !== adminState.activeEventId) {
-              refreshDashboard(ev.eventId);
-            }
+            openEventDetail(ev.eventId);
           };
           grid.appendChild(card);
         });
@@ -954,6 +1041,7 @@
           document.getElementById('newEvCheckinEnd').value = '';
           document.getElementById('newEvDesc').value = '';
           toggleCreateEventBox(false);
+          adminState.viewMode = 'detail';
           showGlobalMsg(res.message || '新場次建立成功', false);
           refreshDashboard(res.event && res.event.eventId);
         })
@@ -1289,6 +1377,7 @@
           btn.disabled = false;
           btn.textContent = '🗑️ 刪除此活動（含資料與雲端檔案）';
           adminState.activeEventId = (res && res.nextEventId) || '';
+          adminState.viewMode = 'overview';
           showGlobalMsg((res && res.message) || '已刪除活動', false);
           refreshDashboard(adminState.activeEventId);
         })
