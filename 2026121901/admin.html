@@ -36,7 +36,9 @@
       background: linear-gradient(135deg, #e8f7f1 0%, #effaf7 45%, #e6f2fc 100%);
       -webkit-text-size-adjust: 100%;
       line-height: 1.6;
-      overflow-x: hidden;
+    }
+    body {
+      overflow-x: clip;
     }
 
     .bg-blobs {
@@ -64,8 +66,8 @@
     .top-strip {
       position: sticky;
       top: 0;
-      z-index: 100;
-      background: rgba(248, 253, 251, 0.9);
+      z-index: 200;
+      background: rgba(248, 253, 251, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 2px solid var(--line);
     }
@@ -257,13 +259,37 @@
       border-color: var(--mint);
       box-shadow: 0 0 0 3px rgba(43, 181, 148, 0.14);
     }
-    input[type="time"],
-    input[type="date"] {
-      cursor: pointer;
-    }
-    input[type="time"]::-webkit-calendar-picker-indicator,
     input[type="date"]::-webkit-calendar-picker-indicator {
       cursor: pointer;
+    }
+    .time24-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .time24-sel {
+      flex: 1;
+      min-width: 0;
+      text-align: center;
+    }
+    .time24-sep {
+      font-weight: 800;
+      color: var(--ink2);
+    }
+    .time24-clear {
+      border: 1.5px solid var(--line);
+      background: #f4fbf9;
+      color: var(--ink2);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      flex: none;
+    }
+    .time24-clear:hover {
+      background: var(--coral-l);
+      color: var(--coral-d);
     }
 
     .btn {
@@ -446,20 +472,40 @@
                 <input type="date" id="newEvDate" onclick="openNativePicker(this)" />
               </div>
               <div>
-                <label class="lbl" for="newEvStartTime">活動開始時間（自動計時數用）</label>
-                <input type="time" id="newEvStartTime" onclick="openNativePicker(this)" />
+                <label class="lbl">活動開始時間（24小時制・自動計時數）</label>
+                <div class="time24-group" data-time-prefix="newEvStartTime">
+                  <select id="newEvStartTime_h" class="time24-sel" aria-label="時"></select>
+                  <span class="time24-sep">:</span>
+                  <select id="newEvStartTime_m" class="time24-sel" aria-label="分"></select>
+                  <button type="button" class="time24-clear" onclick="clear24hTime('newEvStartTime')" title="清除">✕</button>
+                </div>
               </div>
               <div>
-                <label class="lbl" for="newEvEndTime">活動結束時間（自動計時數用）</label>
-                <input type="time" id="newEvEndTime" onclick="openNativePicker(this)" />
+                <label class="lbl">活動結束時間（24小時制・自動計時數）</label>
+                <div class="time24-group" data-time-prefix="newEvEndTime">
+                  <select id="newEvEndTime_h" class="time24-sel" aria-label="時"></select>
+                  <span class="time24-sep">:</span>
+                  <select id="newEvEndTime_m" class="time24-sel" aria-label="分"></select>
+                  <button type="button" class="time24-clear" onclick="clear24hTime('newEvEndTime')" title="清除">✕</button>
+                </div>
               </div>
               <div>
-                <label class="lbl" for="newEvCheckinStart">簽到開始時間（自動開放用）</label>
-                <input type="time" id="newEvCheckinStart" onclick="openNativePicker(this)" />
+                <label class="lbl">簽到開始時間（24小時制・自動開放）</label>
+                <div class="time24-group" data-time-prefix="newEvCheckinStart">
+                  <select id="newEvCheckinStart_h" class="time24-sel" aria-label="時"></select>
+                  <span class="time24-sep">:</span>
+                  <select id="newEvCheckinStart_m" class="time24-sel" aria-label="分"></select>
+                  <button type="button" class="time24-clear" onclick="clear24hTime('newEvCheckinStart')" title="清除">✕</button>
+                </div>
               </div>
               <div>
-                <label class="lbl" for="newEvCheckinEnd">簽到結束時間（自動截止用）</label>
-                <input type="time" id="newEvCheckinEnd" onclick="openNativePicker(this)" />
+                <label class="lbl">簽到結束時間（24小時制・自動截止）</label>
+                <div class="time24-group" data-time-prefix="newEvCheckinEnd">
+                  <select id="newEvCheckinEnd_h" class="time24-sel" aria-label="時"></select>
+                  <span class="time24-sep">:</span>
+                  <select id="newEvCheckinEnd_m" class="time24-sel" aria-label="分"></select>
+                  <button type="button" class="time24-clear" onclick="clear24hTime('newEvCheckinEnd')" title="清除">✕</button>
+                </div>
               </div>
               <div>
                 <label class="lbl" for="newEvMode">簽到模式</label>
@@ -471,8 +517,8 @@
               <div>
                 <label class="lbl" for="newEvStatus">系統開放狀態</label>
                 <select id="newEvStatus">
+                  <option value="auto" selected>依簽到起迄時間自動開放</option>
                   <option value="open">手動開啟（開放簽到中）</option>
-                  <option value="auto">依簽到起迄時間自動開放</option>
                   <option value="closed">手動關閉（已截止）</option>
                 </select>
               </div>
@@ -568,24 +614,44 @@
             <!-- 第 2 列：活動開始時間、活動結束時間 -->
             <div class="form-row cols-2">
               <div>
-                <label class="lbl" for="cfgEventStartTime">活動開始時間（計算研習時數）</label>
-                <input type="time" id="cfgEventStartTime" onclick="openNativePicker(this)" />
+                <label class="lbl">活動開始時間（24小時制・計算研習時數）</label>
+                <div class="time24-group" data-time-prefix="cfgEventStartTime">
+                  <select id="cfgEventStartTime_h" class="time24-sel" aria-label="時"></select>
+                  <span class="time24-sep">:</span>
+                  <select id="cfgEventStartTime_m" class="time24-sel" aria-label="分"></select>
+                  <button type="button" class="time24-clear" onclick="clear24hTime('cfgEventStartTime')" title="清除">✕</button>
+                </div>
               </div>
               <div>
-                <label class="lbl" for="cfgEventEndTime">活動結束時間（計算研習時數）</label>
-                <input type="time" id="cfgEventEndTime" onclick="openNativePicker(this)" />
+                <label class="lbl">活動結束時間（24小時制・計算研習時數）</label>
+                <div class="time24-group" data-time-prefix="cfgEventEndTime">
+                  <select id="cfgEventEndTime_h" class="time24-sel" aria-label="時"></select>
+                  <span class="time24-sep">:</span>
+                  <select id="cfgEventEndTime_m" class="time24-sel" aria-label="分"></select>
+                  <button type="button" class="time24-clear" onclick="clear24hTime('cfgEventEndTime')" title="清除">✕</button>
+                </div>
               </div>
             </div>
 
             <!-- 第 3 列：簽到開始時間、簽到結束時間 -->
             <div class="form-row cols-2">
               <div>
-                <label class="lbl" for="cfgCheckinStart">簽到開始時間</label>
-                <input type="time" id="cfgCheckinStart" onclick="openNativePicker(this)" />
+                <label class="lbl">簽到開始時間（24小時制）</label>
+                <div class="time24-group" data-time-prefix="cfgCheckinStart">
+                  <select id="cfgCheckinStart_h" class="time24-sel" aria-label="時"></select>
+                  <span class="time24-sep">:</span>
+                  <select id="cfgCheckinStart_m" class="time24-sel" aria-label="分"></select>
+                  <button type="button" class="time24-clear" onclick="clear24hTime('cfgCheckinStart')" title="清除">✕</button>
+                </div>
               </div>
               <div>
-                <label class="lbl" for="cfgCheckinEnd">簽到結束時間</label>
-                <input type="time" id="cfgCheckinEnd" onclick="openNativePicker(this)" />
+                <label class="lbl">簽到結束時間（24小時制）</label>
+                <div class="time24-group" data-time-prefix="cfgCheckinEnd">
+                  <select id="cfgCheckinEnd_h" class="time24-sel" aria-label="時"></select>
+                  <span class="time24-sep">:</span>
+                  <select id="cfgCheckinEnd_m" class="time24-sel" aria-label="分"></select>
+                  <button type="button" class="time24-clear" onclick="clear24hTime('cfgCheckinEnd')" title="清除">✕</button>
+                </div>
               </div>
             </div>
 
@@ -605,8 +671,8 @@
               <div>
                 <label class="lbl" for="cfgStatus">系統開放狀態</label>
                 <select id="cfgStatus">
+                  <option value="auto" selected>依簽到起迄時間自動開放</option>
                   <option value="open">手動開啟（開放簽到中）</option>
-                  <option value="auto">依簽到起迄時間自動開放</option>
                   <option value="closed">手動關閉（已截止）</option>
                 </select>
               </div>
@@ -989,12 +1055,12 @@
       document.getElementById('cfgType').value = cfg.eventType || '會議';
       document.getElementById('cfgName').value = cfg.meetingName || '';
       document.getElementById('cfgDate').value = cfg.meetingDate || '';
-      document.getElementById('cfgEventStartTime').value = cfg.eventStartTime || '';
-      document.getElementById('cfgEventEndTime').value = cfg.eventEndTime || '';
-      document.getElementById('cfgCheckinStart').value = cfg.checkinStartTime || '';
-      document.getElementById('cfgCheckinEnd').value = cfg.checkinEndTime || '';
+      set24hTime('cfgEventStartTime', cfg.eventStartTime || '');
+      set24hTime('cfgEventEndTime', cfg.eventEndTime || '');
+      set24hTime('cfgCheckinStart', cfg.checkinStartTime || '');
+      set24hTime('cfgCheckinEnd', cfg.checkinEndTime || '');
       document.getElementById('cfgMode').value = cfg.checkinMode || 'dual';
-      document.getElementById('cfgStatus').value = cfg.openStatus || 'open';
+      document.getElementById('cfgStatus').value = cfg.openStatus || 'auto';
       document.getElementById('cfgDesc').value = cfg.description || '';
 
       var autoHours = calcEventHours(cfg.eventStartTime, cfg.eventEndTime);
@@ -1039,10 +1105,10 @@
           eventType: document.getElementById('newEvType').value,
           meetingName: name,
           meetingDate: date,
-          eventStartTime: document.getElementById('newEvStartTime').value,
-          eventEndTime: document.getElementById('newEvEndTime').value,
-          checkinStartTime: document.getElementById('newEvCheckinStart').value,
-          checkinEndTime: document.getElementById('newEvCheckinEnd').value,
+          eventStartTime: get24hTime('newEvStartTime'),
+          eventEndTime: get24hTime('newEvEndTime'),
+          checkinStartTime: get24hTime('newEvCheckinStart'),
+          checkinEndTime: get24hTime('newEvCheckinEnd'),
           checkinMode: document.getElementById('newEvMode').value,
           openStatus: document.getElementById('newEvStatus').value,
           copyFromEventId: document.getElementById('newEvCopy').value,
@@ -1053,10 +1119,10 @@
           btn.disabled = false;
           btn.textContent = '確認建立場次';
           document.getElementById('newEvName').value = '';
-          document.getElementById('newEvStartTime').value = '';
-          document.getElementById('newEvEndTime').value = '';
-          document.getElementById('newEvCheckinStart').value = '';
-          document.getElementById('newEvCheckinEnd').value = '';
+          clear24hTime('newEvStartTime');
+          clear24hTime('newEvEndTime');
+          clear24hTime('newEvCheckinStart');
+          clear24hTime('newEvCheckinEnd');
           document.getElementById('newEvDesc').value = '';
           toggleCreateEventBox(false);
           adminState.viewMode = 'detail';
@@ -1098,6 +1164,91 @@
         });
     }
 
+    var TIME24_PREFIXES = [
+      'newEvStartTime', 'newEvEndTime', 'newEvCheckinStart', 'newEvCheckinEnd',
+      'cfgEventStartTime', 'cfgEventEndTime', 'cfgCheckinStart', 'cfgCheckinEnd'
+    ];
+
+    function init24hTimePickers() {
+      TIME24_PREFIXES.forEach(function (prefix) {
+        var hSel = document.getElementById(prefix + '_h');
+        var mSel = document.getElementById(prefix + '_m');
+        if (!hSel || !mSel || hSel.options.length > 0) return;
+
+        for (var h = 0; h < 24; h++) {
+          var hs = String(h).padStart(2, '0');
+          var optH = document.createElement('option');
+          optH.value = hs;
+          optH.textContent = hs;
+          hSel.appendChild(optH);
+        }
+        for (var m = 0; m < 60; m += 5) {
+          var ms = String(m).padStart(2, '0');
+          var optM = document.createElement('option');
+          optM.value = ms;
+          optM.textContent = ms;
+          mSel.appendChild(optM);
+        }
+        hSel.selectedIndex = -1;
+        mSel.selectedIndex = -1;
+
+        hSel.addEventListener('change', function () {
+          if (hSel.value !== '' && mSel.selectedIndex === -1) mSel.value = '00';
+        });
+        mSel.addEventListener('change', function () {
+          if (mSel.value !== '' && hSel.selectedIndex === -1) hSel.value = '00';
+        });
+      });
+    }
+
+    function clear24hTime(prefix) {
+      var hSel = document.getElementById(prefix + '_h');
+      var mSel = document.getElementById(prefix + '_m');
+      if (hSel) hSel.selectedIndex = -1;
+      if (mSel) mSel.selectedIndex = -1;
+    }
+
+    function set24hTime(prefix, hhmm) {
+      if (!hhmm || !/^\d{1,2}:\d{2}$/.test(String(hhmm).trim())) {
+        clear24hTime(prefix);
+        return;
+      }
+      var parts = String(hhmm).trim().split(':');
+      var hh = parts[0].padStart(2, '0');
+      var mm = parts[1].padStart(2, '0');
+      var hSel = document.getElementById(prefix + '_h');
+      var mSel = document.getElementById(prefix + '_m');
+      if (!hSel || !mSel) return;
+      hSel.value = hh;
+      var hasM = Array.prototype.some.call(mSel.options, function (o) { return o.value === mm; });
+      if (!hasM) {
+        var extra = document.createElement('option');
+        extra.value = mm;
+        extra.textContent = mm;
+        var inserted = false;
+        for (var i = 0; i < mSel.options.length; i++) {
+          if (Number(mSel.options[i].value) > Number(mm)) {
+            mSel.insertBefore(extra, mSel.options[i]);
+            inserted = true;
+            break;
+          }
+        }
+        if (!inserted) mSel.appendChild(extra);
+      }
+      mSel.value = mm;
+    }
+
+    function get24hTime(prefix) {
+      var hSel = document.getElementById(prefix + '_h');
+      var mSel = document.getElementById(prefix + '_m');
+      if (!hSel || !mSel || hSel.selectedIndex === -1 || mSel.selectedIndex === -1) return '';
+      return hSel.value + ':' + mSel.value;
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      init24hTimePickers();
+    });
+
     function openNativePicker(el) {
       if (el && typeof el.showPicker === 'function') {
         try {
@@ -1117,10 +1268,10 @@
         eventType: document.getElementById('cfgType').value,
         meetingName: document.getElementById('cfgName').value.trim(),
         meetingDate: document.getElementById('cfgDate').value.trim(),
-        eventStartTime: document.getElementById('cfgEventStartTime').value,
-        eventEndTime: document.getElementById('cfgEventEndTime').value,
-        checkinStartTime: document.getElementById('cfgCheckinStart').value,
-        checkinEndTime: document.getElementById('cfgCheckinEnd').value,
+        eventStartTime: get24hTime('cfgEventStartTime'),
+        eventEndTime: get24hTime('cfgEventEndTime'),
+        checkinStartTime: get24hTime('cfgCheckinStart'),
+        checkinEndTime: get24hTime('cfgCheckinEnd'),
         checkinMode: document.getElementById('cfgMode').value,
         openStatus: document.getElementById('cfgStatus').value,
         description: document.getElementById('cfgDesc').value.trim()
