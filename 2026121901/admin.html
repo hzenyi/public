@@ -223,6 +223,7 @@
     input[type="text"],
     input[type="password"],
     input[type="date"],
+    input[type="time"],
     input[type="url"],
     textarea,
     select {
@@ -419,10 +420,34 @@
               <input type="date" id="newEvDate" />
             </div>
             <div>
+              <label class="lbl" for="newEvStartTime">活動開始時間（自動計時數用）</label>
+              <input type="time" id="newEvStartTime" />
+            </div>
+            <div>
+              <label class="lbl" for="newEvEndTime">活動結束時間（自動計時數用）</label>
+              <input type="time" id="newEvEndTime" />
+            </div>
+            <div>
+              <label class="lbl" for="newEvCheckinStart">簽到開始時間（自動開放用）</label>
+              <input type="time" id="newEvCheckinStart" />
+            </div>
+            <div>
+              <label class="lbl" for="newEvCheckinEnd">簽到結束時間（自動截止用）</label>
+              <input type="time" id="newEvCheckinEnd" />
+            </div>
+            <div>
               <label class="lbl" for="newEvMode">簽到模式</label>
               <select id="newEvMode">
                 <option value="dual">簽到＋簽退（2次）</option>
                 <option value="single">僅簽到（1次）</option>
+              </select>
+            </div>
+            <div>
+              <label class="lbl" for="newEvStatus">系統開放狀態</label>
+              <select id="newEvStatus">
+                <option value="open">手動開啟（開放簽到中）</option>
+                <option value="auto">依簽到起迄時間自動開放</option>
+                <option value="closed">手動關閉（已截止）</option>
               </select>
             </div>
             <div>
@@ -487,6 +512,22 @@
             <input type="date" id="cfgDate" />
           </div>
           <div>
+            <label class="lbl" for="cfgEventStartTime">活動開始時間（計算研習時數）</label>
+            <input type="time" id="cfgEventStartTime" />
+          </div>
+          <div>
+            <label class="lbl" for="cfgEventEndTime">活動結束時間（計算研習時數）</label>
+            <input type="time" id="cfgEventEndTime" />
+          </div>
+          <div>
+            <label class="lbl" for="cfgCheckinStart">簽到開始時間</label>
+            <input type="time" id="cfgCheckinStart" />
+          </div>
+          <div>
+            <label class="lbl" for="cfgCheckinEnd">簽到結束時間</label>
+            <input type="time" id="cfgCheckinEnd" />
+          </div>
+          <div>
             <label class="lbl" for="cfgMode">簽到模式</label>
             <select id="cfgMode">
               <option value="single">僅簽到（1次）</option>
@@ -496,8 +537,9 @@
           <div>
             <label class="lbl" for="cfgStatus">系統開放狀態</label>
             <select id="cfgStatus">
-              <option value="open">開放簽到中</option>
-              <option value="closed">已截止（鎖定前台）</option>
+              <option value="open">手動開啟（開放簽到中）</option>
+              <option value="auto">依簽到起迄時間自動開放</option>
+              <option value="closed">手動關閉（已截止）</option>
             </select>
           </div>
           <div>
@@ -633,7 +675,7 @@
             <button type="button" id="btnExportPdf" class="btn btn-sky" onclick="exportPdfTable()">📄 產生 A4 直式簽名手冊 PDF</button>
             <div style="display:inline-flex; align-items:center; gap:6px; background:#f4fbf9; padding:4px 6px 4px 12px; border-radius:99px; border:1.5px solid var(--line);">
               <span style="font-size:13px; font-weight:700; color:var(--ink);">核發時數</span>
-              <input type="number" id="csvHours" value="2" min="0.5" step="0.5" style="width:66px; padding:5px 8px; border-radius:99px; text-align:center;" />
+              <input type="text" inputmode="decimal" id="csvHours" value="2" style="width:66px; padding:5px 8px; border-radius:99px; text-align:center;" />
               <button type="button" id="btnExportCsv" class="btn btn-success" onclick="exportInserviceCsv()">📊 匯出進修網 CSV</button>
             </div>
           </div>
@@ -798,15 +840,19 @@
           var card = document.createElement('button');
           card.type = 'button';
           card.className = 'event-chip-card' + (ev.eventId === adminState.activeEventId ? ' active' : '');
+          var isEvOpen = ev.isOpen !== undefined ? ev.isOpen : (ev.openStatus === 'open');
+          var badgeText = isEvOpen ? '開放中' : (ev.effectiveStatus === 'not_started' ? '尚未開放' : '已截止');
           card.innerHTML =
             '<div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">' +
               '<span class="badge badge-sky">' + escapeHtml(ev.eventType) + '</span>' +
-              '<span class="badge ' + (ev.openStatus === 'open' ? 'badge-in' : 'badge-out') + '">' +
-                (ev.openStatus === 'open' ? '開放中' : '已截止') +
+              '<span class="badge ' + (isEvOpen ? 'badge-in' : 'badge-out') + '">' +
+                badgeText +
               '</span>' +
             '</div>' +
             '<div class="event-chip-title">' + escapeHtml(ev.meetingName) + '</div>' +
-            '<div class="event-chip-meta">' + escapeHtml(ev.meetingDate) + ' ｜ 紀錄 ' + (ev.recordCount || 0) + ' 筆</div>';
+            '<div class="event-chip-meta">' + escapeHtml(ev.meetingDate) +
+              (ev.eventStartTime && ev.eventEndTime ? ' ' + escapeHtml(ev.eventStartTime + '~' + ev.eventEndTime) : '') +
+              ' ｜ 紀錄 ' + (ev.recordCount || 0) + ' 筆</div>';
           card.onclick = function () {
             if (ev.eventId !== adminState.activeEventId) {
               refreshDashboard(ev.eventId);
@@ -822,9 +868,12 @@
       document.getElementById('statCheckin').textContent = d.stats.totalCheckin;
       document.getElementById('statCheckout').textContent = d.stats.totalCheckout;
       document.getElementById('statCheckoutCard').style.display = (!hasEvent || cfg.checkinMode === 'dual') ? 'block' : 'none';
+      var effOpen = cfg.isOpen !== undefined ? cfg.isOpen : (cfg.openStatus === 'open');
       document.getElementById('statStatus').textContent = !hasEvent
         ? '尚無場次'
-        : (cfg.openStatus === 'open' ? '🟢 開放簽到中' : '🔴 已截止');
+        : (effOpen
+            ? ('🟢 開放簽到中' + (cfg.openStatus === 'auto' ? '（自動）' : ''))
+            : (cfg.effectiveStatus === 'not_started' ? '🟡 尚未開放（自動）' : '🔴 已截止'));
 
       ['btnSaveConfig', 'btnDeleteEvent', 'btnSaveFields', 'btnExportPdf', 'btnExportCsv', 'btnUploadAtt'].forEach(function (id) {
         var b = document.getElementById(id);
@@ -834,14 +883,32 @@
       document.getElementById('cfgType').value = cfg.eventType || '會議';
       document.getElementById('cfgName').value = cfg.meetingName || '';
       document.getElementById('cfgDate').value = cfg.meetingDate || '';
+      document.getElementById('cfgEventStartTime').value = cfg.eventStartTime || '';
+      document.getElementById('cfgEventEndTime').value = cfg.eventEndTime || '';
+      document.getElementById('cfgCheckinStart').value = cfg.checkinStartTime || '';
+      document.getElementById('cfgCheckinEnd').value = cfg.checkinEndTime || '';
       document.getElementById('cfgMode').value = cfg.checkinMode || 'dual';
       document.getElementById('cfgStatus').value = cfg.openStatus || 'open';
       document.getElementById('cfgDesc').value = cfg.description || '';
       document.getElementById('cfgNewPwd').value = '';
 
+      var autoHours = calcEventHours(cfg.eventStartTime, cfg.eventEndTime);
+      document.getElementById('csvHours').value = autoHours || '2';
+
       renderAttachmentsTable();
       renderFieldsTable();
       renderLogsTable();
+    }
+
+    function calcEventHours(startStr, endStr) {
+      if (!startStr || !endStr) return '';
+      var m1 = String(startStr).match(/^(\d{1,2}):(\d{2})$/);
+      var m2 = String(endStr).match(/^(\d{1,2}):(\d{2})$/);
+      if (!m1 || !m2) return '';
+      var mins = (Number(m2[1]) * 60 + Number(m2[2])) - (Number(m1[1]) * 60 + Number(m1[2]));
+      if (mins <= 0) return '';
+      var hrs = Math.round((mins / 60) * 10) / 10;
+      return String(hrs).replace(/\.0$/, '');
     }
 
     function toggleCreateEventBox(force) {
@@ -867,7 +934,12 @@
           eventType: document.getElementById('newEvType').value,
           meetingName: name,
           meetingDate: date,
+          eventStartTime: document.getElementById('newEvStartTime').value,
+          eventEndTime: document.getElementById('newEvEndTime').value,
+          checkinStartTime: document.getElementById('newEvCheckinStart').value,
+          checkinEndTime: document.getElementById('newEvCheckinEnd').value,
           checkinMode: document.getElementById('newEvMode').value,
+          openStatus: document.getElementById('newEvStatus').value,
           copyFromEventId: document.getElementById('newEvCopy').value,
           description: document.getElementById('newEvDesc').value.trim()
         }
@@ -876,6 +948,10 @@
           btn.disabled = false;
           btn.textContent = '確認建立場次';
           document.getElementById('newEvName').value = '';
+          document.getElementById('newEvStartTime').value = '';
+          document.getElementById('newEvEndTime').value = '';
+          document.getElementById('newEvCheckinStart').value = '';
+          document.getElementById('newEvCheckinEnd').value = '';
           document.getElementById('newEvDesc').value = '';
           toggleCreateEventBox(false);
           showGlobalMsg(res.message || '新場次建立成功', false);
@@ -898,6 +974,10 @@
         eventType: document.getElementById('cfgType').value,
         meetingName: document.getElementById('cfgName').value.trim(),
         meetingDate: document.getElementById('cfgDate').value.trim(),
+        eventStartTime: document.getElementById('cfgEventStartTime').value,
+        eventEndTime: document.getElementById('cfgEventEndTime').value,
+        checkinStartTime: document.getElementById('cfgCheckinStart').value,
+        checkinEndTime: document.getElementById('cfgCheckinEnd').value,
         checkinMode: document.getElementById('cfgMode').value,
         openStatus: document.getElementById('cfgStatus').value,
         description: document.getElementById('cfgDesc').value.trim(),

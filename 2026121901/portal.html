@@ -564,12 +564,20 @@
 
       document.title = ev.meetingName + '｜介紹與 QR Code';
       document.getElementById('pType').textContent = ev.eventType || '活動';
-      document.getElementById('pDate').textContent = '📅 ' + (ev.meetingDate || '');
+      var dateText = '📅 ' + (ev.meetingDate || '');
+      if (ev.eventStartTime && ev.eventEndTime) {
+        dateText += ' ' + ev.eventStartTime + '~' + ev.eventEndTime;
+      }
+      document.getElementById('pDate').textContent = dateText;
 
       var st = document.getElementById('pStatus');
-      if (ev.openStatus === 'open') {
+      var isOpenNow = ev.isOpen !== undefined ? ev.isOpen : (ev.openStatus === 'open');
+      if (isOpenNow) {
         st.textContent = '🟢 開放簽到中';
         st.className = 'eyebrow';
+      } else if (ev.effectiveStatus === 'not_started') {
+        st.textContent = '🟡 尚未開放';
+        st.className = 'eyebrow coral';
       } else {
         st.textContent = '🔴 已截止';
         st.className = 'eyebrow coral';

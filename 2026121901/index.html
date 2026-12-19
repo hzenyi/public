@@ -456,9 +456,9 @@
     </div>
 
     <div id="closedView" class="card closed-box" style="display:none;">
-      <div class="closed-icon">🔒</div>
-      <h2 class="closed-title">本活動簽到已截止</h2>
-      <p style="color:var(--ink2); margin:0;">系統目前已關閉填報，如有需要請洽主辦單位。</p>
+      <div class="closed-icon" id="closedIcon">🔒</div>
+      <h2 class="closed-title" id="closedTitle">本活動簽到已截止</h2>
+      <p id="closedDesc" style="color:var(--ink2); margin:0;">系統目前已關閉填報，如有需要請洽主辦單位。</p>
     </div>
 
     <div id="formView" class="card" style="display:none;">
@@ -575,7 +575,14 @@
           document.getElementById('btnOpenPortal').style.display = 'inline-block';
           renderHeader();
 
-          if (appState.config.openStatus !== 'open') {
+          var isOpenNow = appState.config.isOpen !== undefined
+            ? appState.config.isOpen
+            : (appState.config.openStatus === 'open');
+          if (!isOpenNow) {
+            var isNotStarted = appState.config.effectiveStatus === 'not_started';
+            document.getElementById('closedIcon').textContent = isNotStarted ? '⏳' : '🔒';
+            document.getElementById('closedTitle').textContent = isNotStarted ? '本活動簽到尚未開放' : '本活動簽到已截止';
+            document.getElementById('closedDesc').textContent = appState.config.statusReason || '系統目前已關閉填報，如有需要請洽主辦單位。';
             document.getElementById('closedView').style.display = 'block';
             return;
           }
@@ -639,13 +646,21 @@
       var cfg = appState.config;
       document.getElementById('hdrType').textContent = cfg.eventType || '會議／研習';
       document.getElementById('hdrTitle').textContent = cfg.meetingName || '線上簽到系統';
-      document.getElementById('hdrDate').textContent = '活動日期：' + (cfg.meetingDate || '');
+      var dateText = '活動日期：' + (cfg.meetingDate || '');
+      if (cfg.eventStartTime && cfg.eventEndTime) {
+        dateText += '（' + cfg.eventStartTime + ' ~ ' + cfg.eventEndTime + '）';
+      }
+      if (cfg.checkinStartTime && cfg.checkinEndTime) {
+        dateText += ' ｜ 簽到時間：' + cfg.checkinStartTime + ' ~ ' + cfg.checkinEndTime;
+      }
+      document.getElementById('hdrDate').textContent = dateText;
       var st = document.getElementById('hdrStatus');
-      if (cfg.openStatus === 'open') {
+      var isOpenNow = cfg.isOpen !== undefined ? cfg.isOpen : (cfg.openStatus === 'open');
+      if (isOpenNow) {
         st.textContent = '開放簽到中';
         st.className = 'eyebrow sky';
       } else {
-        st.textContent = '已截止';
+        st.textContent = cfg.effectiveStatus === 'not_started' ? '尚未開放' : '已截止';
         st.className = 'eyebrow coral';
       }
     }
