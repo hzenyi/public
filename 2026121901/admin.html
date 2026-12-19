@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <title>後台管理｜線上會議／研習簽到系統</title>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <style>
     :root {
       --ink: #1f3d3a;
@@ -803,12 +804,13 @@
       <!-- 3. 即時明細與 PDF 匯出 -->
       <div class="card">
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
-          <h2 style="margin:0;"><span class="eyebrow-num">04</span> 即時簽到／簽退明細與 PDF／進修網 CSV 匯出</h2>
+          <h2 style="margin:0;"><span class="eyebrow-num">04</span> 即時簽到／簽退明細與 PDF／Excel／進修網 CSV 匯出</h2>
           <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
             <label style="display:inline-flex; align-items:center; gap:5px; font-size:13px; font-weight:700; color:var(--ink); background:#f4fbf9; padding:6px 12px; border-radius:99px; border:1.5px solid var(--line); cursor:pointer;">
-              <input type="checkbox" id="pdfIncludeNationalId" style="width:15px; height:15px; margin:0;" /> PDF 顯示身分證欄位
+              <input type="checkbox" id="pdfIncludeNationalId" style="width:15px; height:15px; margin:0;" /> 匯出資料含身分證
             </label>
             <button type="button" id="btnExportPdf" class="btn btn-sky" onclick="exportPdfTable()">📄 產生 A4 直式簽名手冊 PDF</button>
+            <button type="button" id="btnExportExcel" class="btn btn-outline" onclick="exportAttendeesExcel()">📗 學員資料匯出 (Excel)</button>
             <div style="display:inline-flex; align-items:center; gap:6px; background:#f4fbf9; padding:4px 6px 4px 12px; border-radius:99px; border:1.5px solid var(--line);">
               <span style="font-size:13px; font-weight:700; color:var(--ink);">核發時數</span>
               <input type="text" inputmode="decimal" id="csvHours" value="2" style="width:66px; padding:5px 8px; border-radius:99px; text-align:center;" />
@@ -1047,7 +1049,7 @@
             ? ('🟢 開放簽到中' + (cfg.openStatus === 'auto' ? '（自動）' : ''))
             : (cfg.effectiveStatus === 'not_started' ? '🟡 尚未開放（自動）' : '🔴 已截止'));
 
-      ['btnSaveConfig', 'btnDeleteEvent', 'btnSaveFields', 'btnExportPdf', 'btnExportCsv', 'btnUploadAtt'].forEach(function (id) {
+      ['btnSaveConfig', 'btnDeleteEvent', 'btnSaveFields', 'btnExportPdf', 'btnExportExcel', 'btnExportCsv', 'btnUploadAtt'].forEach(function (id) {
         var b = document.getElementById(id);
         if (b) b.disabled = !hasEvent;
       });
@@ -1435,6 +1437,89 @@
           btn.textContent = '📄 產生 A4 直式簽名手冊 PDF';
           showGlobalMsg('產生 PDF 失敗：' + (err && err.message ? err.message : err), true);
         });
+    }
+
+    function exportAttendeesExcel() {
+      if (!adminState.data || !adminState.data.config) {
+        showGlobalMsg('請先選擇活動場次。', true);
+        return;
+      }
+
+      var cfg = adminState.data.config;
+      var includeNationalId = document.getElementById('pdfIncludeNationalId').checked;
+      var fields = adminState.fields || [];
+      var kw = document.getElementById('searchKeyword').value.trim().toLowerCase();
+      var actFilter = document.getElementById('filterAction').value;
+      var allHeaders = adminState.data.headers || [];
+
+      var rawLogs = (adminState.data.logs || []).slice().reverse().filter(function (rec) {
+        if (actFilter !== 'ALL' && rec['動作類型'] !== actFilter) return false;
+        if (!kw) return true;
+        return allHeaders.some(function (h) {
+          return String(rec[h] || '').toLowerCase().indexOf(kw) !== -1;
+        });
+      });
+
+      var exportCols = ['動作類型', '提交時間'];
+      fields.forEach(function (f) {
+        if (f.type === 'signature') return;
+        var isIdCol = f.id === 'nationalId' || f.label.indexOf('身分證') !== -1;
+        if (!includeNationalId && isIdCol) return;
+        if (exportCols.indexOf(f.label) === -1) exportCols.push(f.label);
+      });
+
+      var sheetHeader = ['序號'].concat(exportCols);
+      var aoa = [sheetHeader];
+      rawLogs.forEach(function (rec, idx) {
+        var row = [idx + 1];
+        exportCols.forEach(function (col) {
+          row.push(rec[col] == null ? '' : String(rec[col]));
+        });
+        aoa.push(row);
+      });
+
+      var safeName = (cfg.meetingName || '活動').replace(/[\\/:*?"<>|]+/g, '_');
+      var baseName = '學員資料_' + (cfg.meetingDate || '') + '_' + safeName;
+
+      if (typeof XLSX !== 'undefined' && XLSX && XLSX.utils) {
+        var wb = XLSX.utils.book_new();
+        var ws = XLSX.utils.aoa_to_sheet(aoa);
+        ws['!cols'] = sheetHeader.map(function (h, i) {
+          var maxLen = String(h).length * 2 + 2;
+          aoa.forEach(function (r) {
+            var valLen = String(r[i] || '').length * 1.5 + 2;
+            if (valLen > maxLen) maxLen = valLen;
+          });
+          return { wch: Math.min(Math.max(maxLen, 8), 40) };
+        });
+        var sheetName = safeName.slice(0, 31) || '學員資料';
+        XLSX.utils.book_append_sheet(wb, ws, sheetName);
+        XLSX.writeFile(wb, baseName + '.xlsx');
+      } else {
+        // 離線備援：HTML 表格格式 .xls
+        var htmlTable = '<html><head><meta charset="UTF-8"></head><body><table border="1">' +
+          aoa.map(function (r, rIdx) {
+            var tag = rIdx === 0 ? 'th' : 'td';
+            return '<tr>' + r.map(function (c) { return '<' + tag + '>' + escapeHtml(c) + '</' + tag + '>'; }).join('') + '</tr>';
+          }).join('') +
+          '</table></body></html>';
+        var blob = new Blob(['\uFEFF' + htmlTable], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = baseName + '.xls';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 3000);
+      }
+
+      showSectionMsg(
+        'pdfResultBar',
+        '✅ 已匯出學員資料 Excel「' + baseName + '.xlsx」（共 ' + rawLogs.length + ' 筆，身分證欄位：' +
+        (includeNationalId ? '已包含' : '已隱藏') + '）。',
+        false
+      );
     }
 
     function csvEscapeCell(val) {
