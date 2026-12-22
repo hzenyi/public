@@ -518,10 +518,16 @@
       document.getElementById('selectorView').style.display = 'block';
     }
 
+    function getPublicBaseDir() {
+      var clean = window.location.href.split(/[?#]/)[0];
+      clean = clean.replace(/\/(admin|portal|index)(\.html)?\/?$/i, '/');
+      if (clean.charAt(clean.length - 1) !== '/') clean += '/';
+      return clean;
+    }
+
     function buildCheckinUrl(eventId, gasWebAppUrl) {
       if (API_URL) {
-        var base = window.location.href.split('?')[0].replace(/portal\.html$/, '');
-        return base + '?event=' + encodeURIComponent(eventId);
+        return getPublicBaseDir() + '?event=' + encodeURIComponent(eventId);
       }
       var gasBase = gasWebAppUrl || window.location.href.split('?')[0];
       return gasBase + '?event=' + encodeURIComponent(eventId);

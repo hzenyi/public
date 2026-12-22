@@ -597,11 +597,17 @@
         });
     }
 
+    function getPublicBaseDir() {
+      var clean = window.location.href.split(/[?#]/)[0];
+      clean = clean.replace(/\/(admin|portal|index)(\.html)?\/?$/i, '/');
+      if (clean.charAt(clean.length - 1) !== '/') clean += '/';
+      return clean;
+    }
+
     function goPortal() {
       if (!appState.eventId) return;
       if (API_URL) {
-        var base = window.location.href.split('?')[0].replace(/index\.html$/, '');
-        window.open(base + 'portal.html?event=' + encodeURIComponent(appState.eventId), '_blank', 'noopener');
+        window.open(getPublicBaseDir() + 'portal.html?event=' + encodeURIComponent(appState.eventId), '_blank', 'noopener');
       } else {
         var gasBase = window.location.href.split('?')[0];
         window.open(gasBase + '?page=portal&event=' + encodeURIComponent(appState.eventId), '_blank', 'noopener');
