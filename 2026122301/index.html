@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>步驟一｜建立專屬數位學習助教（Gemini Notebook 操作圖解）</title>
-  <meta name="description" content="電腦輔助電路設計課前／課堂操作指南：從官網下載 CH340C 與 ATmega328P 資料手冊，到建立與匯入 Gemini Notebook 專屬學習助教的完整截圖步驟與排雷教學。" />
+  <title>Arduino 最小系統及通訊（CH340C × ATmega328P）｜自學與操作教材</title>
+  <meta name="description" content="電腦輔助電路設計單頁式數位教材：整合暖身導學、AI 提問四要素與一鍵複製提示詞、步驟一 Gemini Notebook 圖解教學，以及步驟二四項任務分頁書籤。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
@@ -81,62 +81,97 @@
     .top-nav {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: rgba(255, 255, 255, 0.88);
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
     .top-nav-inner {
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 10px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       flex-wrap: wrap;
     }
     .nav-brand {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       font-weight: 800;
       color: var(--mint-deep);
       text-decoration: none;
-      font-size: 14px;
+      font-size: 13.5px;
       padding: 6px 12px;
       border-radius: 999px;
       background: var(--mint-pale);
       transition: transform 0.18s ease, background 0.18s ease;
     }
     .nav-brand:hover { transform: translateY(-1px); background: #c5ece2; }
-    .nav-links {
+
+    .view-mode-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--sky-deep);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .view-mode-btn:hover { border-color: var(--sky); background: var(--sky-pale); }
+    .view-mode-btn.active {
+      background: var(--sky);
+      color: #fff;
+      border-color: var(--sky);
+    }
+
+    /* 頂層書籤列 (Top-Level Bookmarks) */
+    .bookmark-tabs {
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
       align-items: center;
     }
-    .nav-links a {
-      text-decoration: none;
+    .bm-tab {
+      border: 1.5px solid transparent;
+      background: transparent;
+      font-family: inherit;
       color: var(--muted);
       font-size: 13.5px;
-      font-weight: 600;
-      padding: 6px 11px;
+      font-weight: 700;
+      padding: 6px 13px;
       border-radius: 999px;
+      cursor: pointer;
       transition: all 0.18s ease;
     }
-    .nav-links a:hover, .nav-links a.active {
+    .bm-tab:hover {
       background: var(--sky-pale);
       color: var(--sky-deep);
+    }
+    .bm-tab.active {
+      background: linear-gradient(135deg, var(--mint), var(--sky));
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(43, 181, 148, 0.25);
     }
 
     /* 主容器 */
     .container {
       position: relative;
       z-index: 1;
-      max-width: 1040px;
+      max-width: 1060px;
       margin: 0 auto;
-      padding: 28px 20px 80px;
+      padding: 24px 20px 80px;
     }
 
     /* Hero 區塊 */
@@ -144,9 +179,9 @@
       background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(232, 249, 244, 0.94));
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 34px 30px 28px;
+      padding: 28px 28px 24px;
       box-shadow: var(--shadow-md);
-      margin-bottom: 24px;
+      margin-bottom: 20px;
       position: relative;
       overflow: hidden;
     }
@@ -161,72 +196,149 @@
       padding: 5px 14px;
       border-radius: 999px;
       letter-spacing: 0.03em;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       box-shadow: 0 4px 12px rgba(43, 181, 148, 0.25);
     }
     .hero h1 {
-      margin: 0 0 12px;
-      font-size: clamp(24px, 3.6vw, 35px);
+      margin: 0 0 10px;
+      font-size: clamp(23px, 3.4vw, 34px);
       line-height: 1.3;
       font-weight: 800;
       color: #102a30;
     }
     .hero .lead {
-      margin: 0 0 20px;
+      margin: 0 0 18px;
       color: var(--muted);
-      font-size: 16px;
-      max-width: 780px;
+      font-size: 15.5px;
+      max-width: 820px;
     }
 
-    /* 圖例與流程導覽 */
-    .legend-row {
+    /* 第一層大型書籤卡片列 (Hero 內) */
+    .hero-bookmarks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .hero-bm-card {
+      text-align: left;
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
       display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .hero-bm-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--mint);
+      box-shadow: var(--shadow-sm);
+    }
+    .hero-bm-card.active {
+      border-color: var(--mint-deep);
+      background: linear-gradient(135deg, #eefbf7, #eaf5fd);
+      box-shadow: var(--shadow-sm);
+    }
+    .hero-bm-kicker {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--sky-deep);
+      letter-spacing: 0.04em;
+    }
+    .hero-bm-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #102a30;
+    }
+    .hero-bm-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* 分頁書籤面板控制 */
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+    body.show-all .tab-panel { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 步驟二：子書籤列 (任務一切割) */
+    .sub-bookmark-bar {
+      position: sticky;
+      top: 57px;
+      z-index: 45;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       flex-wrap: wrap;
+    }
+    .sub-bm-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .sub-bm-btn {
+      border: 1.5px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .sub-bm-btn:hover { border-color: var(--sky); color: var(--sky-deep); }
+    .sub-bm-btn.active {
+      background: var(--mint-deep);
+      color: #fff;
+      border-color: var(--mint-deep);
+      box-shadow: 0 3px 10px rgba(21, 128, 104, 0.25);
+    }
+    .sub-bm-btn.warn-tab.active {
+      background: var(--red);
+      border-color: var(--red);
+      box-shadow: 0 3px 10px rgba(220, 38, 38, 0.25);
+    }
+
+    .sub-panel { display: none; }
+    .sub-panel.active { display: block; animation: fadeIn 0.2s ease; }
+    body.show-all .sub-panel,
+    body.step2-all .sub-panel { display: block; }
+
+    /* 步驟一：快速錨點列 */
+    .step1-subbar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
       gap: 10px;
       margin-bottom: 18px;
-    }
-    .legend-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 5px 13px;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--ink);
-    }
-    .legend-box-red {
-      width: 18px;
-      height: 14px;
-      border: 2.5px solid var(--red);
-      border-radius: 3px;
-      display: inline-block;
-    }
-    .legend-box-orange {
-      width: 18px;
-      height: 14px;
-      border: 2.5px dashed #f97316;
-      border-radius: 3px;
-      display: inline-block;
-    }
-
-    .roadmap {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 10px;
     }
     .roadmap-step {
       background: #ffffff;
       border: 1.5px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 12px 13px;
+      padding: 11px 13px;
       text-decoration: none;
       color: var(--ink);
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
       transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
     .roadmap-step:hover {
@@ -235,13 +347,13 @@
       box-shadow: var(--shadow-sm);
     }
     .roadmap-num {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       color: var(--sky-deep);
       letter-spacing: 0.04em;
     }
     .roadmap-title {
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 700;
       line-height: 1.35;
     }
@@ -251,10 +363,10 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 28px;
+      padding: 26px 28px;
       box-shadow: var(--shadow-sm);
-      margin-bottom: 24px;
-      scroll-margin-top: 72px;
+      margin-bottom: 22px;
+      scroll-margin-top: 120px;
     }
     .card-header {
       display: flex;
@@ -275,12 +387,11 @@
       border-radius: 999px;
       white-space: nowrap;
     }
-    .step-badge.warn {
-      background: linear-gradient(135deg, #f97316, #ea580c);
-    }
+    .step-badge.warn { background: linear-gradient(135deg, #f97316, #ea580c); }
+    .step-badge.danger { background: linear-gradient(135deg, #ef4444, #b91c1c); }
     .section-title {
       margin: 0;
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 800;
       color: #102a30;
     }
@@ -311,45 +422,42 @@
       background: var(--bg-soft);
       font-size: 15px;
     }
-    .callout.sky {
-      border-left-color: var(--sky);
-      background: var(--sky-pale);
-    }
-    .callout.warn {
-      border-left-color: var(--amber);
-      background: var(--amber-pale);
-    }
-    .callout.danger {
-      border-left-color: var(--red);
-      background: var(--red-pale);
-    }
+    .callout.sky { border-left-color: var(--sky); background: var(--sky-pale); }
+    .callout.warn { border-left-color: var(--amber); background: var(--amber-pale); }
+    .callout.danger { border-left-color: var(--red); background: var(--red-pale); }
     .callout strong { color: #0f2930; }
 
-    /* 雙欄工具格 */
+    /* 雙欄／四格 */
     .two-col {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 14px;
       margin: 14px 0;
     }
+    .four-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
     .mini-card {
       background: var(--bg-soft);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 16px 18px;
+      padding: 15px 17px;
     }
     .mini-card h4 {
       margin: 0 0 8px;
-      font-size: 16px;
+      font-size: 15.5px;
       color: var(--sky-deep);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
-    .mini-card p { margin: 6px 0; font-size: 14.5px; color: var(--ink); }
+    .mini-card p { margin: 5px 0; font-size: 14.5px; color: var(--ink); }
 
-    /* 複製框 (網址 / 關鍵字 / 名稱) */
+    /* 複製框 (網址 / 關鍵字 / 提示詞) */
     .copy-block {
       background: #102a30;
       color: #eafaf5;
@@ -390,14 +498,139 @@
     .copy-text {
       margin: 0;
       font-family: "JetBrains Mono", "Noto Sans TC", monospace;
-      font-size: 14px;
+      font-size: 13.8px;
       line-height: 1.65;
-      word-break: break-all;
+      word-break: break-word;
       white-space: pre-wrap;
       color: #f3fbf9;
     }
 
-    /* 序號圓點 (對應截圖紅框數字) */
+    /* 學生學習單問題與草稿輸入區 (不提供答案) */
+    .ws-path-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--bg-soft);
+      border: 1.5px dashed var(--mint);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin: 14px 0 18px;
+      font-weight: 700;
+    }
+    .ws-node {
+      background: #fff;
+      border: 2px solid var(--sky);
+      color: var(--sky-deep);
+      padding: 6px 14px;
+      border-radius: 10px;
+      font-weight: 800;
+    }
+    .ws-node.chip {
+      border-color: var(--mint-deep);
+      color: var(--mint-deep);
+    }
+    .ws-q-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 12px 0;
+    }
+    .ws-q {
+      background: #f9fdfc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+    .ws-q-title {
+      font-weight: 700;
+      color: #102a30;
+      margin-bottom: 8px;
+      font-size: 15.5px;
+    }
+    .ws-inline-input {
+      border: none;
+      border-bottom: 2px solid var(--sky);
+      background: #ffffff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      min-width: 110px;
+      max-width: 100%;
+      border-radius: 6px 6px 0 0;
+      outline: none;
+    }
+    .ws-inline-input:focus {
+      border-bottom-color: var(--mint-deep);
+      background: #effcf8;
+    }
+    .ws-inline-input.sm { min-width: 66px; width: 78px; text-align: center; }
+    .ws-textarea {
+      width: 100%;
+      min-height: 62px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 14.5px;
+      color: var(--ink);
+      background: #fff;
+      resize: vertical;
+      outline: none;
+    }
+    .ws-textarea:focus { border-color: var(--mint); box-shadow: 0 0 0 3px rgba(43, 181, 148, 0.14); }
+    .ws-note-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--sky-pale);
+      border: 1px solid #c3e2fa;
+      border-radius: var(--radius-sm);
+      padding: 9px 14px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+      color: var(--sky-deep);
+      font-weight: 600;
+    }
+
+    /* 序號圓點與圖例 */
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .legend-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .legend-box-red {
+      width: 18px;
+      height: 14px;
+      border: 2.5px solid var(--red);
+      border-radius: 3px;
+      display: inline-block;
+    }
+    .legend-box-orange {
+      width: 18px;
+      height: 14px;
+      border: 2.5px dashed #f97316;
+      border-radius: 3px;
+      display: inline-block;
+    }
     .num-dot {
       display: inline-flex;
       align-items: center;
@@ -417,26 +650,28 @@
       box-shadow: 0 2px 6px rgba(249, 115, 22, 0.28);
     }
 
-    /* 點擊順序對照表 */
+    /* 點擊順序對照表 & 接腳對照表 */
+    .table-wrap { overflow-x: auto; margin: 14px 0 18px; }
     .action-table {
       width: 100%;
       border-collapse: collapse;
-      margin: 14px 0 18px;
       border-radius: var(--radius-md);
       overflow: hidden;
       border: 1px solid var(--border);
       font-size: 14.5px;
+      background: #fff;
     }
     .action-table th {
       background: var(--mint-pale);
       color: #0e4a3c;
       font-weight: 800;
       text-align: left;
-      padding: 10px 14px;
+      padding: 10px 12px;
       border-bottom: 1.5px solid var(--border);
+      white-space: nowrap;
     }
     .action-table td {
-      padding: 11px 14px;
+      padding: 10px 12px;
       border-bottom: 1px solid #e6f2ee;
       vertical-align: middle;
     }
@@ -445,10 +680,22 @@
     .action-table code {
       background: #eef6f4;
       color: #0f4c40;
-      padding: 2px 7px;
+      padding: 2px 6px;
       border-radius: 6px;
       font-family: "JetBrains Mono", "Noto Sans TC", monospace;
-      font-size: 13.5px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .pin-table td.na-cell {
+      background: repeating-linear-gradient(
+        -22deg,
+        #f7faf9,
+        #f7faf9 10px,
+        #edf4f2 10px,
+        #edf4f2 11px
+      );
+      color: var(--muted);
+      text-align: center;
       font-weight: 600;
     }
 
@@ -475,14 +722,8 @@
       cursor: zoom-in;
       border: 1px solid #dcebe6;
     }
-    figure.shot.narrow img {
-      max-width: 520px;
-      width: 100%;
-    }
-    figure.shot.panel-left img {
-      max-width: 400px;
-      width: 100%;
-    }
+    figure.shot.narrow img { max-width: 520px; width: 100%; }
+    figure.shot.panel-left img { max-width: 400px; width: 100%; }
     figure.shot figcaption {
       margin-top: 10px;
       font-size: 13.5px;
@@ -503,6 +744,17 @@
       font-weight: 700;
     }
 
+    /* 空白座標格 (任務二畫波形對照) */
+    .wave-blank-box {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-top: 10px;
+      text-align: center;
+    }
+    .wave-blank-box svg { max-width: 680px; width: 100%; height: auto; }
+
     /* 互動式檢核清單 */
     .checklist {
       display: flex;
@@ -522,10 +774,7 @@
       transition: background 0.15s ease, border-color 0.15s ease;
     }
     .check-item:hover { border-color: var(--mint); }
-    .check-item.checked {
-      background: #e3f7f0;
-      border-color: var(--mint);
-    }
+    .check-item.checked { background: #e3f7f0; border-color: var(--mint); }
     .check-item input[type="checkbox"] {
       width: 20px;
       height: 20px;
@@ -534,10 +783,7 @@
       cursor: pointer;
       flex-shrink: 0;
     }
-    .check-item.checked span {
-      text-decoration: line-through;
-      color: var(--muted);
-    }
+    .check-item.checked span { text-decoration: line-through; color: var(--muted); }
     .check-status-bar {
       display: flex;
       align-items: center;
@@ -559,13 +805,43 @@
       background: #fff;
       color: var(--muted);
       font-family: inherit;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
-      padding: 6px 14px;
+      padding: 5px 13px;
       border-radius: 999px;
       cursor: pointer;
     }
     .reset-btn:hover { border-color: var(--sky); color: var(--sky-deep); }
+
+    /* 分頁底部導覽按鈕 */
+    .pager-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+    .pager-btn {
+      border: none;
+      background: linear-gradient(135deg, var(--mint), var(--sky));
+      color: #fff;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 800;
+      padding: 10px 20px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(43, 181, 148, 0.25);
+      transition: transform 0.15s ease;
+    }
+    .pager-btn:hover { transform: translateY(-1px); }
+    .pager-btn.secondary {
+      background: #fff;
+      color: var(--sky-deep);
+      border: 1.5px solid var(--border);
+      box-shadow: none;
+    }
 
     /* Lightbox 圖片放大檢視 */
     .lightbox {
@@ -628,8 +904,8 @@
     }
 
     @media (max-width: 680px) {
-      .hero, .card { padding: 20px 18px; }
-      .action-table th:nth-child(1), .action-table td:nth-child(1) { width: 52px; text-align: center; }
+      .hero, .card { padding: 20px 16px; }
+      .sub-bookmark-bar { top: 0; position: static; }
     }
   </style>
 </head>
@@ -642,491 +918,1084 @@
 
   <div class="read-progress" id="readProgress"></div>
 
+  <!-- 置頂書籤導覽列 -->
   <nav class="top-nav">
     <div class="top-nav-inner">
-      <a class="nav-brand" href="../#teaching">← 回教學總覽</a>
-      <div class="nav-links">
-        <a href="#sec-1">1. 下載手冊</a>
-        <a href="#sec-2">2. 建立筆記本</a>
-        <a href="#sec-3">3. 上傳 PDF</a>
-        <a href="#sec-4">4. 搜尋一</a>
-        <a href="#sec-5">5. 搜尋二</a>
-        <a href="#sec-trouble">實跑排雷</a>
-        <a href="#sec-check">自我檢核</a>
+      <div class="nav-left">
+        <a class="nav-brand" href="../#teaching">← 回教學總覽</a>
+        <button class="view-mode-btn" id="toggleShowAll" type="button">全部展開</button>
+      </div>
+      <div class="bookmark-tabs" role="tablist" aria-label="教材主要書籤">
+        <button class="bm-tab" data-tab-btn="warmup" type="button" role="tab">🎯 暖身與提問技巧</button>
+        <button class="bm-tab active" data-tab-btn="step1" type="button" role="tab">🛠️ 步驟一｜建立助教</button>
+        <button class="bm-tab" data-tab-btn="step2" type="button" role="tab">🧭 步驟二｜四項任務</button>
       </div>
     </div>
   </nav>
 
   <main class="container">
-    <!-- Hero -->
+    <!-- Hero 與書籤切換面板 -->
     <section class="hero">
-      <div class="hero-badge">電腦輔助電路設計 ｜ 步驟一操作圖解</div>
-      <h1>建立專屬數位學習助教：Gemini Notebook 實作指南</h1>
+      <div class="hero-badge">電腦輔助電路設計 ｜ 數位自學學習單網頁版</div>
+      <h1>Arduino 最小系統及通訊（CH340C × ATmega328P）</h1>
       <p class="lead">
-        用 EasyEDA 繪製「Arduino 最小系統」電路前，先替自己建立一個<strong>只讀官方資料手冊與正確技術文件</strong>的數位學習助教。照著下方 5 個步驟的紅框序號點擊，就能把 CH340C 與 ATmega328P 的資料來源一次建好，後續查詢接腳與原理才不會發散或被 AI 猜錯。
+        將紙本學習單與 Gemini Notebook 實作圖解整合成同一份數位教材：先點開<strong>「暖身與提問技巧」</strong>建立觀念與複製提問四要素，接著依<strong>「步驟一」</strong>截圖編號建好專屬數位學習助教，最後進入<strong>「步驟二」</strong>的任務書籤分頁逐關探究。
       </p>
 
-      <div class="legend-row">
-        <span class="legend-pill"><span class="legend-box-red"></span> 紅框＋數字：依序點擊或輸入的位置</span>
-        <span class="legend-pill"><span class="legend-box-orange"></span> 橘色虛線框：特別容易踩雷或需留意的區域</span>
-        <span class="legend-pill">🔍 點擊任何截圖皆可放大檢視</span>
-      </div>
-
-      <div class="roadmap">
-        <a class="roadmap-step" href="#sec-1">
-          <span class="roadmap-num">STEP 01</span>
-          <span class="roadmap-title">下載兩份官方資料手冊</span>
-        </a>
-        <a class="roadmap-step" href="#sec-2">
-          <span class="roadmap-num">STEP 02</span>
-          <span class="roadmap-title">建立與命名筆記本</span>
-        </a>
-        <a class="roadmap-step" href="#sec-3">
-          <span class="roadmap-num">STEP 03</span>
-          <span class="roadmap-title">上傳兩份 PDF（含網址備案）</span>
-        </a>
-        <a class="roadmap-step" href="#sec-4">
-          <span class="roadmap-num">STEP 04</span>
-          <span class="roadmap-title">Fast Research 搜尋電路細節</span>
-        </a>
-        <a class="roadmap-step" href="#sec-5">
-          <span class="roadmap-num">STEP 05</span>
-          <span class="roadmap-title">Fast Research 搜尋通訊原理</span>
-        </a>
+      <div class="hero-bookmarks">
+        <button class="hero-bm-card" data-tab-btn="warmup" type="button">
+          <span class="hero-bm-kicker">BOOKMARK 0</span>
+          <span class="hero-bm-title">🎯 暖身與 AI 提問技巧</span>
+          <span class="hero-bm-sub">情境填空、四要素與示範／進階提示詞複製</span>
+        </button>
+        <button class="hero-bm-card active" data-tab-btn="step1" type="button">
+          <span class="hero-bm-kicker">BOOKMARK 1</span>
+          <span class="hero-bm-title">🛠️ 步驟一｜建立數位學習助教</span>
+          <span class="hero-bm-sub">官網搜尋、建筆記本、PDF／Fast Research 截圖圖解</span>
+        </button>
+        <button class="hero-bm-card" data-tab-btn="step2" type="button">
+          <span class="hero-bm-kicker">BOOKMARK 2</span>
+          <span class="hero-bm-title">🧭 步驟二｜完成四項任務</span>
+          <span class="hero-bm-sub">依任務一～任務四切割子書籤，附提問模板</span>
+        </button>
       </div>
     </section>
 
-    <!-- STEP 1 -->
-    <section class="card" id="sec-1">
-      <div class="card-header">
-        <span class="step-badge">步驟一 - 1</span>
-        <h2 class="section-title">下載兩份官方資料手冊（PDF）</h2>
-      </div>
-      <p>
-        Arduino 開發板背後的核心微控制器其實是 <strong>ATmega328P</strong>，而電腦 USB 與它溝通的翻譯官晶片是 <strong>CH340C</strong>。為了養成自己查找原廠規格書的能力，請自行開啟 <a class="ext-link" href="https://www.google.com/" target="_blank" rel="noopener">Google 搜尋 ↗</a>，透過<strong>晶片製造商公司名稱與型號</strong>找到兩家原廠官網後，再下載最新版 Datasheet PDF。
-      </p>
-
-      <div class="two-col">
-        <div class="mini-card">
-          <h4>① CH340C 官方手冊</h4>
-          <p>製造商公司名稱：<code>WCH 沁恒微電子</code>（英文名：<code>WinChipHead</code>）</p>
-          <p>建議搜尋做法：點開 <a class="ext-link" href="https://www.google.com/" target="_blank" rel="noopener">Google 搜尋 ↗</a>，先搜尋公司名稱（如「<code>WCH 沁恒</code>」或「<code>WCH CH340</code>」），認明原廠官網後，在站內找到 <code>CH340DS1.PDF</code> 下載頁面。</p>
+    <!-- ===================================================== -->
+    <!-- BOOKMARK 0: 暖身與 AI 提問技巧                           -->
+    <!-- ===================================================== -->
+    <div class="tab-panel" id="tab-warmup" data-tab-panel="warmup">
+      <section class="card" id="warmup">
+        <div class="card-header">
+          <span class="step-badge">暖身導學</span>
+          <h2 class="section-title">先搞懂誰是主角、誰當翻譯官</h2>
         </div>
-        <div class="mini-card">
-          <h4>② ATmega328P 官方手冊</h4>
-          <p>製造商公司名稱：<code>Microchip Technology</code></p>
-          <p>建議搜尋做法：點開 <a class="ext-link" href="https://www.google.com/" target="_blank" rel="noopener">Google 搜尋 ↗</a>，搜尋公司名稱與晶片型號（如「<code>Microchip ATmega328P</code>」），進入官方產品頁後切換至「<code>Documentation</code>」分頁。</p>
+
+        <div class="ws-note-bar">
+          <span>💡 下方空格可先輸入你的課堂草稿（會暫存於目前瀏覽器，不會顯示標準答案），正式作答仍請寫回紙本學習單。</span>
+          <button class="reset-btn" id="clearDraftsWarmup" type="button">清空本頁草稿</button>
+        </div>
+
+        <div class="ws-q-list">
+          <div class="ws-q">
+            <div class="ws-q-title">
+              1. Arduino Uno 的核心微控制器（IC 大腦）型號：
+              <input class="ws-inline-input" type="text" data-draft="w1" placeholder="填入晶片型號" />
+            </div>
+          </div>
+          <div class="ws-q">
+            <div class="ws-q-title">
+              2. 外交官見元首、語言不通，中間需要一位
+              <input class="ws-inline-input" type="text" data-draft="w2" placeholder="填入角色" /> 。
+            </div>
+          </div>
+          <div class="ws-q">
+            <div class="ws-q-title">
+              3. 同樣地，PC 用
+              <input class="ws-inline-input sm" type="text" data-draft="w3a" placeholder="介面" />
+              語言、Arduino 用
+              <input class="ws-inline-input sm" type="text" data-draft="w3b" placeholder="介面" />
+              語言，中間需要一顆
+              <input class="ws-inline-input" type="text" data-draft="w3c" placeholder="翻譯晶片型號" /> 。
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="ai-prompt-skill">
+        <div class="card-header">
+          <span class="step-badge">AI 提問技巧</span>
+          <h2 class="section-title">我是誰、你是誰、我要什麼、你怎麼交給我</h2>
+        </div>
+        <p>向 Gemini Notebook 提問時，套用以下四要素結構，才不會拿到模糊或跟別顆晶片混在一起的錯誤資訊：</p>
+
+        <div class="four-grid">
+          <div class="mini-card">
+            <h4>① 【情境】我是誰</h4>
+            <p>說明我正在做什麼，並寫明晶片型號（如 <code>CH340C</code>，<code>SOP-16</code>），避免 AI 拿其他型號的資料回答。</p>
+          </div>
+          <div class="mini-card">
+            <h4>② 【角色】你是誰</h4>
+            <p>指定 AI 的身分與回答態度，例如「只依據手冊回答的硬體學習助教」。</p>
+          </div>
+          <div class="mini-card">
+            <h4>③ 【目標】我要什麼</h4>
+            <p>一次只寫一個明確問題，避免模糊或一次問太多，導致答案籠統。</p>
+          </div>
+          <div class="mini-card">
+            <h4>④ 【產出】你怎麼交給我</h4>
+            <p>說明答案格式與查證要求，例如：標註章節編號（點回答中的小數字可看原文）、手冊沒寫就說沒寫、不要直接給答案。</p>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">學習單示範提示詞（可一鍵複製到 Gemini Notebook 測試）</h3>
+
+        <div class="copy-block">
+          <div class="copy-block-head">
+            <span class="copy-label">示範提示詞｜查腳位功能（學習單第 1 頁原文）</span>
+            <button class="copy-btn" data-copy="【情境】我正在設計 Arduino 相容板，使用 CH340C（SOP-16）作為 USB 轉 UART 晶片，已上傳官方資料手冊。
+【角色】請扮演嚴謹的硬體學習助教，只依據我上傳的手冊回答。
+【目標】我想了解 TXD、RXD、V3、UD+、UD-、DTR# 這六隻腳位的功能。
+【產出】請條列腳位編號、名稱、功能與連接對象，每一項標註手冊章節編號；手冊沒寫的內容請說「手冊中沒有提到」，不要推測。">一鍵複製</button>
+          </div>
+          <p class="copy-text">【情境】我正在設計 Arduino 相容板，使用 CH340C（SOP-16）作為 USB 轉 UART 晶片，已上傳官方資料手冊。
+【角色】請扮演嚴謹的硬體學習助教，只依據我上傳的手冊回答。
+【目標】我想了解 TXD、RXD、V3、UD+、UD-、DTR# 這六隻腳位的功能。
+【產出】請條列腳位編號、名稱、功能與連接對象，每一項標註手冊章節編號；手冊沒寫的內容請說「手冊中沒有提到」，不要推測。</p>
+        </div>
+
+        <div class="copy-block">
+          <div class="copy-block-head">
+            <span class="copy-label">進階提問｜生成單頁式網頁簡報與 15 題測驗（學習單第 1 頁原文）</span>
+            <button class="copy-btn" data-copy="請依本次學習目標（USB 與 UART 通訊、CH340C 時脈、DTR# 自動重置、接腳對照）製作單頁式網頁簡報，原理以動態展演呈現，最後給三樣提醒與 15 題高職程度測驗；不考批號與誤差百分比。可引用我匯入的全部來源。">一鍵複製</button>
+          </div>
+          <p class="copy-text">請依本次學習目標（USB 與 UART 通訊、CH340C 時脈、DTR# 自動重置、接腳對照）製作單頁式網頁簡報，原理以動態展演呈現，最後給三樣提醒與 15 題高職程度測驗；不考批號與誤差百分比。可引用我匯入的全部來源。</p>
+        </div>
+
+        <div class="copy-block">
+          <div class="copy-block-head">
+            <span class="copy-label">萬用提問模板｜作答任務一～三時，自行替換【目標】內容</span>
+            <button class="copy-btn" data-copy="【情境】我正在設計 Arduino 最小系統板（ATmega328P DIP-28 與 CH340C SOP-16），已匯入原廠資料手冊與參考文獻。
+【角色】請扮演嚴謹的硬體學習助教，只依據我上傳與匯入的來源回答。
+【目標】請寫出你要查詢的單一具體問題（例如：______）。
+【產出】請用條列方式說明核心原理與條件，並標註來源章節或出處；來源中沒寫的內容請明確告知，不要推測，也請先引導關鍵觀念而非只給簡答。">一鍵複製</button>
+          </div>
+          <p class="copy-text">【情境】我正在設計 Arduino 最小系統板（ATmega328P DIP-28 與 CH340C SOP-16），已匯入原廠資料手冊與參考文獻。
+【角色】請扮演嚴謹的硬體學習助教，只依據我上傳與匯入的來源回答。
+【目標】請寫出你要查詢的單一具體問題（例如：______）。
+【產出】請用條列方式說明核心原理與條件，並標註來源章節或出處；來源中沒寫的內容請明確告知，不要推測，也請先引導關鍵觀念而非只給簡答。</p>
+        </div>
+
+        <div class="pager-row">
+          <span></span>
+          <button class="pager-btn" data-jump-tab="step1" type="button">下一步：前往步驟一｜建立數位學習助教 →</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- BOOKMARK 1: 步驟一｜建立專屬數位學習助教                  -->
+    <!-- ===================================================== -->
+    <div class="tab-panel active" id="tab-step1" data-tab-panel="step1">
+      <div class="card" style="padding: 18px 22px;">
+        <div class="legend-row">
+          <span class="legend-pill"><span class="legend-box-red"></span> 紅框＋數字：依序點擊或輸入的位置</span>
+          <span class="legend-pill"><span class="legend-box-orange"></span> 橘色虛線框：特別容易踩雷或需留意的區域</span>
+          <span class="legend-pill">🔍 點擊任何截圖皆可放大檢視</span>
+        </div>
+
+        <div class="step1-subbar">
+          <a class="roadmap-step" href="#sec-1">
+            <span class="roadmap-num">步驟一 - 1</span>
+            <span class="roadmap-title">搜尋並下載官方手冊</span>
+          </a>
+          <a class="roadmap-step" href="#sec-2">
+            <span class="roadmap-num">步驟一 - 2</span>
+            <span class="roadmap-title">建立與命名筆記本</span>
+          </a>
+          <a class="roadmap-step" href="#sec-3">
+            <span class="roadmap-num">步驟一 - 3</span>
+            <span class="roadmap-title">上傳兩份 PDF（含 URL 備案）</span>
+          </a>
+          <a class="roadmap-step" href="#sec-4">
+            <span class="roadmap-num">步驟一 - 4</span>
+            <span class="roadmap-title">Fast Research 搜尋電路細節</span>
+          </a>
+          <a class="roadmap-step" href="#sec-5">
+            <span class="roadmap-num">步驟一 - 5</span>
+            <span class="roadmap-title">Fast Research 搜尋通訊原理</span>
+          </a>
+          <a class="roadmap-step" href="#sec-trouble">
+            <span class="roadmap-num">排雷指南</span>
+            <span class="roadmap-title">卡關排除與自我檢核</span>
+          </a>
         </div>
       </div>
 
-      <div class="callout sky">
-        <strong>如何確認自己找到的是原廠官網？</strong><br />
-        從搜尋結果點入前，先看網址是否為該半導體公司的官方網域（而非第三方部落格、論壇或廣告代下載站），並核對文件說明裡的適用範圍是否明確包含 <code>CH340C</code> 或 <code>ATmega328P</code>。
-      </div>
-
-      <table class="action-table">
-        <thead>
-          <tr>
-            <th style="width: 72px;">順序</th>
-            <th style="width: 34%;">按哪裡</th>
-            <th>做什麼 ／ 注意事項</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><span class="num-dot">1</span></td>
-            <td>進到 WCH 官方手冊頁後，點網頁中段 <code>Download</code></td>
-            <td>確認頁面適用範圍列有 <code>CH340C</code>，點擊後下載 <code>CH340DS1.PDF</code> 至電腦（檔名建議保留英文，不含中文）。</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <figure class="shot">
-        <img class="zoomable" src="01-wch-download.png" alt="WCH 官網下載 CH340DS1.PDF 步驟 1 截圖" loading="lazy" />
-        <figcaption>圖 1｜找到原廠下載頁後，點擊頁面中段的「Download」按鈕（編號 1）<span class="zoom-hint">點擊放大</span></figcaption>
-      </figure>
-
-      <div class="callout warn">
-        <strong>別選錯版本！</strong> 在 Microchip 產品頁的 Documentation 表格中，第一列是 <code>ATmega328P Automotive</code>（車規版本），請跳過它，往下選第二列一般標準版 <code>ATmega48A/PA/88A/PA/168A/PA/328/P Data Sheet</code>。
-      </div>
-
-      <table class="action-table">
-        <thead>
-          <tr>
-            <th style="width: 72px;">順序</th>
-            <th style="width: 34%;">按哪裡</th>
-            <th>做什麼 ／ 注意事項</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><span class="num-dot warn-dot">!</span></td>
-            <td>第一列橘色虛線框（Automotive）</td>
-            <td>車規版本請<strong>不要選</strong>。</td>
-          </tr>
-          <tr>
-            <td><span class="num-dot">2</span></td>
-            <td>第二列右側的 <code>Download</code></td>
-            <td>點擊開啟 PDF 後，再按瀏覽器右上角下載圖示存檔（檔案較大，約 33 MB）。若要改用網址匯入，也可以對 <code>Download</code> 按右鍵選「複製連結網址」。</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <figure class="shot">
-        <img class="zoomable" src="02-microchip-download.png" alt="Microchip 官網下載 ATmega328P 手冊步驟 2 截圖" loading="lazy" />
-        <figcaption>圖 2｜進入產品文件列表後，避開橘框 Automotive，點擊第二列「Download」（編號 2）<span class="zoom-hint">點擊放大</span></figcaption>
-      </figure>
-
-      <div class="callout sky">
-        <strong>備用方案（僅在原廠官網連不上時使用）：</strong> 可在 Google 搜尋或前往元件手冊庫（如 <code>AllDatasheet</code>）自行輸入 <code>CH340C</code> 與 <code>ATmega328P</code> 查找，但需輸入網頁驗證碼且手冊版本可能較舊，仍應優先找原廠官網最新版。
-      </div>
-    </section>
-
-    <!-- STEP 2 -->
-    <section class="card" id="sec-2">
-      <div class="card-header">
-        <span class="step-badge">步驟一 - 2</span>
-        <h2 class="section-title">建立與命名 Gemini Notebook 筆記本</h2>
-      </div>
-      <p>
-        登入 Google 帳號並前往 <a class="ext-link" href="https://notebook.google.com/" target="_blank" rel="noopener">notebook.google.com ↗</a>，建立一本專屬於本單元的筆記本。
-      </p>
-
-      <div class="copy-block">
-        <div class="copy-block-head">
-          <span class="copy-label">筆記本建議名稱（依最新學習單）</span>
-          <button class="copy-btn" data-copy="Arduino 最小系統及通訊助教">一鍵複製</button>
+      <!-- STEP 1-1 -->
+      <section class="card" id="sec-1">
+        <div class="card-header">
+          <span class="step-badge">步驟一 - 1</span>
+          <h2 class="section-title">下載兩份官方資料手冊（PDF）</h2>
         </div>
-        <p class="copy-text">Arduino 最小系統及通訊助教</p>
-      </div>
+        <p>
+          Arduino 開發板背後的核心微控制器其實是 <strong>ATmega328P</strong>，而電腦 USB 與它溝通的翻譯官晶片是 <strong>CH340C</strong>。為了養成自己查找原廠規格書的能力，請自行開啟 <a class="ext-link" href="https://www.google.com/" target="_blank" rel="noopener">Google 搜尋 ↗</a>，透過<strong>晶片製造商公司名稱與型號</strong>找到兩家原廠官網後，再下載最新版 Datasheet PDF。
+        </p>
 
-      <table class="action-table">
-        <thead>
-          <tr>
-            <th style="width: 72px;">順序</th>
-            <th style="width: 34%;">按哪裡</th>
-            <th>做什麼 ／ 注意事項</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><span class="num-dot">3</span></td>
-            <td>首頁右側「<code>＋ 新增筆記本</code>」</td>
-            <td>開啟一個全新的空白筆記本。</td>
-          </tr>
-          <tr>
-            <td><span class="num-dot">4</span></td>
-            <td>左上角筆記本標題欄位</td>
-            <td>點一下後輸入 <code>Arduino 最小系統及通訊助教</code> 並按 <code>Enter</code> 確認。（下方實跑截圖中的範例名稱為「Arduino最小系統通訊自學」，操作時請依學習單命名即可）</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <figure class="shot">
-        <img class="zoomable" src="03-notebook-create.png" alt="Gemini Notebook 首頁點擊新增筆記本步驟 3 截圖" loading="lazy" />
-        <figcaption>圖 3｜進入首頁後點擊右側「＋ 新增筆記本」（編號 3）<span class="zoom-hint">點擊放大</span></figcaption>
-      </figure>
-
-      <figure class="shot">
-        <img class="zoomable" src="04-notebook-rename.png" alt="左上角修改筆記本名稱步驟 4 截圖" loading="lazy" />
-        <figcaption>圖 4｜點擊左上角標題區命名筆記本並按 Enter（編號 4）<span class="zoom-hint">點擊放大</span></figcaption>
-      </figure>
-    </section>
-
-    <!-- STEP 3 -->
-    <section class="card" id="sec-3">
-      <div class="card-header">
-        <span class="step-badge">步驟一 - 3</span>
-        <h2 class="section-title">上傳兩份原廠 PDF 資料手冊</h2>
-      </div>
-      <p>
-        先把剛剛下載的 <code>CH340DS1.PDF</code> 與 <code>ATmega48A-...-328-P...pdf</code> 放進左側「來源」欄。這是助教回答的最高權威依據。
-      </p>
-
-      <table class="action-table">
-        <thead>
-          <tr>
-            <th style="width: 72px;">順序</th>
-            <th style="width: 34%;">按哪裡</th>
-            <th>做什麼 ／ 注意事項</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><span class="num-dot">5</span></td>
-            <td>左側來源欄「<code>＋ 新增來源</code>」（或 <code>＋ 來源</code>）</td>
-            <td>開啟新增來源視窗。</td>
-          </tr>
-          <tr>
-            <td><span class="num-dot">6</span></td>
-            <td>視窗內「<code>上傳檔案</code>」</td>
-            <td>選取電腦中的 <code>CH340DS1.PDF</code> 上傳；接著重複步驟 5～6 上傳 ATmega328P PDF。</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <figure class="shot">
-        <img class="zoomable" src="05-add-source-upload.png" alt="新增來源並點擊上傳檔案步驟 5 和 6 截圖" loading="lazy" />
-        <figcaption>圖 5｜點擊「＋ 新增來源」（編號 5），再點「上傳檔案」（編號 6）<span class="zoom-hint">點擊放大</span></figcaption>
-      </figure>
-
-      <h3 class="sub-heading">替代做法：ATmega328P 檔案太大（約 33 MB）上不去怎麼辦？</h3>
-      <p>
-        實機測試時，ATmega328P 官方手冊約 33 MB，若遇到網路較慢或檔案太大無法上傳，可直接改用「<code>網站</code>」連結匯入：回到你剛剛搜尋找到的 Microchip 官方頁面，對第二列標準版右側的 <code>Download</code> 按右鍵 → 選擇「複製連結網址」（或點擊開啟 PDF 分頁後，從瀏覽器網址列複製以 <code>.pdf</code> 結尾的網址），再到新增來源視窗貼上讓系統雲端抓取。
-      </p>
-
-      <table class="action-table">
-        <thead>
-          <tr>
-            <th style="width: 72px;">順序</th>
-            <th style="width: 34%;">按哪裡</th>
-            <th>做什麼 ／ 注意事項</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><span class="num-dot">7</span></td>
-            <td>先點「＋ 新增來源」→「<code>網站</code>」→ 網址輸入框</td>
-            <td>貼上你從 Microchip 官方頁面取得的 <code>.pdf</code> 連結網址。</td>
-          </tr>
-          <tr>
-            <td><span class="num-dot">8</span></td>
-            <td>右下角藍色「<code>插入</code>」按鈕</td>
-            <td>等待左側出現 Microchip PDF 圖示即代表匯入完成。</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <figure class="shot narrow">
-        <img class="zoomable" src="06-add-source-url.png" alt="以網站 URL 方式插入 ATmega328P 官方 PDF 步驟 7 和 8 截圖" loading="lazy" />
-        <figcaption>圖 6｜替代做法：貼上 PDF 網址（編號 7）後按「插入」（編號 8）<span class="zoom-hint">點擊放大</span></figcaption>
-      </figure>
-    </section>
-
-    <!-- STEP 4 -->
-    <section class="card" id="sec-4">
-      <div class="card-header">
-        <span class="step-badge">步驟一 - 4</span>
-        <h2 class="section-title">Fast Research 第一次搜尋：最小系統設計細節</h2>
-      </div>
-      <p>
-        官方資料手冊著重晶片本身規格，但「Arduino 最小系統」實際畫電路時還需要 <strong>DTR 自動重置電容</strong>與 <strong>16 MHz 晶振負載電容</strong>等周邊接法。用內建的 <code>Fast Research</code> 補齊網頁參考資料。
-      </p>
-
-      <div class="copy-block">
-        <div class="copy-block-head">
-          <span class="copy-label">第一組搜尋關鍵字（請整句複製貼上）</span>
-          <button class="copy-btn" data-copy="Arduino 最小系統 ATmega328P 的 DTR 自動重置電容與 16MHz 晶振負載電容">一鍵複製</button>
+        <div class="two-col">
+          <div class="mini-card">
+            <h4>① CH340C 官方手冊</h4>
+            <p>製造商公司名稱：<code>WCH 沁恒微電子</code>（英文名：<code>WinChipHead</code>）</p>
+            <p>建議搜尋做法：點開 <a class="ext-link" href="https://www.google.com/" target="_blank" rel="noopener">Google 搜尋 ↗</a>，先搜尋公司名稱（如「<code>WCH 沁恒</code>」或「<code>WCH CH340</code>」），認明原廠官網後，在站內找到 <code>CH340DS1.PDF</code> 下載頁面。</p>
+          </div>
+          <div class="mini-card">
+            <h4>② ATmega328P 官方手冊</h4>
+            <p>製造商公司名稱：<code>Microchip Technology</code></p>
+            <p>建議搜尋做法：點開 <a class="ext-link" href="https://www.google.com/" target="_blank" rel="noopener">Google 搜尋 ↗</a>，搜尋公司名稱與晶片型號（如「<code>Microchip ATmega328P</code>」），進入官方產品頁後切換至「<code>Documentation</code>」分頁。</p>
+          </div>
         </div>
-        <p class="copy-text">Arduino 最小系統 ATmega328P 的 DTR 自動重置電容與 16MHz 晶振負載電容</p>
-      </div>
 
-      <table class="action-table">
-        <thead>
-          <tr>
-            <th style="width: 72px;">順序</th>
-            <th style="width: 34%;">按哪裡</th>
-            <th>做什麼 ／ 注意事項</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><span class="num-dot">9</span></td>
-            <td>左側搜尋框（或先按「<code>＋ 新增來源</code>」叫出搜尋列）</td>
-            <td>確認下方類型維持「<code>網路</code>」與「<code>Fast Research</code>」，貼入第一組關鍵字。</td>
-          </tr>
-          <tr>
-            <td><span class="num-dot">10</span></td>
-            <td>搜尋框右側「<code>→</code>」（或按 <code>Enter</code>）</td>
-            <td>開始自動搜尋，等待約 20～30 秒直到出現「快速研究完畢！」。</td>
-          </tr>
-          <tr>
-            <td><span class="num-dot">11</span></td>
-            <td>研究結果卡片右下角「<code>匯入</code>」</td>
-            <td>將找到的 10 篇左右網頁一次加入筆記本來源清單。</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <figure class="shot">
-        <img class="zoomable" src="07-fast-research-1-search.png" alt="Fast Research 輸入第一組關鍵字並送出步驟 9 和 10 截圖" loading="lazy" />
-        <figcaption>圖 7｜貼入第一組關鍵字（編號 9）後點擊送出箭頭「→」（編號 10）<span class="zoom-hint">點擊放大</span></figcaption>
-      </figure>
-
-      <figure class="shot">
-        <img class="zoomable" src="08-fast-research-1-import.png" alt="等待快速研究完畢後點擊匯入步驟 11 截圖" loading="lazy" />
-        <figcaption>圖 8｜出現「快速研究完畢！」後點擊「匯入」（編號 11）<span class="zoom-hint">點擊放大</span></figcaption>
-      </figure>
-    </section>
-
-    <!-- STEP 5 -->
-    <section class="card" id="sec-5">
-      <div class="card-header">
-        <span class="step-badge">步驟一 - 5</span>
-        <h2 class="section-title">Fast Research 第二次搜尋：USB 與 UART 通訊原理</h2>
-      </div>
-      <p>
-        再補充一組底層通訊協定資料，讓助教在回答「D+/D- 差動訊號」、「TXD/RXD 交叉接線」與「鮑率（Baud Rate）」等觀念時有完整文獻支撐。
-      </p>
-
-      <div class="copy-block">
-        <div class="copy-block-head">
-          <span class="copy-label">第二組搜尋關鍵字（先全選覆蓋舊文字再貼上）</span>
-          <button class="copy-btn" data-copy="USB 差動訊號 UART 通訊原理">一鍵複製</button>
+        <div class="callout sky">
+          <strong>如何確認自己找到的是原廠官網？</strong><br />
+          從搜尋結果點入前，先看網址是否為該半導體公司的官方網域（而非第三方部落格、論壇或廣告代下載站），並核對文件說明裡的適用範圍是否明確包含 <code>CH340C</code> 或 <code>ATmega328P</code>。
         </div>
-        <p class="copy-text">USB 差動訊號 UART 通訊原理</p>
+
+        <div class="table-wrap">
+          <table class="action-table">
+            <thead>
+              <tr>
+                <th style="width: 72px;">順序</th>
+                <th style="width: 34%;">按哪裡</th>
+                <th>做什麼 ／ 注意事項</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="num-dot">1</span></td>
+                <td>進到 WCH 官方手冊頁後，點網頁中段 <code>Download</code></td>
+                <td>確認頁面適用範圍列有 <code>CH340C</code>，點擊後下載 <code>CH340DS1.PDF</code> 至電腦（檔名建議保留英文，不含中文）。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="shot">
+          <img class="zoomable" src="01-wch-download.png" alt="WCH 官網下載 CH340DS1.PDF 步驟 1 截圖" loading="lazy" />
+          <figcaption>圖 1｜找到原廠下載頁後，點擊頁面中段的「Download」按鈕（編號 1）<span class="zoom-hint">點擊放大</span></figcaption>
+        </figure>
+
+        <div class="callout warn">
+          <strong>別選錯版本！</strong> 在 Microchip 產品頁的 Documentation 表格中，第一列是 <code>ATmega328P Automotive</code>（車規版本），請跳過它，往下選第二列一般標準版 <code>ATmega48A/PA/88A/PA/168A/PA/328/P Data Sheet</code>。
+        </div>
+
+        <div class="table-wrap">
+          <table class="action-table">
+            <thead>
+              <tr>
+                <th style="width: 72px;">順序</th>
+                <th style="width: 34%;">按哪裡</th>
+                <th>做什麼 ／ 注意事項</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="num-dot warn-dot">!</span></td>
+                <td>第一列橘色虛線框（Automotive）</td>
+                <td>車規版本請<strong>不要選</strong>。</td>
+              </tr>
+              <tr>
+                <td><span class="num-dot">2</span></td>
+                <td>第二列右側的 <code>Download</code></td>
+                <td>點擊開啟 PDF 後，再按瀏覽器右上角下載圖示存檔（檔案較大，約 33 MB）。若要改用網址匯入，也可以對 <code>Download</code> 按右鍵選「複製連結網址」。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="shot">
+          <img class="zoomable" src="02-microchip-download.png" alt="Microchip 官網下載 ATmega328P 手冊步驟 2 截圖" loading="lazy" />
+          <figcaption>圖 2｜進入產品文件列表後，避開橘框 Automotive，點擊第二列「Download」（編號 2）<span class="zoom-hint">點擊放大</span></figcaption>
+        </figure>
+
+        <div class="callout sky">
+          <strong>備用方案（僅在原廠官網連不上時使用）：</strong> 可在 Google 搜尋或前往元件手冊庫（如 <code>AllDatasheet</code>）自行輸入 <code>CH340C</code> 與 <code>ATmega328P</code> 查找，但需輸入網頁驗證碼且手冊版本可能較舊，仍應優先找原廠官網最新版。
+        </div>
+      </section>
+
+      <!-- STEP 1-2 -->
+      <section class="card" id="sec-2">
+        <div class="card-header">
+          <span class="step-badge">步驟一 - 2</span>
+          <h2 class="section-title">建立與命名 Gemini Notebook 筆記本</h2>
+        </div>
+        <p>
+          登入 Google 帳號並前往 <a class="ext-link" href="https://notebook.google.com/" target="_blank" rel="noopener">notebook.google.com ↗</a>，建立一本專屬於本單元的筆記本。
+        </p>
+
+        <div class="copy-block">
+          <div class="copy-block-head">
+            <span class="copy-label">筆記本建議名稱（依最新學習單）</span>
+            <button class="copy-btn" data-copy="Arduino 最小系統及通訊助教">一鍵複製</button>
+          </div>
+          <p class="copy-text">Arduino 最小系統及通訊助教</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="action-table">
+            <thead>
+              <tr>
+                <th style="width: 72px;">順序</th>
+                <th style="width: 34%;">按哪裡</th>
+                <th>做什麼 ／ 注意事項</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="num-dot">3</span></td>
+                <td>首頁右側「<code>＋ 新增筆記本</code>」</td>
+                <td>開啟一個全新的空白筆記本。</td>
+              </tr>
+              <tr>
+                <td><span class="num-dot">4</span></td>
+                <td>左上角筆記本標題欄位</td>
+                <td>點一下後輸入 <code>Arduino 最小系統及通訊助教</code> 並按 <code>Enter</code> 確認。（下方實跑截圖中的範例名稱為「Arduino最小系統通訊自學」，操作時請依學習單命名即可）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="shot">
+          <img class="zoomable" src="03-notebook-create.png" alt="Gemini Notebook 首頁點擊新增筆記本步驟 3 截圖" loading="lazy" />
+          <figcaption>圖 3｜進入首頁後點擊右側「＋ 新增筆記本」（編號 3）<span class="zoom-hint">點擊放大</span></figcaption>
+        </figure>
+
+        <figure class="shot">
+          <img class="zoomable" src="04-notebook-rename.png" alt="左上角修改筆記本名稱步驟 4 截圖" loading="lazy" />
+          <figcaption>圖 4｜點擊左上角標題區命名筆記本並按 Enter（編號 4）<span class="zoom-hint">點擊放大</span></figcaption>
+        </figure>
+      </section>
+
+      <!-- STEP 1-3 -->
+      <section class="card" id="sec-3">
+        <div class="card-header">
+          <span class="step-badge">步驟一 - 3</span>
+          <h2 class="section-title">上傳兩份原廠 PDF 資料手冊</h2>
+        </div>
+        <p>
+          先把剛剛下載的 <code>CH340DS1.PDF</code> 與 ATmega328P 資料手冊 PDF 放進左側「來源」欄。這是助教回答的最高權威依據。
+        </p>
+
+        <div class="table-wrap">
+          <table class="action-table">
+            <thead>
+              <tr>
+                <th style="width: 72px;">順序</th>
+                <th style="width: 34%;">按哪裡</th>
+                <th>做什麼 ／ 注意事項</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="num-dot">5</span></td>
+                <td>左側來源欄「<code>＋ 新增來源</code>」（或 <code>＋ 來源</code>）</td>
+                <td>開啟新增來源視窗。</td>
+              </tr>
+              <tr>
+                <td><span class="num-dot">6</span></td>
+                <td>視窗內「<code>上傳檔案</code>」</td>
+                <td>選取電腦中的 <code>CH340DS1.PDF</code> 上傳；接著重複步驟 5～6 上傳 ATmega328P PDF。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="shot">
+          <img class="zoomable" src="05-add-source-upload.png" alt="新增來源並點擊上傳檔案步驟 5 和 6 截圖" loading="lazy" />
+          <figcaption>圖 5｜點擊「＋ 新增來源」（編號 5），再點「上傳檔案」（編號 6）<span class="zoom-hint">點擊放大</span></figcaption>
+        </figure>
+
+        <h3 class="sub-heading">替代做法：ATmega328P 檔案太大（約 33 MB）上不去怎麼辦？</h3>
+        <p>
+          實機測試時，ATmega328P 官方手冊約 33 MB，若遇到網路較慢或檔案太大無法上傳，可直接改用「<code>網站</code>」連結匯入：回到你剛剛搜尋找到的 Microchip 官方頁面，對第二列標準版右側的 <code>Download</code> 按右鍵 → 選擇「複製連結網址」（或點擊開啟 PDF 分頁後，從瀏覽器網址列複製以 <code>.pdf</code> 結尾的網址），再到新增來源視窗貼上讓系統雲端抓取。
+        </p>
+
+        <div class="table-wrap">
+          <table class="action-table">
+            <thead>
+              <tr>
+                <th style="width: 72px;">順序</th>
+                <th style="width: 34%;">按哪裡</th>
+                <th>做什麼 ／ 注意事項</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="num-dot">7</span></td>
+                <td>先點「＋ 新增來源」→「<code>網站</code>」→ 網址輸入框</td>
+                <td>貼上你從 Microchip 官方頁面取得的 <code>.pdf</code> 連結網址。</td>
+              </tr>
+              <tr>
+                <td><span class="num-dot">8</span></td>
+                <td>右下角藍色「<code>插入</code>」按鈕</td>
+                <td>等待左側出現 Microchip PDF 圖示即代表匯入完成。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="shot narrow">
+          <img class="zoomable" src="06-add-source-url.png" alt="以網站 URL 方式插入 ATmega328P 官方 PDF 步驟 7 和 8 截圖" loading="lazy" />
+          <figcaption>圖 6｜替代做法：貼上 PDF 網址（編號 7）後按「插入」（編號 8）<span class="zoom-hint">點擊放大</span></figcaption>
+        </figure>
+      </section>
+
+      <!-- STEP 1-4 -->
+      <section class="card" id="sec-4">
+        <div class="card-header">
+          <span class="step-badge">步驟一 - 4</span>
+          <h2 class="section-title">Fast Research 第一次搜尋：最小系統設計細節</h2>
+        </div>
+        <p>
+          官方資料手冊著重晶片本身規格，但「Arduino 最小系統」實際畫電路時還需要 <strong>DTR 自動重置電容</strong>與 <strong>16 MHz 晶振負載電容</strong>等周邊接法。用內建的 <code>Fast Research</code> 補齊網頁參考資料。
+        </p>
+
+        <div class="copy-block">
+          <div class="copy-block-head">
+            <span class="copy-label">第一組搜尋關鍵字（請整句複製貼上）</span>
+            <button class="copy-btn" data-copy="Arduino 最小系統 ATmega328P 的 DTR 自動重置電容與 16MHz 晶振負載電容">一鍵複製</button>
+          </div>
+          <p class="copy-text">Arduino 最小系統 ATmega328P 的 DTR 自動重置電容與 16MHz 晶振負載電容</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="action-table">
+            <thead>
+              <tr>
+                <th style="width: 72px;">順序</th>
+                <th style="width: 34%;">按哪裡</th>
+                <th>做什麼 ／ 注意事項</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="num-dot">9</span></td>
+                <td>左側搜尋框（或先按「<code>＋ 新增來源</code>」叫出搜尋列）</td>
+                <td>確認下方類型維持「<code>網路</code>」與「<code>Fast Research</code>」，貼入第一組關鍵字。</td>
+              </tr>
+              <tr>
+                <td><span class="num-dot">10</span></td>
+                <td>搜尋框右側「<code>→</code>」（或按 <code>Enter</code>）</td>
+                <td>開始自動搜尋，等待約 20～30 秒直到出現「快速研究完畢！」。</td>
+              </tr>
+              <tr>
+                <td><span class="num-dot">11</span></td>
+                <td>研究結果卡片右下角「<code>匯入</code>」</td>
+                <td>將找到的 10 篇左右網頁一次加入筆記本來源清單。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="shot">
+          <img class="zoomable" src="07-fast-research-1-search.png" alt="Fast Research 輸入第一組關鍵字並送出步驟 9 和 10 截圖" loading="lazy" />
+          <figcaption>圖 7｜貼入第一組關鍵字（編號 9）後點擊送出箭頭「→」（編號 10）<span class="zoom-hint">點擊放大</span></figcaption>
+        </figure>
+
+        <figure class="shot">
+          <img class="zoomable" src="08-fast-research-1-import.png" alt="等待快速研究完畢後點擊匯入步驟 11 截圖" loading="lazy" />
+          <figcaption>圖 8｜出現「快速研究完畢！」後點擊「匯入」（編號 11）<span class="zoom-hint">點擊放大</span></figcaption>
+        </figure>
+      </section>
+
+      <!-- STEP 1-5 -->
+      <section class="card" id="sec-5">
+        <div class="card-header">
+          <span class="step-badge">步驟一 - 5</span>
+          <h2 class="section-title">Fast Research 第二次搜尋：USB 與 UART 通訊原理</h2>
+        </div>
+        <p>
+          再補充一組底層通訊協定資料，讓助教在回答「D+/D- 差動訊號」、「TXD/RXD 交叉接線」與「鮑率（Baud Rate）」等觀念時有完整文獻支撐。
+        </p>
+
+        <div class="copy-block">
+          <div class="copy-block-head">
+            <span class="copy-label">第二組搜尋關鍵字（先全選覆蓋舊文字再貼上）</span>
+            <button class="copy-btn" data-copy="USB 差動訊號 UART 通訊原理">一鍵複製</button>
+          </div>
+          <p class="copy-text">USB 差動訊號 UART 通訊原理</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="action-table">
+            <thead>
+              <tr>
+                <th style="width: 72px;">順序</th>
+                <th style="width: 34%;">按哪裡</th>
+                <th>做什麼 ／ 注意事項</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="num-dot">12</span></td>
+                <td>左側搜尋框（<code>Ctrl+A</code> 全選清除舊字）</td>
+                <td>貼入 <code>USB 差動訊號 UART 通訊原理</code>。</td>
+              </tr>
+              <tr>
+                <td><span class="num-dot">13</span></td>
+                <td>搜尋框右側「<code>→</code>」（或按 <code>Enter</code>）</td>
+                <td>送出搜尋後稍候。<strong>若畫面看起來沒動或仍顯示上一組舊結果，請按 <code>F5</code> 重新整理網頁。</strong></td>
+              </tr>
+              <tr>
+                <td><span class="num-dot">14</span></td>
+                <td>第二批結果出現後點「<code>匯入</code>」</td>
+                <td>確認卡片內容變成維基百科 USB / UART、成大資工 Wiki 等通訊資料後，按「<code>匯入</code>」。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="shot">
+          <img class="zoomable" src="09-fast-research-2-search.png" alt="Fast Research 輸入第二組關鍵字步驟 12 和 13 截圖" loading="lazy" />
+          <figcaption>圖 9｜清空舊字並輸入第二組關鍵字（編號 12），點擊「→」（編號 13）<span class="zoom-hint">點擊放大</span></figcaption>
+        </figure>
+
+        <div class="callout warn">
+          <strong>注意圖 10 的假象：</strong> 按 <code>→</code> 或按 <code>F5</code> 重整後，橘色虛線框裡有時會先留著「上一次的舊搜尋卡片」，同時上方搜尋欄變灰。<strong>千萬不要再按下圖橘框裡的「匯入」，先對照下方「實跑排雷區」處理！</strong>
+        </div>
+
+        <figure class="shot">
+          <img class="zoomable" src="10-f5-stale-warning.png" alt="重新整理後可能仍殘留舊搜尋結果卡片的提醒截圖" loading="lazy" />
+          <figcaption>圖 10｜注意：橘色虛線框內仍是第一次的舊結果（Arduino from Scratch 等），請勿重複匯入<span class="zoom-hint">點擊放大</span></figcaption>
+        </figure>
+
+        <figure class="shot">
+          <img class="zoomable" src="11-fast-research-2-import.png" alt="第二次搜尋真正結果出現後點擊匯入步驟 14 截圖" loading="lazy" />
+          <figcaption>圖 11｜卡片內容更新為 USB / UART 資料後，點擊「匯入」（編號 14）<span class="zoom-hint">點擊放大</span></figcaption>
+        </figure>
+      </section>
+
+      <!-- TROUBLESHOOTING -->
+      <section class="card" id="sec-trouble">
+        <div class="card-header">
+          <span class="step-badge warn">實跑排雷</span>
+          <h2 class="section-title">常見卡關狀況排除（照著點就解開）</h2>
+        </div>
+
+        <h3 class="sub-heading">狀況 A｜來源數已增加，但搜尋框反灰無法再輸入</h3>
+        <p>
+          當舊的搜尋結果卡片還停留在「來源」上方時，搜尋欄會暫時鎖定反灰。只要把那張殘留卡片刪掉，搜尋欄就會立刻恢復正常（<strong>不用擔心，已經按過「匯入」進入下方清單的來源不會消失</strong>）。
+        </p>
+
+        <div class="table-wrap">
+          <table class="action-table">
+            <thead>
+              <tr>
+                <th style="width: 72px;">順序</th>
+                <th style="width: 34%;">按哪裡</th>
+                <th>做什麼 ／ 注意事項</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="num-dot">15</span></td>
+                <td>殘留結果卡片右下角「<code>刪除</code>」</td>
+                <td>點選刪除該張待匯入的搜尋結果預覽卡。</td>
+              </tr>
+              <tr>
+                <td><span class="num-dot">16</span></td>
+                <td>彈出確認視窗的「<code>確認</code>」</td>
+                <td>系統詢問「是否直接刪除，不匯入筆記本？」，點「<code>確認</code>」即可解鎖搜尋欄。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="shot">
+          <img class="zoomable" src="12-clear-card-delete.png" alt="點擊殘留結果卡右下角刪除步驟 15 截圖" loading="lazy" />
+          <figcaption>圖 12｜搜尋框反灰時，點擊殘留卡片右下角的「刪除」（編號 15）<span class="zoom-hint">點擊放大</span></figcaption>
+        </figure>
+
+        <figure class="shot">
+          <img class="zoomable" src="13-clear-card-confirm.png" alt="確認刪除殘留搜尋卡片解鎖搜尋框步驟 16 截圖" loading="lazy" />
+          <figcaption>圖 13｜在確認視窗點擊「確認」（編號 16），下方已匯入的來源會保留不動<span class="zoom-hint">點擊放大</span></figcaption>
+        </figure>
+
+        <h3 class="sub-heading">狀況 B｜左側來源清單出現幾個「紅底＋驚嘆號」的網頁</h3>
+        <p>
+          匯入完畢後，可能會看到 2～3 個部落格或技術網頁顯示紅底與驚嘆號（例如部分擋爬蟲的外部網站）。這代表該網站拒絕讀取，<strong>不是你操作失敗</strong>！只要清單中的 <code>CH340DS1.PDF</code>、Microchip <code>ATmega328P</code> 手冊與其他十多個打勾來源都在，就可以直接忽略紅底項目，開始在中間對話框向助教提問。
+        </p>
+
+        <figure class="shot panel-left">
+          <img class="zoomable" src="14-failed-sources-ignore.png" alt="左側來源清單紅底失敗項目可忽略之對照截圖" loading="lazy" />
+          <figcaption>圖 14｜橘色虛線框內的紅底網站可忽略，其餘打勾來源皆可正常引用<span class="zoom-hint">點擊放大</span></figcaption>
+        </figure>
+      </section>
+
+      <!-- CHECKLIST -->
+      <section class="card" id="sec-check">
+        <div class="card-header">
+          <span class="step-badge">完成檢核</span>
+          <h2 class="section-title">進入步驟二前自我確認（共 7 項）</h2>
+        </div>
+        <p>完成以下所有項目後，代表你的專屬數位學習助教已經準備就緒，可以切換到「步驟二｜四項任務」開始查證與作答了！</p>
+
+        <div class="check-status-bar">
+          <span class="progress-pill" id="checkSummary">已完成 0 / 7 項</span>
+          <button class="reset-btn" id="resetChecklist" type="button">全部重設</button>
+        </div>
+
+        <div class="checklist" id="labChecklist">
+          <label class="check-item">
+            <input type="checkbox" data-check-id="c1" />
+            <span><strong>下載 CH340C 手冊：</strong>已透過 Google 搜尋 WCH 原廠並下載 <code>CH340DS1.PDF</code>。</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="c2" />
+            <span><strong>下載 ATmega328P 手冊：</strong>已透過 Google 搜尋 Microchip 原廠並取得標準版（非 Automotive）Data Sheet。</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="c3" />
+            <span><strong>建立並命名筆記本：</strong>已在 Gemini Notebook 新建並命名為「<code>Arduino 最小系統及通訊助教</code>」。</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="c4" />
+            <span><strong>匯入兩份原廠手冊：</strong>左側來源欄已有 CH340C 與 ATmega328P 兩份官方 PDF（或官方 PDF 網址）。</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="c5" />
+            <span><strong>第一次 Fast Research 完成：</strong>已搜尋「<code>Arduino 最小系統 ATmega328P 的 DTR 自動重置電容與 16MHz 晶振負載電容</code>」並匯入結果。</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="c6" />
+            <span><strong>第二次 Fast Research 完成：</strong>已搜尋「<code>USB 差動訊號 UART 通訊原理</code>」並成功匯入（若卡住已用 <code>F5</code> 或「刪除」舊卡排除）。</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="c7" />
+            <span><strong>確認可用來源就緒：</strong>兩份官方手冊與主要維基／技術文件皆已打勾（紅底少數失敗網頁已確認可忽略）。</span>
+          </label>
+        </div>
+
+        <div class="pager-row">
+          <button class="pager-btn secondary" data-jump-tab="warmup" type="button">← 回到暖身與提問技巧</button>
+          <button class="pager-btn" data-jump-tab="step2" type="button">助教建好了！前往步驟二｜任務一 →</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- BOOKMARK 2: 步驟二｜完成四項任務（依任務切割子書籤）       -->
+    <!-- ===================================================== -->
+    <div class="tab-panel" id="tab-step2" data-tab-panel="step2">
+      <!-- 第二層子書籤列 -->
+      <div class="sub-bookmark-bar" role="tablist" aria-label="步驟二任務書籤">
+        <div class="sub-bm-group">
+          <button class="sub-bm-btn active" data-sub-btn="task1" type="button" role="tab">任務一｜通訊路徑與 UART</button>
+          <button class="sub-bm-btn" data-sub-btn="task2" type="button" role="tab">任務二｜硬體設計與自動重置</button>
+          <button class="sub-bm-btn" data-sub-btn="task3" type="button" role="tab">任務三｜接腳對照表</button>
+          <button class="sub-bm-btn warn-tab" data-sub-btn="task4" type="button" role="tab">任務四｜隱藏任務（禁用 AI）</button>
+        </div>
+        <button class="view-mode-btn" id="toggleStep2All" type="button">同時顯示 4 項任務</button>
       </div>
 
-      <table class="action-table">
-        <thead>
-          <tr>
-            <th style="width: 72px;">順序</th>
-            <th style="width: 34%;">按哪裡</th>
-            <th>做什麼 ／ 注意事項</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><span class="num-dot">12</span></td>
-            <td>左側搜尋框（<code>Ctrl+A</code> 全選清除舊字）</td>
-            <td>貼入 <code>USB 差動訊號 UART 通訊原理</code>。</td>
-          </tr>
-          <tr>
-            <td><span class="num-dot">13</span></td>
-            <td>搜尋框右側「<code>→</code>」（或按 <code>Enter</code>）</td>
-            <td>送出搜尋後稍候。<strong>若畫面看起來沒動或仍顯示上一組舊結果，請按 <code>F5</code> 重新整理網頁。</strong></td>
-          </tr>
-          <tr>
-            <td><span class="num-dot">14</span></td>
-            <td>第二批結果出現後點「<code>匯入</code>」</td>
-            <td>確認卡片內容變成維基百科 USB / UART、成大資工 Wiki 等通訊資料後，按「<code>匯入</code>」。</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <figure class="shot">
-        <img class="zoomable" src="09-fast-research-2-search.png" alt="Fast Research 輸入第二組關鍵字步驟 12 和 13 截圖" loading="lazy" />
-        <figcaption>圖 9｜清空舊字並輸入第二組關鍵字（編號 12），點擊「→」（編號 13）<span class="zoom-hint">點擊放大</span></figcaption>
-      </figure>
-
-      <div class="callout warn">
-        <strong>注意圖 10 的假象：</strong> 按 <code>→</code> 或按 <code>F5</code> 重整後，橘色虛線框裡有時會先留著「上一次的舊搜尋卡片」，同時上方搜尋欄變灰。<strong>千萬不要再按下圖橘框裡的「匯入」，先對照下方「實跑排雷區」處理！</strong>
+      <div class="ws-note-bar">
+        <span>📝 本區依學習單「步驟二」切割四個任務書籤；所有輸入框僅供課堂草稿紀錄（不含解答），正式作業請填回紙本學習單。</span>
+        <button class="reset-btn" id="clearDraftsStep2" type="button">清空步驟二草稿</button>
       </div>
 
-      <figure class="shot">
-        <img class="zoomable" src="10-f5-stale-warning.png" alt="重新整理後可能仍殘留舊搜尋結果卡片的提醒截圖" loading="lazy" />
-        <figcaption>圖 10｜注意：橘色虛線框內仍是第一次的舊結果（Arduino from Scratch 等），請勿重複匯入<span class="zoom-hint">點擊放大</span></figcaption>
-      </figure>
+      <!-- SUB-BOOKMARK 2-1: 任務一 -->
+      <div class="sub-panel active" id="task-1" data-sub-panel="task1">
+        <section class="card">
+          <div class="card-header">
+            <span class="step-badge">步驟二 ｜ 任務一</span>
+            <h2 class="section-title">通訊路徑：電腦 → CH340C → ATmega328P</h2>
+          </div>
 
-      <figure class="shot">
-        <img class="zoomable" src="11-fast-research-2-import.png" alt="第二次搜尋真正結果出現後點擊匯入步驟 14 截圖" loading="lazy" />
-        <figcaption>圖 11｜卡片內容更新為 USB / UART 資料後，點擊「匯入」（編號 14）<span class="zoom-hint">點擊放大</span></figcaption>
-      </figure>
-    </section>
+          <div class="ws-path-box">
+            <span class="ws-node">電腦</span>
+            <span>─ <input class="ws-inline-input sm" type="text" data-draft="t1_if1" placeholder="介面" /> 介面 →</span>
+            <span class="ws-node chip">CH340C</span>
+            <span>─ <input class="ws-inline-input sm" type="text" data-draft="t1_if2" placeholder="介面" /> 介面 →</span>
+            <span class="ws-node">ATmega328P</span>
+          </div>
 
-    <!-- TROUBLESHOOTING -->
-    <section class="card" id="sec-trouble">
-      <div class="card-header">
-        <span class="step-badge warn">實跑排雷</span>
-        <h2 class="section-title">常見卡關狀況排除（照著點就解開）</h2>
+          <h3 class="sub-heading">A. 電腦 → CH340C（USB 通訊）</h3>
+          <div class="ws-q-list">
+            <div class="ws-q">
+              <div class="ws-q-title">
+                1. USB 2.0 四條線：供電線 VBUS（5V）、
+                <input class="ws-inline-input sm" type="text" data-draft="t1a1_gnd" placeholder="填線名" />；資料線
+                <input class="ws-inline-input sm" type="text" data-draft="t1a1_dp" placeholder="填線名" />、
+                <input class="ws-inline-input sm" type="text" data-draft="t1a1_dm" placeholder="填線名" />。
+              </div>
+            </div>
+            <div class="ws-q">
+              <div class="ws-q-title">
+                2. D+、D- 屬於哪一種訊號傳輸方式？
+                <input class="ws-inline-input" type="text" data-draft="t1a2" placeholder="輸入傳輸方式" />
+              </div>
+            </div>
+            <div class="ws-q">
+              <div class="ws-q-title">3. PCB 走線時，D+、D- 要遵守什麼原則？</div>
+              <textarea class="ws-textarea" data-draft="t1a3" placeholder="向助教查詢並記錄要點..."></textarea>
+            </div>
+          </div>
+
+          <h3 class="sub-heading">B. CH340C → ATmega328P（UART 通訊）</h3>
+          <div class="ws-q-list">
+            <div class="ws-q">
+              <div class="ws-q-title">
+                1. TXD 是
+                <input class="ws-inline-input sm" type="text" data-draft="t1b1_tx" placeholder="發送／接收" />
+                端、RXD 是
+                <input class="ws-inline-input sm" type="text" data-draft="t1b1_rx" placeholder="發送／接收" />
+                端（填：發送／接收）。
+              </div>
+            </div>
+            <div class="ws-q">
+              <div class="ws-q-title">2. 為什麼 TXD 要接對方的 RXD，不能接 TXD？若長時間接錯，晶片可能有什麼風險？</div>
+              <textarea class="ws-textarea" data-draft="t1b2" placeholder="從發送端電氣衝突角度整理原因..."></textarea>
+            </div>
+            <div class="ws-q">
+              <div class="ws-q-title">3. 兩顆晶片為什麼一定要共接 GND？</div>
+              <textarea class="ws-textarea" data-draft="t1b3" placeholder="從參考電位角度說明..."></textarea>
+            </div>
+            <div class="ws-q">
+              <div class="ws-q-title">4. 電腦鮑率（Baud Rate）設 115200 bps、程式鮑率（Baud Rate）設 9600 bps，序列埠視窗會出現什麼？請解釋 bps？</div>
+              <textarea class="ws-textarea" data-draft="t1b4" placeholder="記錄視窗現象與 bps 意義..."></textarea>
+            </div>
+          </div>
+
+          <div class="copy-block">
+            <div class="copy-block-head">
+              <span class="copy-label">任務一 A / B 提問參考模板（請在【目標】填入上面想查證的那一題）</span>
+              <button class="copy-btn" data-copy="【情境】我正在研讀 Arduino 最小系統的電腦 → CH340C → ATmega328P 通訊路徑（USB 與 UART）。
+【角色】請扮演嚴謹的硬體學習助教，只依據我匯入的資料手冊與參考文獻回答。
+【目標】請解答我在學習單任務一的問題：（填入你的問題，例如：USB D+ 與 D- 的傳輸方式與 PCB 走線原則）。
+【產出】請分點解釋原因與實務風險，並標註參考來源；不要只給一個名詞，要說明背後的電氣原理。">一鍵複製</button>
+            </div>
+            <p class="copy-text">【情境】我正在研讀 Arduino 最小系統的電腦 → CH340C → ATmega328P 通訊路徑（USB 與 UART）。
+【角色】請扮演嚴謹的硬體學習助教，只依據我匯入的資料手冊與參考文獻回答。
+【目標】請解答我在學習單任務一的問題：（填入你的問題，例如：USB D+ 與 D- 的傳輸方式與 PCB 走線原則）。
+【產出】請分點解釋原因與實務風險，並標註參考來源；不要只給一個名詞，要說明背後的電氣原理。</p>
+          </div>
+
+          <h3 class="sub-heading">C. UART 通訊協定資訊圖表製作與組間互評（小組任務）</h3>
+          <div class="callout">
+            <ol style="margin: 0; padding-left: 20px;">
+              <li><strong>撰寫提示詞並生成圖表：</strong>組內討論後，套用「AI 提問四要素」撰寫自訂提示詞，使用 Gemini Notebook「<code>工作室 → 資訊圖表</code>」產出 UART 通訊協定解說圖（指定<strong>繁體中文</strong>；建議納入非同步無時脈線、TXD／RXD 交叉與接反風險、共地 GND、鮑率及資料框格式等細節）。</li>
+              <li><strong>上傳 Padlet 作業區：</strong>將生成的資訊圖表圖片與這次使用的完整提示詞一併貼至 Padlet「作業區」。（評分原則：解說內容愈詳盡、提示詞愈詳細者，分數愈高。）</li>
+              <li><strong>組間互評（按讚＋留言）：</strong>檢視其他組別作品，確認圖表正確且提示詞完整後按讚；並至少到 <strong>2 組</strong>貼文下留言，寫出 <strong>1 項具體優點</strong>與 <strong>1 項可補充或修正之處</strong>（例如漏掉的觀念或 AI 錯字）。</li>
+            </ol>
+          </div>
+
+          <div class="copy-block">
+            <div class="copy-block-head">
+              <span class="copy-label">任務一 C｜資訊圖表提示詞四要素框架（複製到筆記或 Studio 後，請小組自行補充細節）</span>
+              <button class="copy-btn" data-copy="【情境】我們正在設計高職電腦輔助電路設計課的 Arduino 最小系統，要用 CH340C 連接 ATmega328P。
+【角色】請扮演專業的電子電路教學資訊圖表設計師，嚴格依據我匯入的資料手冊與通訊協定文獻繪製。
+【目標】請為我們製作一張「UART 非同步序列通訊協定」解說資訊圖表，清楚比較與說明以下重點：（請小組依課堂討論自行補入要呈現的關鍵觀念與細節）。
+【產出】圖表全文字一律使用繁體中文，採清晰分區版面、標註訊號流向箭頭、補充一句常見接錯風險提醒；避免亂碼與錯字，不出現未匯入來源以外的臆測規格。">一鍵複製</button>
+            </div>
+            <p class="copy-text">【情境】我們正在設計高職電腦輔助電路設計課的 Arduino 最小系統，要用 CH340C 連接 ATmega328P。
+【角色】請扮演專業的電子電路教學資訊圖表設計師，嚴格依據我匯入的資料手冊與通訊協定文獻繪製。
+【目標】請為我們製作一張「UART 非同步序列通訊協定」解說資訊圖表，清楚比較與說明以下重點：（請小組依課堂討論自行補入要呈現的關鍵觀念與細節）。
+【產出】圖表全文字一律使用繁體中文，採清晰分區版面、標註訊號流向箭頭、補充一句常見接錯風險提醒；避免亂碼與錯字，不出現未匯入來源以外的臆測規格。</p>
+          </div>
+
+          <div class="ws-q">
+            <div class="ws-q-title">
+              • 互評紀錄：觀察第
+              <input class="ws-inline-input sm" type="text" data-draft="t1c_grp" placeholder="組別" />
+              組，值得學習或建議補充處：
+            </div>
+            <textarea class="ws-textarea" data-draft="t1c_note" placeholder="寫下 1 項具體優點＋1 項可補充或修正之處..."></textarea>
+          </div>
+
+          <div class="pager-row">
+            <button class="pager-btn secondary" data-jump-tab="step1" type="button">← 回到步驟一｜建立助教</button>
+            <button class="pager-btn" data-jump-sub="task2" type="button">下一個任務：任務二｜硬體設計與自動重置 →</button>
+          </div>
+        </section>
       </div>
 
-      <h3 class="sub-heading">狀況 A｜來源數已增加，但搜尋框反灰無法再輸入</h3>
-      <p>
-        當舊的搜尋結果卡片還停留在「來源」上方時，搜尋欄會暫時鎖定反灰。只要把那張殘留卡片刪掉，搜尋欄就會立刻恢復正常（<strong>不用擔心，已經按過「匯入」進入下方清單的來源不會消失</strong>）。
-      </p>
+      <!-- SUB-BOOKMARK 2-2: 任務二 -->
+      <div class="sub-panel" id="task-2" data-sub-panel="task2">
+        <section class="card">
+          <div class="card-header">
+            <span class="step-badge">步驟二 ｜ 任務二</span>
+            <h2 class="section-title">硬體設計與自動重置</h2>
+          </div>
 
-      <table class="action-table">
-        <thead>
-          <tr>
-            <th style="width: 72px;">順序</th>
-            <th style="width: 34%;">按哪裡</th>
-            <th>做什麼 ／ 注意事項</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><span class="num-dot">15</span></td>
-            <td>殘留結果卡片右下角「<code>刪除</code>」</td>
-            <td>點選刪除該張待匯入的搜尋結果預覽卡。</td>
-          </tr>
-          <tr>
-            <td><span class="num-dot">16</span></td>
-            <td>彈出確認視窗的「<code>確認</code>」</td>
-            <td>系統詢問「是否直接刪除，不匯入筆記本？」，點「<code>確認</code>」即可解鎖搜尋欄。</td>
-          </tr>
-        </tbody>
-      </table>
+          <h3 class="sub-heading">1. 電源與時脈</h3>
+          <div class="ws-q-list">
+            <div class="ws-q">
+              <div class="ws-q-title">
+                (1) CH340C 的時脈設計特色：
+                <input class="ws-inline-input" style="min-width: 260px;" type="text" data-draft="t2_1_1" placeholder="查 CH340DS1 手冊" />
+              </div>
+            </div>
+            <div class="ws-q">
+              <div class="ws-q-title">
+                (2) ATmega328P 需接
+                <input class="ws-inline-input sm" type="text" data-draft="t2_1_2a" placeholder="頻率" /> MHz 晶體振盪，接在 Pin
+                <input class="ws-inline-input sm" type="text" data-draft="t2_1_2b" placeholder="腳位" /> 與 Pin
+                <input class="ws-inline-input sm" type="text" data-draft="t2_1_2c" placeholder="腳位" />，且兩腳需接
+                <input class="ws-inline-input sm" type="text" data-draft="t2_1_2d" placeholder="電容" /> pF 至地。
+              </div>
+            </div>
+            <div class="ws-q">
+              <div class="ws-q-title">
+                (3) CH340C 以 3.3V 作為系統電源時：VCC 接
+                <input class="ws-inline-input sm" type="text" data-draft="t2_1_3a" placeholder="接法" />，V3 接
+                <input class="ws-inline-input sm" type="text" data-draft="t2_1_3b" placeholder="接法" />。
+              </div>
+            </div>
+            <div class="ws-q">
+              <div class="ws-q-title">
+                (4) CH340C 以 5V 作為系統電源時：VCC 接
+                <input class="ws-inline-input sm" type="text" data-draft="t2_1_4a" placeholder="接法" />，V3 接
+                <input class="ws-inline-input" type="text" data-draft="t2_1_4b" placeholder="接法" />。
+              </div>
+            </div>
+            <div class="ws-q">
+              <div class="ws-q-title">(5) ATmega328P 的 VCC 與 AVCC 有什麼區別？</div>
+              <textarea class="ws-textarea" data-draft="t2_1_5" placeholder="從供電對象說明差異..."></textarea>
+            </div>
+            <div class="ws-q">
+              <div class="ws-q-title">(6) 去耦電容有哪些功能？</div>
+              <textarea class="ws-textarea" data-draft="t2_1_6" placeholder="記錄去耦電容在電源端的作用..."></textarea>
+            </div>
+          </div>
 
-      <figure class="shot">
-        <img class="zoomable" src="12-clear-card-delete.png" alt="點擊殘留結果卡右下角刪除步驟 15 截圖" loading="lazy" />
-        <figcaption>圖 12｜搜尋框反灰時，點擊殘留卡片右下角的「刪除」（編號 15）<span class="zoom-hint">點擊放大</span></figcaption>
-      </figure>
+          <h3 class="sub-heading">2. 上傳程式，為什麼不用按 Reset？</h3>
+          <div class="ws-q-list">
+            <div class="ws-q">
+              <div class="ws-q-title">
+                (1) 查 <code>DTR#</code>：平常是
+                <input class="ws-inline-input sm" type="text" data-draft="t2_2_1a" placeholder="高／低" />
+                準位；開啟序列埠、開始上傳時變成
+                <input class="ws-inline-input sm" type="text" data-draft="t2_2_1b" placeholder="高／低" />
+                準位。「DTR#」名稱中的「<code>#</code>」代表什麼意思？
+                <input class="ws-inline-input" type="text" data-draft="t2_2_1c" placeholder="填符號意義" />
+              </div>
+            </div>
+            <div class="ws-q">
+              <div class="ws-q-title">
+                (2) 查 <code>RESET</code>：
+                <input class="ws-inline-input sm" type="text" data-draft="t2_2_2a" placeholder="高／低" />
+                準位會重置；門檻電壓
+                <input class="ws-inline-input sm" type="text" data-draft="t2_2_2b" placeholder="下限" />～<input class="ws-inline-input sm" type="text" data-draft="t2_2_2c" placeholder="上限" /> × VCC；至少持續
+                <input class="ws-inline-input sm" type="text" data-draft="t2_2_2d" placeholder="時間" /> µs。
+              </div>
+            </div>
+            <div class="ws-q">
+              <div class="ws-q-title">(3) 想一想：如果把 DTR# 直接接到 RESET（不串聯電容），晶片會怎樣？</div>
+              <textarea class="ws-textarea" data-draft="t2_2_3" placeholder="想一想上傳期間 DTR# 一直保持該準位會發生什麼事..."></textarea>
+            </div>
+            <div class="ws-q">
+              <div class="ws-q-title">
+                (4) 設計：要讓 RESET 只「低一下」就回到高準位 — DTR# 與 RESET 之間串聯 <code>0.1µF</code> 電容；RESET 另接 <code>10kΩ</code> 電阻到 <code>5V</code>，它的作用是：
+              </div>
+              <textarea class="ws-textarea" data-draft="t2_2_4" placeholder="說明隔直／交流耦合＋上拉充電的作用..."></textarea>
+            </div>
+            <div class="ws-q">
+              <div class="ws-q-title">(5) 畫波形：在紙本學習單座標上畫出 DTR# 與 RESET 隨時間 <em>t</em> 的電壓變化。（下方為空白座標參考框）</div>
+              <div class="wave-blank-box">
+                <svg viewBox="0 0 640 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DTR# 與 RESET 空白波形座標對照框">
+                  <rect x="0" y="0" width="640" height="210" fill="#fcfffe" rx="10" />
+                  <!-- 垂直輔助線：開始上傳時間點 -->
+                  <line x1="210" y1="16" x2="210" y2="192" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 5" />
+                  <text x="210" y="13" text-anchor="middle" font-size="12" font-weight="700" fill="#1e6fb3">開始上傳程式瞬間</text>
+                  <!-- 上列座標：DTR# -->
+                  <text x="16" y="42" font-size="14" font-weight="800" fill="#1e3338">DTR#</text>
+                  <text x="58" y="34" font-size="11" fill="#587279">5V</text>
+                  <text x="58" y="88" font-size="11" fill="#587279">0V</text>
+                  <line x1="80" y1="26" x2="80" y2="94" stroke="#64748b" stroke-width="1.8" />
+                  <line x1="80" y1="90" x2="615" y2="90" stroke="#64748b" stroke-width="1.8" />
+                  <text x="622" y="94" font-size="12" font-style="italic" fill="#587279">t</text>
+                  <!-- 下列座標：RESET -->
+                  <text x="16" y="136" font-size="14" font-weight="800" fill="#1e3338">RESET</text>
+                  <text x="58" y="128" font-size="11" fill="#587279">5V</text>
+                  <text x="58" y="182" font-size="11" fill="#587279">0V</text>
+                  <line x1="80" y1="120" x2="80" y2="188" stroke="#64748b" stroke-width="1.8" />
+                  <line x1="80" y1="184" x2="615" y2="184" stroke="#64748b" stroke-width="1.8" />
+                  <text x="622" y="188" font-size="12" font-style="italic" fill="#587279">t</text>
+                  <text x="412" y="156" text-anchor="middle" font-size="13" fill="#94a3b8">（請在紙本學習單座標自行推繪波形）</text>
+                </svg>
+              </div>
+            </div>
+          </div>
 
-      <figure class="shot">
-        <img class="zoomable" src="13-clear-card-confirm.png" alt="確認刪除殘留搜尋卡片解鎖搜尋框步驟 16 截圖" loading="lazy" />
-        <figcaption>圖 13｜在確認視窗點擊「確認」（編號 16），下方已匯入的來源會保留不動<span class="zoom-hint">點擊放大</span></figcaption>
-      </figure>
+          <h3 class="sub-heading">3. 哪些 CH340 型號能控制 Arduino 自動重置？</h3>
+          <div class="callout sky">條件：<strong>內建振盪</strong>，且<strong>有 <code>DTR#</code> 腳位</strong>（請查 CH340DS1 手冊型號比較表確認）</div>
+          <div class="ws-q-list">
+            <div class="ws-q">
+              <div class="ws-q-title">
+                (1) 符合的型號：
+                <input class="ws-inline-input" style="min-width: 240px;" type="text" data-draft="t2_3_1" placeholder="列出符合條件的 CH340 型號" />
+              </div>
+            </div>
+            <div class="ws-q">
+              <div class="ws-q-title">(2) 本課選 CH340C 的原因：</div>
+              <textarea class="ws-textarea" data-draft="t2_3_2" placeholder="比較常見易買／封裝／腳位需求等原因..."></textarea>
+            </div>
+          </div>
 
-      <h3 class="sub-heading">狀況 B｜左側來源清單出現幾個「紅底＋驚嘆號」的網頁</h3>
-      <p>
-        匯入完畢後，可能會看到 2～3 個部落格或技術網頁顯示紅底與驚嘆號（例如部分擋爬蟲的外部網站）。這代表該網站拒絕讀取，<strong>不是你操作失敗</strong>！只要清單中的 <code>CH340DS1.PDF</code>、Microchip <code>ATmega328P</code> 手冊與其他十多個打勾來源都在，就可以直接忽略紅底項目，開始在中間對話框向助教提問。
-      </p>
+          <div class="copy-block">
+            <div class="copy-block-head">
+              <span class="copy-label">任務二提問參考模板（查詢電源、時脈、DTR# 與 RESET 規格時可用）</span>
+              <button class="copy-btn" data-copy="【情境】我正在繪製 CH340C（SOP-16）搭配 ATmega328P（DIP-28）的 Arduino 最小系統電路圖。
+【角色】請扮演嚴謹的硬體學習助教，只依據我上傳的兩份官方資料手冊與參考文獻回答。
+【目標】請查證並說明：（填入你要查的項目，例如：CH340C 在 5V 與 3.3V 供電模式下的 VCC 與 V3 腳位接法 / 或 ATmega328P RESET 重置條件與門檻電壓）。
+【產出】請逐項標註手冊章節編號，若涉及數值（電容、電阻、電壓門檻、時間）請附單位與原文條件；來源沒寫的內容請直接說明。">一鍵複製</button>
+            </div>
+            <p class="copy-text">【情境】我正在繪製 CH340C（SOP-16）搭配 ATmega328P（DIP-28）的 Arduino 最小系統電路圖。
+【角色】請扮演嚴謹的硬體學習助教，只依據我上傳的兩份官方資料手冊與參考文獻回答。
+【目標】請查證並說明：（填入你要查的項目，例如：CH340C 在 5V 與 3.3V 供電模式下的 VCC 與 V3 腳位接法 / 或 ATmega328P RESET 重置條件與門檻電壓）。
+【產出】請逐項標註手冊章節編號，若涉及數值（電容、電阻、電壓門檻、時間）請附單位與原文條件；來源沒寫的內容請直接說明。</p>
+          </div>
 
-      <figure class="shot panel-left">
-        <img class="zoomable" src="14-failed-sources-ignore.png" alt="左側來源清單紅底失敗項目可忽略之對照截圖" loading="lazy" />
-        <figcaption>圖 14｜橘色虛線框內的紅底網站可忽略，其餘打勾來源皆可正常引用<span class="zoom-hint">點擊放大</span></figcaption>
-      </figure>
-    </section>
-
-    <!-- CHECKLIST -->
-    <section class="card" id="sec-check">
-      <div class="card-header">
-        <span class="step-badge">完成檢核</span>
-        <h2 class="section-title">進入任務前自我確認（共 7 項）</h2>
+          <div class="pager-row">
+            <button class="pager-btn secondary" data-jump-sub="task1" type="button">← 上一個：任務一｜通訊路徑與 UART</button>
+            <button class="pager-btn" data-jump-sub="task3" type="button">下一個任務：任務三｜接腳對照表 →</button>
+          </div>
+        </section>
       </div>
-      <p>完成以下所有項目後，代表你的專屬數位學習助教已經準備就緒，可以繼續作答學習單「步驟二｜鎖定目標提問」了！勾選進度會自動記在目前這台電腦的瀏覽器中。</p>
 
-      <div class="check-status-bar">
-        <span class="progress-pill" id="checkSummary">已完成 0 / 7 項</span>
-        <button class="reset-btn" id="resetChecklist" type="button">全部重設</button>
+      <!-- SUB-BOOKMARK 2-3: 任務三 -->
+      <div class="sub-panel" id="task-3" data-sub-panel="task3">
+        <section class="card">
+          <div class="card-header">
+            <span class="step-badge">步驟二 ｜ 任務三</span>
+            <h2 class="section-title">接腳對照表與交叉連接思考題</h2>
+          </div>
+          <p>
+            <code>CH340C（SOP-16）</code>請對照 CH340 手冊；<code>ATmega328P（DIP-28）</code>請對照手冊中標示「<code>28 SPDIP</code>」的腳位圖。斜線格表示該側無須連接。
+          </p>
+
+          <div class="table-wrap">
+            <table class="action-table pin-table">
+              <thead>
+                <tr>
+                  <th>序</th>
+                  <th>訊號用途</th>
+                  <th>USB</th>
+                  <th>CH340C（SOP-16）</th>
+                  <th>ATmega328P（DIP-28）</th>
+                  <th>注意事項</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td>USB 電源</td>
+                  <td>VBUS</td>
+                  <td>Pin <input class="ws-inline-input sm" type="text" data-draft="p1_c" placeholder="?" /> VCC</td>
+                  <td>Pin <input class="ws-inline-input sm" type="text" data-draft="p1_a1" placeholder="?" />、<input class="ws-inline-input sm" type="text" data-draft="p1_a2" placeholder="?" /> VCC／AVCC</td>
+                  <td>各加 0.1µF 去耦</td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td>USB 資料 +</td>
+                  <td>D+</td>
+                  <td>Pin <input class="ws-inline-input sm" type="text" data-draft="p2_c1" placeholder="?" /> <input class="ws-inline-input sm" type="text" data-draft="p2_c2" placeholder="腳名" /></td>
+                  <td class="na-cell">—</td>
+                  <td>差動訊號線</td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td>USB 資料 −</td>
+                  <td>D−</td>
+                  <td>Pin <input class="ws-inline-input sm" type="text" data-draft="p3_c1" placeholder="?" /> <input class="ws-inline-input sm" type="text" data-draft="p3_c2" placeholder="腳名" /></td>
+                  <td class="na-cell">—</td>
+                  <td>差動訊號線</td>
+                </tr>
+                <tr>
+                  <td>4</td>
+                  <td>電腦 → MCU</td>
+                  <td class="na-cell">—</td>
+                  <td>Pin <input class="ws-inline-input sm" type="text" data-draft="p4_c1" placeholder="?" /> TXD<br />方向：<input class="ws-inline-input sm" type="text" data-draft="p4_c2" placeholder="送／收" /></td>
+                  <td>Pin <input class="ws-inline-input sm" type="text" data-draft="p4_a1" placeholder="?" /> PD0／<input class="ws-inline-input sm" type="text" data-draft="p4_a2" placeholder="功能" /><br />方向：<input class="ws-inline-input sm" type="text" data-draft="p4_a3" placeholder="送／收" /></td>
+                  <td>要交叉</td>
+                </tr>
+                <tr>
+                  <td>5</td>
+                  <td>MCU → 電腦</td>
+                  <td class="na-cell">—</td>
+                  <td>Pin <input class="ws-inline-input sm" type="text" data-draft="p5_c1" placeholder="?" /> RXD<br />方向：<input class="ws-inline-input sm" type="text" data-draft="p5_c2" placeholder="送／收" /></td>
+                  <td>Pin <input class="ws-inline-input sm" type="text" data-draft="p5_a1" placeholder="?" /> PD1／<input class="ws-inline-input sm" type="text" data-draft="p5_a2" placeholder="功能" /><br />方向：<input class="ws-inline-input sm" type="text" data-draft="p5_a3" placeholder="送／收" /></td>
+                  <td>要交叉</td>
+                </tr>
+                <tr>
+                  <td>6</td>
+                  <td>自動重置</td>
+                  <td class="na-cell">—</td>
+                  <td>Pin <input class="ws-inline-input sm" type="text" data-draft="p6_c" placeholder="?" /> DTR#</td>
+                  <td>Pin <input class="ws-inline-input sm" type="text" data-draft="p6_a1" placeholder="?" /> PC6／<input class="ws-inline-input sm" type="text" data-draft="p6_a2" placeholder="功能" /></td>
+                  <td>串聯 0.1µF 電容<br />10kΩ 上拉 5V</td>
+                </tr>
+                <tr>
+                  <td>7</td>
+                  <td>內部穩壓</td>
+                  <td class="na-cell">—</td>
+                  <td>Pin <input class="ws-inline-input sm" type="text" data-draft="p7_c" placeholder="?" /> V3</td>
+                  <td class="na-cell">—</td>
+                  <td>5V 模式接法：<br /><input class="ws-inline-input" style="min-width: 120px;" type="text" data-draft="p7_note" placeholder="填入接法" /></td>
+                </tr>
+                <tr>
+                  <td>8</td>
+                  <td>共地</td>
+                  <td>GND</td>
+                  <td>Pin <input class="ws-inline-input sm" type="text" data-draft="p8_c" placeholder="?" /> GND</td>
+                  <td>Pin <input class="ws-inline-input sm" type="text" data-draft="p8_a1" placeholder="?" />、<input class="ws-inline-input sm" type="text" data-draft="p8_a2" placeholder="?" /> GND</td>
+                  <td>全部共地</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="copy-block">
+            <div class="copy-block-head">
+              <span class="copy-label">任務三腳位查證提示詞（查詢 ATmega328P 28 SPDIP 腳位對應）</span>
+              <button class="copy-btn" data-copy="【情境】我正在查詢 ATmega328P（28 SPDIP / DIP-28 封裝）的硬體腳位，準備與 CH340C（SOP-16）連接。
+【角色】請扮演嚴謹的硬體學習助教，只依據我上傳的官方資料手冊回答。
+【目標】請列出 ATmega328P（28 SPDIP 封裝）中 VCC、AVCC、GND、PD0（RXD）、PD1（TXD）、PC6（RESET）、XTAL1、XTAL2 的腳位編號與功能說明。
+【產出】請以表格條列腳位編號、腳位名稱與訊號方向（輸入／輸出／電源），並標註手冊章節編號；手冊沒寫的內容不要推測。">一鍵複製</button>
+            </div>
+            <p class="copy-text">【情境】我正在查詢 ATmega328P（28 SPDIP / DIP-28 封裝）的硬體腳位，準備與 CH340C（SOP-16）連接。
+【角色】請扮演嚴謹的硬體學習助教，只依據我上傳的官方資料手冊回答。
+【目標】請列出 ATmega328P（28 SPDIP 封裝）中 VCC、AVCC、GND、PD0（RXD）、PD1（TXD）、PC6（RESET）、XTAL1、XTAL2 的腳位編號與功能說明。
+【產出】請以表格條列腳位編號、腳位名稱與訊號方向（輸入／輸出／電源），並標註手冊章節編號；手冊沒寫的內容不要推測。</p>
+          </div>
+
+          <div class="callout warn">
+            <strong>★ 必答思考題</strong><br />
+            比較表中第 4、5 列兩顆晶片的腳號，寫下你的發現。這算 UART 交叉連接嗎？請用「<strong>腳位功能（送／收方向）</strong>」說明。
+          </div>
+          <textarea class="ws-textarea" style="min-height: 96px;" data-draft="t3_think" placeholder="先比對第 4、5 列兩顆晶片的腳號數字，再檢查各自是發送端還是接收端..."></textarea>
+
+          <div class="pager-row">
+            <button class="pager-btn secondary" data-jump-sub="task2" type="button">← 上一個：任務二｜硬體設計與自動重置</button>
+            <button class="pager-btn" data-jump-sub="task4" type="button">下一個任務：任務四｜隱藏任務 →</button>
+          </div>
+        </section>
       </div>
 
-      <div class="checklist" id="labChecklist">
-        <label class="check-item">
-          <input type="checkbox" data-check-id="c1" />
-          <span><strong>下載 CH340C 手冊：</strong>已從 WCH 官網下載 <code>CH340DS1.PDF</code>。</span>
-        </label>
-        <label class="check-item">
-          <input type="checkbox" data-check-id="c2" />
-          <span><strong>下載 ATmega328P 手冊：</strong>已從 Microchip 官網取得標準版（非 Automotive）Data Sheet。</span>
-        </label>
-        <label class="check-item">
-          <input type="checkbox" data-check-id="c3" />
-          <span><strong>建立並命名筆記本：</strong>已在 Gemini Notebook 新建並命名為「<code>Arduino 最小系統及通訊助教</code>」。</span>
-        </label>
-        <label class="check-item">
-          <input type="checkbox" data-check-id="c4" />
-          <span><strong>匯入兩份原廠手冊：</strong>左側來源欄已有 CH340C 與 ATmega328P 兩份官方 PDF（或官方 PDF 網址）。</span>
-        </label>
-        <label class="check-item">
-          <input type="checkbox" data-check-id="c5" />
-          <span><strong>第一次 Fast Research 完成：</strong>已搜尋「<code>Arduino 最小系統 ATmega328P 的 DTR 自動重置電容與 16MHz 晶振負載電容</code>」並匯入結果。</span>
-        </label>
-        <label class="check-item">
-          <input type="checkbox" data-check-id="c6" />
-          <span><strong>第二次 Fast Research 完成：</strong>已搜尋「<code>USB 差動訊號 UART 通訊原理</code>」並成功匯入（若卡住已用 <code>F5</code> 或「刪除」舊卡排除）。</span>
-        </label>
-        <label class="check-item">
-          <input type="checkbox" data-check-id="c7" />
-          <span><strong>確認可用來源就緒：</strong>兩份官方手冊與主要維基／技術文件皆已打勾（紅底少數失敗網頁已確認可忽略）。</span>
-        </label>
+      <!-- SUB-BOOKMARK 2-4: 任務四 -->
+      <div class="sub-panel" id="task-4" data-sub-panel="task4">
+        <section class="card">
+          <div class="card-header">
+            <span class="step-badge danger">步驟二 ｜ 任務四</span>
+            <h2 class="section-title">隱藏任務（不可使用 AI）</h2>
+          </div>
+
+          <div class="callout danger">
+            <strong>現場挑戰規則：</strong> 題目等老師現場公布。請<strong>關閉 Gemini Notebook 與所有 AI 工具</strong>，用自己剛才學到的觀念獨立推算！
+          </div>
+
+          <h3 class="sub-heading">獨立推算前可檢查的三個自學觀念</h3>
+          <div class="mini-card">
+            <p>1. <strong>任務二找到的 RESET 門檻條件</strong>：記清楚是低準位還是高準位觸發、門檻比例與 VCC 的關係。</p>
+            <p>2. <strong>串聯電容＋上拉電阻的瞬間充放電變化</strong>：複習 RC 電路充電時電壓如何從低點慢慢回升到目標準位。</p>
+            <p>3. <strong>寫出完整推算過程</strong>：在學習單上清楚寫出代入的條件與單位，讓同學和老師看得懂你的推理思路。</p>
+          </div>
+
+          <div class="ws-q" style="margin-top: 14px;">
+            <div class="ws-q-title">獨立推算草稿區（不提供 AI 協助）：</div>
+            <textarea class="ws-textarea" style="min-height: 110px;" data-draft="t4_calc" placeholder="等老師現場公布題目後，在此或紙本學習單上列式推算..."></textarea>
+          </div>
+
+          <div class="pager-row">
+            <button class="pager-btn secondary" data-jump-sub="task3" type="button">← 上一個：任務三｜接腳對照表</button>
+            <button class="pager-btn" data-jump-tab="step1" type="button">回到步驟一檢視流程圖解</button>
+          </div>
+        </section>
       </div>
-    </section>
+    </div>
 
     <footer>
       <p>
-        資料來源與實機操作畫面依據：WCH 沁恒微電子官方下載頁（CH340DS1）、Microchip 官方技術文件（ATmega328P）、Google Gemini Notebook 操作介面實測紀錄。
+        資料來源與實機操作畫面依據：WCH 沁恒微電子資料手冊（CH340DS1）、Microchip 技術文件（ATmega328P）、Google Gemini Notebook 操作介面實測紀錄，以及課程自學學習單第二版。
       </p>
     </footer>
   </main>
@@ -1139,29 +2008,152 @@
   </div>
 
   <script>
-    // 閱讀進度條 & 導覽高亮
-    const progressBar = document.getElementById('readProgress');
-    const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
-    const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    // 書籤切割切換控制 (第一層：暖身 / 步驟一 / 步驟二；第二層：任務一～四)
+    const tabButtons = Array.from(document.querySelectorAll('[data-tab-btn]'));
+    const tabPanels = Array.from(document.querySelectorAll('[data-tab-panel]'));
+    const subButtons = Array.from(document.querySelectorAll('[data-sub-btn]'));
+    const subPanels = Array.from(document.querySelectorAll('[data-sub-panel]'));
+    const toggleShowAllBtn = document.getElementById('toggleShowAll');
+    const toggleStep2AllBtn = document.getElementById('toggleStep2All');
 
-    function onScroll() {
+    let currentTab = 'step1';
+    let currentSub = 'task1';
+
+    function setTab(tabName, scrollToEl) {
+      currentTab = tabName;
+      document.body.classList.remove('show-all');
+      toggleShowAllBtn.classList.remove('active');
+      toggleShowAllBtn.textContent = '全部展開';
+
+      tabButtons.forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-tab-btn') === tabName);
+      });
+      tabPanels.forEach(panel => {
+        panel.classList.toggle('active', panel.getAttribute('data-tab-panel') === tabName);
+      });
+
+      if (scrollToEl) {
+        requestAnimationFrame(() => scrollToEl.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      updateProgress();
+    }
+
+    function setSubTab(subName, scrollToEl) {
+      currentSub = subName;
+      document.body.classList.remove('step2-all');
+      if (toggleStep2AllBtn) {
+        toggleStep2AllBtn.classList.remove('active');
+        toggleStep2AllBtn.textContent = '同時顯示 4 項任務';
+      }
+      if (currentTab !== 'step2') setTab('step2');
+
+      subButtons.forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-sub-btn') === subName);
+      });
+      subPanels.forEach(panel => {
+        panel.classList.toggle('active', panel.getAttribute('data-sub-panel') === subName);
+      });
+
+      if (scrollToEl) {
+        requestAnimationFrame(() => scrollToEl.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+      } else {
+        const subBar = document.querySelector('.sub-bookmark-bar');
+        const targetY = subBar ? Math.max(0, subBar.getBoundingClientRect().top + window.scrollY - 72) : 0;
+        window.scrollTo({ top: targetY, behavior: 'smooth' });
+      }
+      updateProgress();
+    }
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab-btn');
+        setTab(target);
+        history.replaceState(null, '', '#' + target);
+      });
+    });
+
+    subButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const sub = btn.getAttribute('data-sub-btn');
+        setSubTab(sub);
+        history.replaceState(null, '', '#' + sub.replace('task', 'task-'));
+      });
+    });
+
+    document.querySelectorAll('[data-jump-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-jump-tab');
+        setTab(target);
+        history.replaceState(null, '', '#' + target);
+      });
+    });
+
+    document.querySelectorAll('[data-jump-sub]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const sub = btn.getAttribute('data-jump-sub');
+        setSubTab(sub);
+        history.replaceState(null, '', '#' + sub.replace('task', 'task-'));
+      });
+    });
+
+    // 步驟一內部錨點連結自動切到步驟一書籤
+    document.querySelectorAll('.step1-subbar a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        setTab('step1', el);
+        history.replaceState(null, '', '#' + id);
+      });
+    });
+
+    // 全部展開模式
+    toggleShowAllBtn.addEventListener('click', () => {
+      const willShowAll = !document.body.classList.contains('show-all');
+      document.body.classList.toggle('show-all', willShowAll);
+      toggleShowAllBtn.classList.toggle('active', willShowAll);
+      toggleShowAllBtn.textContent = willShowAll ? '切回書籤分頁' : '全部展開';
+      updateProgress();
+    });
+
+    // 步驟二同時顯示 4 項任務
+    toggleStep2AllBtn.addEventListener('click', () => {
+      const willShowStep2All = !document.body.classList.contains('step2-all');
+      document.body.classList.toggle('step2-all', willShowStep2All);
+      toggleStep2AllBtn.classList.toggle('active', willShowStep2All);
+      toggleStep2AllBtn.textContent = willShowStep2All ? '切回單一任務' : '同時顯示 4 項任務';
+      updateProgress();
+    });
+
+    // 依網址 hash 自動跳轉對應書籤
+    function routeFromHash() {
+      const h = (location.hash || '').replace('#', '');
+      if (!h) return;
+      if (h === 'warmup' || h === 'ai-prompt-skill') {
+        setTab('warmup', document.getElementById(h));
+      } else if (h === 'step1' || /^sec-/.test(h)) {
+        setTab('step1', document.getElementById(h));
+      } else if (h === 'step2') {
+        setTab('step2');
+      } else if (/^task-?([1-4])$/.test(h)) {
+        const num = h.match(/^task-?([1-4])$/)[1];
+        setSubTab('task' + num, document.getElementById('task-' + num));
+      }
+    }
+    window.addEventListener('hashchange', routeFromHash);
+    routeFromHash();
+
+    // 閱讀進度條
+    const progressBar = document.getElementById('readProgress');
+    function updateProgress() {
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
       progressBar.style.width = pct + '%';
-
-      let currentId = sections[0]?.id || '';
-      const offset = 110;
-      for (const sec of sections) {
-        if (sec.getBoundingClientRect().top <= offset) {
-          currentId = sec.id;
-        }
-      }
-      navLinks.forEach(a => {
-        a.classList.toggle('active', a.getAttribute('href') === '#' + currentId);
-      });
     }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
 
     // 一鍵複製按鈕
     document.querySelectorAll('.copy-btn').forEach(btn => {
@@ -1219,7 +2211,7 @@
       if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
     });
 
-    // 互動式檢核清單 (localStorage)
+    // 步驟一互動式檢核清單 (localStorage)
     const STORAGE_KEY = 'ch340_step1_checklist_v1';
     const checkInputs = Array.from(document.querySelectorAll('#labChecklist input[type="checkbox"]'));
     const checkSummary = document.getElementById('checkSummary');
@@ -1266,6 +2258,45 @@
       saveChecklist();
     });
     loadChecklist();
+
+    // 學習單草稿輸入暫存 (localStorage)
+    const DRAFT_KEY = 'ch340_worksheet_drafts_v1';
+    const draftEls = Array.from(document.querySelectorAll('[data-draft]'));
+
+    function loadDrafts() {
+      let saved = {};
+      try {
+        saved = JSON.parse(localStorage.getItem(DRAFT_KEY) || '{}');
+      } catch {
+        saved = {};
+      }
+      draftEls.forEach(el => {
+        const key = el.getAttribute('data-draft');
+        if (typeof saved[key] === 'string') el.value = saved[key];
+      });
+    }
+
+    function saveDrafts() {
+      const state = {};
+      draftEls.forEach(el => {
+        if (el.value) state[el.getAttribute('data-draft')] = el.value;
+      });
+      try {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(state));
+      } catch {}
+    }
+
+    draftEls.forEach(el => el.addEventListener('input', saveDrafts));
+    loadDrafts();
+
+    function clearDraftScope(containerSelector) {
+      document.querySelectorAll(containerSelector + ' [data-draft]').forEach(el => {
+        el.value = '';
+      });
+      saveDrafts();
+    }
+    document.getElementById('clearDraftsWarmup')?.addEventListener('click', () => clearDraftScope('#tab-warmup'));
+    document.getElementById('clearDraftsStep2')?.addEventListener('click', () => clearDraftScope('#tab-step2'));
   </script>
 </body>
 </html>
