@@ -703,32 +703,25 @@
         <h2 class="section-title">下載兩份官方資料手冊（PDF）</h2>
       </div>
       <p>
-        Arduino 開發板背後的核心微控制器其實是 <strong>ATmega328P</strong>，而電腦 USB 與它溝通的翻譯官晶片是 <strong>CH340C</strong>。為了讓助教回答精準，優先從兩家晶片原廠官網下載最新版 Datasheet PDF。
+        Arduino 開發板背後的核心微控制器其實是 <strong>ATmega328P</strong>，而電腦 USB 與它溝通的翻譯官晶片是 <strong>CH340C</strong>。為了養成自己查找原廠規格書的能力，請自行開啟 <a class="ext-link" href="https://www.google.com/" target="_blank" rel="noopener">Google 搜尋 ↗</a>，透過<strong>晶片製造商公司名稱與型號</strong>找到兩家原廠官網後，再下載最新版 Datasheet PDF。
       </p>
 
       <div class="two-col">
         <div class="mini-card">
-          <h4>① CH340C 官方手冊（WCH 沁恒）</h4>
-          <p>檔案名稱：<code>CH340DS1.PDF</code></p>
-          <p>
-            <a class="ext-link" href="https://www.wch-ic.com/downloads/CH340DS1_PDF.html" target="_blank" rel="noopener">開啟 WCH 官方下載頁 ↗</a>
-          </p>
+          <h4>① CH340C 官方手冊</h4>
+          <p>製造商公司名稱：<code>WCH 沁恒微電子</code>（英文名：<code>WinChipHead</code>）</p>
+          <p>建議搜尋做法：點開 <a class="ext-link" href="https://www.google.com/" target="_blank" rel="noopener">Google 搜尋 ↗</a>，先搜尋公司名稱（如「<code>WCH 沁恒</code>」或「<code>WCH CH340</code>」），認明原廠官網後，在站內找到 <code>CH340DS1.PDF</code> 下載頁面。</p>
         </div>
         <div class="mini-card">
-          <h4>② ATmega328P 官方手冊（Microchip）</h4>
-          <p>列別名稱：<code>ATmega48A/PA/88A/PA/168A/PA/328/P Data Sheet</code></p>
-          <p>
-            <a class="ext-link" href="https://www.microchip.com/en-us/product/atmega328p" target="_blank" rel="noopener">開啟 Microchip 產品頁 ↗</a>
-          </p>
+          <h4>② ATmega328P 官方手冊</h4>
+          <p>製造商公司名稱：<code>Microchip Technology</code></p>
+          <p>建議搜尋做法：點開 <a class="ext-link" href="https://www.google.com/" target="_blank" rel="noopener">Google 搜尋 ↗</a>，搜尋公司名稱與晶片型號（如「<code>Microchip ATmega328P</code>」），進入官方產品頁後切換至「<code>Documentation</code>」分頁。</p>
         </div>
       </div>
 
-      <div class="copy-block">
-        <div class="copy-block-head">
-          <span class="copy-label">CH340C 官網網址</span>
-          <button class="copy-btn" data-copy="https://www.wch-ic.com/downloads/CH340DS1_PDF.html">一鍵複製</button>
-        </div>
-        <p class="copy-text">https://www.wch-ic.com/downloads/CH340DS1_PDF.html</p>
+      <div class="callout sky">
+        <strong>如何確認自己找到的是原廠官網？</strong><br />
+        從搜尋結果點入前，先看網址是否為該半導體公司的官方網域（而非第三方部落格、論壇或廣告代下載站），並核對文件說明裡的適用範圍是否明確包含 <code>CH340C</code> 或 <code>ATmega328P</code>。
       </div>
 
       <table class="action-table">
@@ -742,27 +735,19 @@
         <tbody>
           <tr>
             <td><span class="num-dot">1</span></td>
-            <td>網頁中段的 <code>Download</code> 按鈕</td>
-            <td>點擊後直接下載 <code>CH340DS1.PDF</code> 至電腦（檔名若無中文最理想）。</td>
+            <td>進到 WCH 官方手冊頁後，點網頁中段 <code>Download</code></td>
+            <td>確認頁面適用範圍列有 <code>CH340C</code>，點擊後下載 <code>CH340DS1.PDF</code> 至電腦（檔名建議保留英文，不含中文）。</td>
           </tr>
         </tbody>
       </table>
 
       <figure class="shot">
         <img class="zoomable" src="01-wch-download.png" alt="WCH 官網下載 CH340DS1.PDF 步驟 1 截圖" loading="lazy" />
-        <figcaption>圖 1｜WCH 官網：點擊頁面中段的「Download」按鈕（編號 1）<span class="zoom-hint">點擊放大</span></figcaption>
+        <figcaption>圖 1｜找到原廠下載頁後，點擊頁面中段的「Download」按鈕（編號 1）<span class="zoom-hint">點擊放大</span></figcaption>
       </figure>
 
-      <div class="copy-block">
-        <div class="copy-block-head">
-          <span class="copy-label">ATmega328P 官網網址</span>
-          <button class="copy-btn" data-copy="https://www.microchip.com/en-us/product/atmega328p">一鍵複製</button>
-        </div>
-        <p class="copy-text">https://www.microchip.com/en-us/product/atmega328p</p>
-      </div>
-
       <div class="callout warn">
-        <strong>別選錯版本！</strong> Microchip 頁面第一列是 <code>ATmega328P Automotive</code>（車規版本），請跳過它，往下選第二列一般標準版 <code>ATmega48A/PA/88A/PA/168A/PA/328/P Data Sheet</code>。
+        <strong>別選錯版本！</strong> 在 Microchip 產品頁的 Documentation 表格中，第一列是 <code>ATmega328P Automotive</code>（車規版本），請跳過它，往下選第二列一般標準版 <code>ATmega48A/PA/88A/PA/168A/PA/328/P Data Sheet</code>。
       </div>
 
       <table class="action-table">
@@ -789,11 +774,11 @@
 
       <figure class="shot">
         <img class="zoomable" src="02-microchip-download.png" alt="Microchip 官網下載 ATmega328P 手冊步驟 2 截圖" loading="lazy" />
-        <figcaption>圖 2｜Microchip 官網：避開橘框 Automotive，點擊第二列「Download」（編號 2）<span class="zoom-hint">點擊放大</span></figcaption>
+        <figcaption>圖 2｜進入產品文件列表後，避開橘框 Automotive，點擊第二列「Download」（編號 2）<span class="zoom-hint">點擊放大</span></figcaption>
       </figure>
 
       <div class="callout sky">
-        <strong>備用方案（僅在官網連不上時使用）：</strong> 可到 <a class="ext-link" href="https://www.alldatasheet.com/" target="_blank" rel="noopener">AllDatasheet ↗</a> 搜尋 <code>CH340C</code> 與 <code>ATmega328P</code>，但需輸入網頁驗證碼且手冊版本可能較舊，仍以原廠官網為主。
+        <strong>備用方案（僅在原廠官網連不上時使用）：</strong> 可在 Google 搜尋或前往元件手冊庫（如 <code>AllDatasheet</code>）自行輸入 <code>CH340C</code> 與 <code>ATmega328P</code> 查找，但需輸入網頁驗證碼且手冊版本可能較舊，仍應優先找原廠官網最新版。
       </div>
     </section>
 
@@ -887,16 +872,8 @@
 
       <h3 class="sub-heading">替代做法：ATmega328P 檔案太大（約 33 MB）上不去怎麼辦？</h3>
       <p>
-        實機測試時，ATmega328P 官方手冊約 33 MB，若遇到網路較慢或檔案太大無法上傳，可直接點新增來源視窗裡的「<code>網站</code>」，貼上原廠 PDF 的直接連結讓系統在雲端抓取。
+        實機測試時，ATmega328P 官方手冊約 33 MB，若遇到網路較慢或檔案太大無法上傳，可直接改用「<code>網站</code>」連結匯入：回到你剛剛搜尋找到的 Microchip 官方頁面，對第二列標準版右側的 <code>Download</code> 按右鍵 → 選擇「複製連結網址」（或點擊開啟 PDF 分頁後，從瀏覽器網址列複製以 <code>.pdf</code> 結尾的網址），再到新增來源視窗貼上讓系統雲端抓取。
       </p>
-
-      <div class="copy-block">
-        <div class="copy-block-head">
-          <span class="copy-label">ATmega328P 官方 PDF 直接網址（改用「網站」匯入時貼上）</span>
-          <button class="copy-btn" data-copy="https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf">一鍵複製</button>
-        </div>
-        <p class="copy-text">https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf</p>
-      </div>
 
       <table class="action-table">
         <thead>
@@ -910,7 +887,7 @@
           <tr>
             <td><span class="num-dot">7</span></td>
             <td>先點「＋ 新增來源」→「<code>網站</code>」→ 網址輸入框</td>
-            <td>貼上上方 ATmega328P 官方 PDF 網址。</td>
+            <td>貼上你從 Microchip 官方頁面取得的 <code>.pdf</code> 連結網址。</td>
           </tr>
           <tr>
             <td><span class="num-dot">8</span></td>
