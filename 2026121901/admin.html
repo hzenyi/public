@@ -809,7 +809,15 @@
             <label style="display:inline-flex; align-items:center; gap:5px; font-size:13px; font-weight:700; color:var(--ink); background:#f4fbf9; padding:6px 12px; border-radius:99px; border:1.5px solid var(--line); cursor:pointer;">
               <input type="checkbox" id="pdfIncludeNationalId" style="width:15px; height:15px; margin:0;" /> 匯出資料含身分證
             </label>
-            <button type="button" id="btnExportPdf" class="btn btn-sky" onclick="exportPdfTable()">📄 產生 A4 直式簽名手冊 PDF</button>
+            <div style="display:inline-flex; align-items:center; gap:6px; background:#f4fbf9; padding:4px 6px 4px 12px; border-radius:99px; border:1.5px solid var(--line);">
+              <span style="font-size:13px; font-weight:700; color:var(--ink);">PDF 欄數</span>
+              <select id="pdfColumns" style="width:auto; padding:5px 10px; border-radius:99px; font-size:13px; font-weight:700;">
+                <option value="1">1 欄（標準）</option>
+                <option value="2" selected>2 欄（雙欄並排）</option>
+                <option value="3">3 欄（三欄精簡）</option>
+              </select>
+              <button type="button" id="btnExportPdf" class="btn btn-sky" onclick="exportPdfTable()">📄 產生 A4 直式簽名手冊 PDF</button>
+            </div>
             <button type="button" id="btnExportExcel" class="btn btn-outline" onclick="exportAttendeesExcel()">📗 學員資料匯出 (Excel)</button>
             <div style="display:inline-flex; align-items:center; gap:6px; background:#f4fbf9; padding:4px 6px 4px 12px; border-radius:99px; border:1.5px solid var(--line);">
               <span style="font-size:13px; font-weight:700; color:var(--ink);">核發時數</span>
@@ -1398,11 +1406,13 @@
 
       var actionFilter = document.getElementById('filterAction').value;
       var includeNationalId = document.getElementById('pdfIncludeNationalId').checked;
+      var pdfColumns = parseInt(document.getElementById('pdfColumns').value, 10) || 1;
       apiCall('exportEventPdf', {
         password: adminState.password,
         eventId: adminState.activeEventId,
         actionFilter: actionFilter,
-        includeNationalId: includeNationalId
+        includeNationalId: includeNationalId,
+        pdfColumns: pdfColumns
       })
         .then(function (res) {
           btn.disabled = false;
