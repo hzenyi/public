@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google Antigravity 安裝、設定與建立專案圖解教學（Windows）</title>
+<meta name="description" content="Google Antigravity 三步驟圖解教學：下載安裝、常用設定、建立第一個專案。每張截圖都標示點擊位置、順序與說明。">
+<style>
+:root{--bg:#e9f6f2;--bg-soft:#f3fbf8;--surface:#fff;--mint:#2bb594;--mint-deep:#158068;--mint-pale:#d9f3ec;--sky:#3b9de0;--sky-deep:#1e6fb3;--sky-pale:#e3f1fc;--amber:#f59e0b;--amber-pale:#fef3c7;--amber-deep:#b45309;--red:#e11d48;--red-pale:#fff1f2;--ink:#1e3338;--muted:#587279;--border:#cce5de;--shadow:0 10px 30px rgba(21,128,104,.12);--r:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--bg),var(--bg-soft) 45%,#e5f3fb);line-height:1.8;font-size:16px}
+.blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.4;pointer-events:none;z-index:0}
+.b1{width:400px;height:400px;background:#9ae6d4;top:-120px;left:-120px}.b2{width:360px;height:360px;background:#bae6fd;top:40%;right:-140px}
+.progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--mint),var(--sky));z-index:100}
+nav{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-in{max-width:1040px;margin:0 auto;padding:10px 20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.brand{font-weight:800;color:var(--mint-deep);background:var(--mint-pale);padding:6px 14px;border-radius:999px;font-size:13.5px;margin-right:6px}
+.tab{border:2px solid transparent;background:transparent;font-family:inherit;font-weight:800;font-size:15px;color:var(--muted);padding:7px 18px;border-radius:999px;cursor:pointer}
+.tab:hover{background:var(--sky-pale);color:var(--sky-deep)}
+.tab.on{background:linear-gradient(135deg,var(--mint),var(--sky));color:#fff}
+main{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:0 20px 80px}
+.hero{text-align:center;padding:48px 10px 20px}
+.tag{display:inline-block;background:var(--sky-pale);color:var(--sky-deep);font-weight:800;font-size:13px;padding:4px 14px;border-radius:999px}
+h1{font-size:clamp(26px,5vw,42px);margin:14px 0 10px;line-height:1.3;background:linear-gradient(90deg,var(--mint-deep),var(--sky-deep));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);max-width:680px;margin:0 auto 18px}
+.chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.chip{background:#fff;border:1.5px solid var(--border);border-radius:999px;padding:5px 15px;font-size:14px;font-weight:700;color:var(--mint-deep)}
+.panel{display:none}.panel.on{display:block}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:20px 0 4px}
+.subnav a{font-size:13.5px;font-weight:700;color:var(--mint-deep);text-decoration:none;background:#fff;border:1.5px solid var(--border);padding:4px 14px;border-radius:999px}
+.subnav a:hover{background:var(--mint-pale)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow);padding:28px;margin:24px 0;scroll-margin-top:80px}
+h2{margin:0 0 6px;font-size:23px;color:var(--mint-deep)}
+.step-head{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.step-no{flex:none;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--mint),var(--sky));color:#fff;font-weight:800;font-size:21px;display:grid;place-items:center}
+.step-head h2{margin:0}
+.rec{display:inline-block;font-size:12.5px;font-weight:800;padding:2px 10px;border-radius:999px;vertical-align:middle;margin-left:6px}
+.rec.y{background:var(--mint-pale);color:var(--mint-deep)}.rec.k{background:var(--sky-pale);color:var(--sky-deep)}
+.fig{margin:14px 0 6px;border:2px solid var(--border);border-radius:14px;overflow:hidden;cursor:zoom-in;background:#eaf7f2}
+.fig img{display:block;width:100%;height:auto}
+.cap{font-size:13.5px;color:var(--muted);text-align:center;margin:0 0 10px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:700px){.pair{grid-template-columns:1fr}}
+.dot{display:inline-block;width:20px;height:20px;border-radius:50%;background:var(--red);color:#fff;font-size:12px;font-weight:800;text-align:center;line-height:20px;vertical-align:middle}
+.dot.g{background:#16a34a}
+.tip{background:var(--amber-pale);border-left:5px solid var(--amber);border-radius:12px;padding:12px 16px;margin:14px 0;font-size:15px}
+.tip b{color:var(--amber-deep)}
+.ok{background:var(--mint-pale);border-left:5px solid var(--mint);border-radius:12px;padding:12px 16px;margin:14px 0;font-size:15px}
+.warn{background:var(--red-pale);border-left:5px solid var(--red);border-radius:12px;padding:12px 16px;margin:14px 0;font-size:15px}
+.warn b{color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{border:1px solid var(--border);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--mint-pale);color:var(--mint-deep);width:28%}
+code{font-family:Consolas,monospace;background:#0f2a30;color:#c8f5e6;border-radius:8px;padding:2px 8px;font-size:14px}
+.cmd{display:block;font-family:Consolas,monospace;background:#0f2a30;color:#c8f5e6;border-radius:8px;padding:10px 14px;margin:8px 0;overflow-x:auto;font-size:14px}
+.check{padding:0;margin:0}.check li{list-style:none;margin:6px 0}
+.check label{cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+.check input{margin-top:7px;width:18px;height:18px;accent-color:var(--mint)}
+a{color:var(--sky-deep);font-weight:700}
+.nextbtn{display:inline-block;margin-top:8px;border:0;background:linear-gradient(135deg,var(--mint),var(--sky));color:#fff;font-family:inherit;font-weight:800;font-size:15px;padding:10px 22px;border-radius:999px;cursor:pointer}
+footer{text-align:center;color:var(--muted);font-size:13.5px;margin-top:40px}
+.lb{position:fixed;inset:0;background:rgba(10,25,28,.9);display:none;align-items:center;justify-content:center;z-index:200;cursor:zoom-out;padding:16px}
+.lb.show{display:flex}.lb img{max-width:100%;max-height:100%;border-radius:10px}
+@media(max-width:600px){.card{padding:18px}h2{font-size:19px}.tab{padding:6px 12px;font-size:14px}}
+@media print{.blob,nav,.progress{display:none}.panel{display:block!important}.card{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="progress" id="bar"></div>
+<div class="blob b1"></div><div class="blob b2"></div>
+<nav><div class="nav-in">
+<span class="brand">Antigravity 圖解教學</span>
+<button class="tab on" data-tab="install">① 安裝</button>
+<button class="tab" data-tab="settings">② 設定</button>
+<button class="tab" data-tab="project">③ 建立專案</button>
+</div></nav>
+
+<main id="top">
+<section class="hero">
+<span class="tag">研習教材｜Windows 版</span>
+<h1>Google Antigravity<br>安裝、設定與建立專案</h1>
+<p class="lead">三個分頁、一步一圖。截圖中的<b>紅框</b>是要點擊的位置，紅色圓圈數字是點擊順序，右側黃色說明框告訴你這一步在做什麼；<b>綠色虛線框</b>只需要確認或觀察。</p>
+<div class="chips"><span class="chip">版本 v2.43.1</span><span class="chip">Windows 10（64 位元）以上</span><span class="chip">約 15 分鐘</span></div>
+</section>
+
+<!-- ============ 分頁一：安裝 ============ -->
+<div class="panel on" id="p-install">
+<div class="subnav"><a href="#prep">事前準備</a><a href="#s1">下載</a><a href="#s2">執行</a><a href="#s3">等待</a><a href="#s4">完成</a><a href="#faq">小提醒</a></div>
+
+<section class="card" id="prep">
+<h2>事前準備</h2>
+<table>
+<tr><th>作業系統</th><td>Windows 10（64 位元）或更新版本。Mac、Linux 請在同一個官方下載頁切換分頁。</td></tr>
+<tr><th>下載網址</th><td><a href="https://antigravity.google/download" target="_blank" rel="noopener">antigravity.google/download</a>（務必從 Google 官方網站下載）</td></tr>
+<tr><th>電腦類型</th><td>一般 Intel／AMD 電腦選「x64」；Snapdragon 等 ARM 處理器的電腦選「ARM64」。不確定就選 x64。</td></tr>
+<tr><th>需要帳號嗎</th><td>安裝本身不需要。第一次開啟若出現登入畫面，請用自己的 Google 帳號依畫面操作（本教材不示範輸入帳號密碼）。</td></tr>
+</table>
+<div class="tip"><span class="dot">1</span> 紅框＋數字：要點擊的位置與順序　<span class="dot g">✓</span> 綠色虛線框：只需確認或觀察，不必點擊</div>
+</section>
+
+<section class="card" id="s1">
+<div class="step-head"><div class="step-no">1</div><h2>開啟官方下載頁，下載安裝檔</h2></div>
+<p>用瀏覽器開啟 <a href="https://antigravity.google/download" target="_blank" rel="noopener">antigravity.google/download</a>。</p>
+<div class="fig"><img src="01-download-page.png" alt="Antigravity 官方下載頁，標示 Windows 分頁與下載 x64 版本按鈕"></div>
+<p class="cap">圖 1　官方下載頁（點圖可放大）</p>
+<p><span class="dot g">✓</span> 先確認分頁停在「Windows」（網站會依你的電腦自動選好，若不是請自己點一下）。</p>
+<p><span class="dot">1</span> 按下黑色按鈕「下載 x64 版本」，瀏覽器會開始下載 <code>Antigravity-x64.exe</code>，大小約 186 MB。</p>
+<div class="tip"><b>提醒：</b>下載完成後，檔案通常在「下載」資料夾；也可按瀏覽器右上角的下載圖示找到。</div>
+</section>
+
+<section class="card" id="s2">
+<div class="step-head"><div class="step-no">2</div><h2>找到安裝檔，連按兩下執行</h2></div>
+<div class="fig"><img src="02-run-installer.png" alt="檔案總管下載資料夾中的 Antigravity-x64，標示連按兩下"></div>
+<p class="cap">圖 2　在「下載」資料夾執行安裝檔</p>
+<p><span class="dot">2</span> 開啟「檔案總管」→「下載」，對 <code>Antigravity-x64</code> <b>連按兩下</b>。</p>
+<div class="ok"><b>安全小檢查：</b>在檔案上按右鍵 →「內容」→「數位簽章」，簽署者應顯示 <b>Google LLC</b>。若 Windows 出現「是否允許此應用程式變更您的裝置」，確認發行者是 Google 後再按「是」。</div>
+</section>
+
+<section class="card" id="s3">
+<div class="step-head"><div class="step-no">3</div><h2>等待安裝完成</h2></div>
+<div class="fig"><img src="03-installing.png" alt="Antigravity 安裝精靈顯示正在安裝與進度條"></div>
+<p class="cap">圖 3　安裝進度視窗</p>
+<p><span class="dot g">✓</span> 安裝精靈只有一個進度視窗「正在安裝，請稍候…」，<b>不需要選擇路徑，也沒有「下一步」</b>，等進度條跑完即可（實測約十幾秒）。</p>
+<p><span class="dot">3</span> 如果視窗被別的畫面擋住，點工作列上的 Antigravity 圖示，把它叫到最前面。</p>
+</section>
+
+<section class="card" id="s4">
+<div class="step-head"><div class="step-no">4</div><h2>安裝完成，自動開啟 Antigravity</h2></div>
+<div class="fig"><img src="04-first-launch.png" alt="Antigravity 安裝完成後自動開啟的主畫面（個人資料已遮蔽）"></div>
+<p class="cap">圖 4　安裝完成後自動開啟的主畫面（示範畫面中的個人資料已遮蔽）</p>
+<p>進度條結束後，Antigravity 會自動開啟，看到上圖的主畫面（有「新增對話」與底部輸入框）就是安裝成功。</p>
+<ul>
+<li>顯示語言會依 Windows 系統設定自動套用（例如繁體中文）。</li>
+<li>首次使用若出現登入或授權畫面，請依畫面指示以自己的 Google 帳號完成；<b>帳號密碼請自己輸入，不要在公開場合展示。</b></li>
+<li>之後要再開啟：按「開始」功能表，搜尋「Antigravity」。</li>
+</ul>
+<button class="nextbtn" data-go="settings">下一步：常用設定 →</button>
+</section>
+
+<section class="card" id="faq">
+<h2>小提醒與替代方式</h2>
+<p><b>想用指令列版（Antigravity CLI）？</b>官方下載頁下方另有終端機安裝指令，在 PowerShell 貼上即可：</p>
+<span class="cmd">irm https://antigravity.google/cli/install.ps1 | iex</span>
+<div class="tip"><b>下載被擋住怎麼辦？</b>校園網路或瀏覽器可能攔截 .exe。可改用另一個瀏覽器，或請管理者暫時放行 storage.googleapis.com。</div>
+<div class="tip"><b>要更新版本？</b>重新到官方下載頁下載最新安裝檔，再執行一次即可。</div>
+</section>
+</div>
+
+<!-- ============ 分頁二：設定 ============ -->
+<div class="panel" id="p-settings">
+<div class="subnav"><a href="#t0">開啟設定</a><a href="#t1">佇列訊息</a><a href="#t2">傳送鍵</a><a href="#t3">防止休眠</a><a href="#t4">選單列</a><a href="#t5">字型大小</a><a href="#t6">遠端控制</a></div>
+
+<section class="card" id="t0">
+<div class="step-head"><div class="step-no">0</div><h2>開啟設定視窗</h2></div>
+<div class="fig"><img src="set-00-open.png" alt="點左下角設定開啟設定視窗"></div>
+<p class="cap">圖 5　設定視窗預設停在「一般」頁（點圖可放大）</p>
+<p><span class="dot">1</span> 點左下角的「<b>設定</b>」。以下除了字型大小與遠端控制，其餘都在「一般」頁。</p>
+</section>
+
+<section class="card" id="t1">
+<div class="step-head"><div class="step-no">1</div><h2>佇列訊息：建議「排入佇列」<span class="rec y">建議</span></h2></div>
+<div class="fig"><img src="set-01-queue-send.png" alt="輸入框設定：佇列訊息與傳送訊息"></div>
+<p class="cap">圖 6　輸入框設定</p>
+<table>
+<tr><th>排入佇列（建議）</th><td>代理還在工作時，你再送出的訊息會先排隊，等目前這一輪做完再依序處理。適合邊看邊補充需求，不會打斷進行中的工作。</td></tr>
+<tr><th>立即傳送</th><td>訊息馬上送出，插入正在進行的工作。適合發現方向錯了、需要立刻修正的時候。</td></tr>
+</table>
+<p><span class="dot">2</span> 點選「<b>排入佇列</b>」。（若已經是反白狀態，表示目前就是此模式。）</p>
+</section>
+
+<section class="card" id="t2">
+<div class="step-head"><div class="step-no">2</div><h2>傳送訊息：建議「Ctrl + Enter」<span class="rec y">建議</span></h2></div>
+<p>同一張圖的第二個設定：選擇用哪個按鍵送出訊息。</p>
+<p><span class="dot">3</span> 點選「<b>Ctrl + Enter 鍵</b>」。之後 <b>Enter 只會換行</b>，要按 <b>Ctrl + Enter</b> 才送出，輸入長提示詞時不會手滑誤送。</p>
+<div class="tip"><b>用習慣：</b>寫完提示詞，左手按住 Ctrl、右手按 Enter 送出。若想回到「Enter 直接送出」，改選「Enter 鍵」即可。</div>
+</section>
+
+<section class="card" id="t3">
+<div class="step-head"><div class="step-no">3</div><h2>防止休眠：建議啟動<span class="rec y">建議</span></h2></div>
+<p>應用程式執行期間防止電腦進入休眠，長時間任務（程式碼生成、批次處理）才不會因為電腦睡著而中斷。往下捲到「應用程式」區。</p>
+<div class="pair">
+<div><div class="fig"><img src="set-02a-sleep-off.png" alt="防止休眠為關閉（灰色）"></div><p class="cap">關閉時：灰色開關</p></div>
+<div><div class="fig"><img src="set-02b-sleep-on.png" alt="防止休眠為啟動（藍色）"></div><p class="cap">啟動後：藍色開關</p></div>
+</div>
+<p><span class="dot">4</span> 點一下「防止休眠」的開關，變成<b>藍色</b>即為啟動。</p>
+<div class="tip"><b>注意：</b>筆電建議接上電源，電量才不會被長時間耗盡。</div>
+</section>
+
+<section class="card" id="t4">
+<div class="step-head"><div class="step-no">4</div><h2>保留在選單列：建議啟動<span class="rec y">建議</span></h2></div>
+<p>關閉所有視窗後，Antigravity 仍留在系統選單列（Windows 為右下角通知區），並在背景繼續執行，隨時可再叫出。</p>
+<div class="pair">
+<div><div class="fig"><img src="set-03a-tray-off.png" alt="保留在選單列為關閉"></div><p class="cap">關閉時</p></div>
+<div><div class="fig"><img src="set-03b-tray-on.png" alt="保留在選單列為啟動"></div><p class="cap">啟動後</p></div>
+</div>
+<p><span class="dot">5</span> 點一下「保留在選單列」的開關，變成<b>藍色</b>即為啟動。</p>
+</section>
+
+<section class="card" id="t5">
+<div class="step-head"><div class="step-no">5</div><h2>字型大小：保留預設<span class="rec k">保留預設</span></h2></div>
+<div class="fig"><img src="set-04-font.png" alt="外觀設定中的字型大小，預設 14px"></div>
+<p class="cap">圖 7　設定 →「外觀」→「字型大小」</p>
+<p><span class="dot g">✓</span> 預設是 <b>14px</b>，一般使用不用更動。若投影到教室螢幕或覺得字太小，再從下拉選單改成較大的字級即可。</p>
+</section>
+
+<section class="card" id="t6">
+<div class="step-head"><div class="step-no">6</div><h2>啟用遠端控制，用其他裝置同步操作</h2></div>
+<p>遠端控制可以讓你在手機、另一台電腦的瀏覽器裡，查看並接續這台電腦上的對話。設定位置在「<b>執行環境</b>」頁，最快的方式是用設定視窗的搜尋框。</p>
+<div class="fig"><img src="set-05-remote-search.png" alt="在設定搜尋框輸入遠端並點選啟用遠端控制"></div>
+<p class="cap">圖 8　搜尋「遠端」</p>
+<p><span class="dot">6</span> 點設定視窗左上的搜尋框，輸入「<b>遠端</b>」。　<span class="dot">7</span> 點搜尋結果的「<b>啟用遠端控制</b>」，直接跳到「執行環境」頁。</p>
+
+<div class="fig"><img src="set-06-remote-toggle.png" alt="啟用遠端控制開關與複製連結（QR Code 已遮蔽）"></div>
+<p class="cap">圖 9　開關與「複製連結」（QR Code 已遮蔽）</p>
+<p><span class="dot g">✓</span> 「啟用遠端控制」開關為<b>藍色</b>即已啟用；「裝置名稱」可自訂，方便在其他裝置辨識是哪一台電腦。<br>
+<span class="dot">8</span> 點「<b>複製連結</b>」，會跳出含 QR Code 與連結的視窗。</p>
+
+<div class="fig"><img src="set-07-remote-link.png" alt="遠端控制連結視窗（QR Code 與連結已遮蔽）"></div>
+<p class="cap">圖 10　連結視窗（QR Code 與連結已遮蔽）</p>
+<p><span class="dot">9</span> 點連結右側的<b>複製圖示</b>，把連結複製起來。</p>
+
+<h3 style="color:var(--sky-deep);margin:18px 0 6px">在其他裝置同步操作</h3>
+<ol>
+<li><b>手機：</b>用相機或掃描器掃描視窗中的 QR Code。</li>
+<li><b>另一台電腦：</b>把複製的連結貼到瀏覽器網址列，開啟後用<b>同一個 Google 帳號</b>登入。第一次開啟會出現「Before you get started」告知視窗，請自行閱讀內容並決定是否勾選下方的資料蒐集與電子報選項，再按 Continue（<b>這是你個人的同意選擇，請自己決定</b>）。</li>
+<li>操作期間，<b>這台電腦必須保持開機、Antigravity 在執行</b>（這就是前面「防止休眠」與「保留在選單列」建議啟動的原因）。</li>
+</ol>
+<div class="fig"><img src="set-08-web-home.png" alt="網頁版 Antigravity 側邊欄，顯示電腦上建立的對話與線上裝置"></div>
+<p class="cap">圖 11　網頁版畫面（姓名與其他對話已遮蔽）</p>
+<p><span class="dot">10</span> 登入後，點左上角的圖示開啟側邊欄。側邊欄會出現<b>電腦上剛建立的對話</b>，左下角的綠點與裝置名稱表示這台電腦在線上。</p>
+<div class="fig"><img src="set-09-web-chat.png" alt="在網頁版開啟電腦上的對話，內容與電腦端相同"></div>
+<p class="cap">圖 12　在網頁端開啟同一段對話（路徑與其他對話已遮蔽）</p>
+<p><span class="dot">11</span> 點對話名稱，就能看到與電腦端完全相同的對話與回覆，並可在網頁輸入框繼續提問，即「同步操作」。</p>
+<div class="warn"><b>資安提醒：</b>遠端控制連結與 QR Code 等同這台電腦上 Antigravity 的遙控權限。<b>請勿貼到公開網頁、社群或簡報截圖</b>，本教材所有連結與 QR Code 均已遮蔽。不使用時，把「啟用遠端控制」關閉。若懷疑連結外洩，立刻關閉遠端控制，並到 Google 帳戶檢查登入裝置。</div>
+<button class="nextbtn" data-go="project">下一步：建立專案 →</button>
+</section>
+</div>
+
+<!-- ============ 分頁三：建立專案 ============ -->
+<div class="panel" id="p-project">
+<div class="subnav"><a href="#j0">準備資料夾</a><a href="#j1">建立專案</a><a href="#j2">自我介紹</a><a href="#j3">依專案分組</a><a href="#done">檢核</a></div>
+
+<section class="card" id="j0">
+<h2>先準備一個資料夾</h2>
+<p>Antigravity 的「專案」就是電腦裡的一個資料夾，代理會以它當工作目錄，讀取與建立檔案。本教材在桌面建立資料夾 <b>示範專案</b>：</p>
+<ol>
+<li>在桌面空白處按右鍵 →「新增」→「資料夾」。</li>
+<li>名稱輸入「示範專案」，按 Enter。</li>
+</ol>
+<div class="tip"><b>建議：</b>每個題目或任務用一個資料夾，檔案才不會混在一起；資料夾名稱用你看得懂的中文或英文都可以。</div>
+</section>
+
+<section class="card" id="j1">
+<div class="step-head"><div class="step-no">1</div><h2>在 Antigravity 建立專案，連結到資料夾</h2></div>
+<div class="fig"><img src="proj-01-menu.png" alt="點輸入框上方專案名稱並選新專案"></div>
+<p class="cap">圖 13　專案選單</p>
+<p><span class="dot">1</span> 回到主畫面，點輸入框上方的專案名稱。　<span class="dot">2</span> 選「<b>新專案</b>」。</p>
+
+<div class="fig"><img src="proj-02-create-dialog.png" alt="建立專案對話框，點新增資料夾"></div>
+<p class="cap">圖 14　建立專案視窗</p>
+<p><span class="dot">3</span> 點「<b>新增資料夾</b>」，會開啟 Windows 的資料夾選擇視窗。</p>
+
+<div class="fig"><img src="proj-03-picker.png" alt="資料夾選擇視窗，點左側桌面"></div>
+<p class="cap">圖 15　資料夾選擇視窗（左側個人資料夾名稱已遮蔽）</p>
+<p><span class="dot">4</span> 點左側的「<b>桌面</b>」。</p>
+
+<div class="fig"><img src="proj-04-desktop.png" alt="桌面內容，點選示範專案資料夾"></div>
+<p class="cap">圖 16　選擇資料夾</p>
+<p><span class="dot">5</span> 點選「<b>示範專案</b>」資料夾。</p>
+
+<div class="fig"><img src="proj-05-select.png" alt="已選取示範專案，點選擇資料夾"></div>
+<p class="cap">圖 17　確認資料夾</p>
+<p><span class="dot">6</span> 點「<b>選擇資料夾</b>」。</p>
+
+<div class="fig"><img src="proj-06-continue.png" alt="資料夾已加入，點繼續"></div>
+<p class="cap">圖 18　完成建立</p>
+<p><span class="dot">7</span> 資料夾已出現在清單中，點「<b>繼續</b>」。輸入框上方的專案名稱會變成「示範專案」。</p>
+</section>
+
+<section class="card" id="j2">
+<div class="step-head"><div class="step-no">2</div><h2>送出第一個問題：請它自我介紹</h2></div>
+<div class="fig"><img src="proj-07-ask.png" alt="在輸入框輸入問題，按 Ctrl+Enter 送出"></div>
+<p class="cap">圖 19　輸入問題</p>
+<p><span class="dot">8</span> 點輸入框，輸入：</p>
+<span class="cmd">你是誰？能做什麼工作？請先自我介紹。</span>
+<p>輸入完成後按 <b>Ctrl + Enter</b> 送出（這就是前一個分頁設定的送出鍵）。</p>
+
+<div class="fig"><img src="proj-08-reply.png" alt="Antigravity 的自我介紹回覆"></div>
+<p class="cap">圖 20　Antigravity 的回覆（對話清單與路徑已遮蔽）</p>
+<p><span class="dot g">✓</span> 它會自我介紹，並列出能協助的工作類別，例如程式開發與除錯、任務規劃與自動化、網頁互動、文件與多媒體處理、工具與服務整合。回覆最後也會說明「目前的工作目錄」就是你剛建立的示範專案資料夾。</p>
+<div class="tip"><b>教學小技巧：</b>每次換新題目，先讓它自我介紹並確認工作目錄，可以避免把檔案存到錯的資料夾。AI 的回覆每次略有不同，以實際畫面為準。</div>
+</section>
+
+<section class="card" id="j3">
+<div class="step-head"><div class="step-no">3</div><h2>左側清單改成「依專案」分組</h2></div>
+<p>預設的左側清單依「狀態」分組（未讀、閒置…）。專案變多時，改成依專案分組，同一個專案的對話會收在一起，更好找。</p>
+<div class="fig"><img src="proj-09-sort-menu.png" alt="分組與排序選單，分組依據選專案"></div>
+<p class="cap">圖 21　分組與排序選單（對話清單已遮蔽）</p>
+<p><span class="dot">9</span> 點左側清單標題右邊的「<b>分組與排序</b>」圖示。　<span class="dot">10</span> 點「<b>分組依據</b>」。　<span class="dot">11</span> 選「<b>專案</b>」。</p>
+<div class="fig"><img src="proj-10-sort-result.png" alt="左側清單已依專案分組"></div>
+<p class="cap">圖 22　完成：清單標題變成「專案」，對話依專案分組</p>
+<div class="ok">同一個選單還有「排序依據」（例如上次更新時間）與「篩選條件」，可依習慣調整。</div>
+</section>
+
+<section class="card" id="done">
+<h2>完成檢核（自己勾勾看）</h2>
+<ul class="check" id="chk">
+<li><label><input type="checkbox"> 已從 antigravity.google 官方網站下載並安裝</label></li>
+<li><label><input type="checkbox"> 佇列訊息選「排入佇列」，送出鍵選「Ctrl + Enter」</label></li>
+<li><label><input type="checkbox"> 「防止休眠」與「保留在選單列」都是藍色（啟動）</label></li>
+<li><label><input type="checkbox"> 已了解遠端控制，且知道連結與 QR Code 不能公開</label></li>
+<li><label><input type="checkbox"> 已建立專案並連結到桌面的「示範專案」資料夾</label></li>
+<li><label><input type="checkbox"> 已請 Antigravity 自我介紹，並確認工作目錄正確</label></li>
+<li><label><input type="checkbox"> 左側清單已改成依「專案」分組</label></li>
+</ul>
+<p id="msg" style="font-weight:800;color:var(--mint-deep)"></p>
+</section>
+</div>
+
+<footer>本頁由 AI 協助製作｜截圖與步驟依 Antigravity v2.43.1 Windows 版實際操作整理，後續版本畫面可能略有不同。</footer>
+</main>
+<div class="lb" id="lb"><img id="lbimg" alt=""></div>
+<script>
+const tabs=[...document.querySelectorAll('.tab')];
+function show(name,push){
+  if(!['install','settings','project'].includes(name))name='install';
+  tabs.forEach(t=>t.classList.toggle('on',t.dataset.tab===name));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+name));
+  if(push)history.replaceState(null,'','#'+name);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+tabs.forEach(t=>t.onclick=()=>show(t.dataset.tab,true));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go,true));
+const h=location.hash.slice(1);if(['settings','project'].includes(h))show(h,false);
+const bar=document.getElementById('bar');
+addEventListener('scroll',()=>{const d=document.documentElement;bar.style.width=(d.scrollTop/(d.scrollHeight-d.clientHeight||1)*100)+'%'});
+const lb=document.getElementById('lb'),li=document.getElementById('lbimg');
+document.querySelectorAll('.fig').forEach(f=>f.onclick=()=>{li.src=f.querySelector('img').src;lb.classList.add('show')});
+lb.onclick=()=>lb.classList.remove('show');
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('show')});
+const boxes=[...document.querySelectorAll('#chk input')],msg=document.getElementById('msg');
+boxes.forEach(b=>b.onchange=()=>{msg.textContent=boxes.every(x=>x.checked)?'🎉 全部完成，可以開始使用 Antigravity 了！':''});
+</script>
+</body>
+</html>
