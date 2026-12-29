@@ -838,11 +838,28 @@
       margin-top: 10px; padding: 8px 12px; font-size: 13.5px;
       background: var(--amber-pale); border-radius: var(--radius-sm);
     }
-    .grade-title { margin: 0 0 8px; font-size: 18px; }
-    .grade-item { padding: 10px 0; border-top: 1px dashed var(--border); }
-    .grade-item p { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
-    .grade-label { color: var(--mint-deep); }
-    .grade-extra { color: var(--sky-deep); }
+    .grade-title { margin: 0 0 6px; font-size: 18px; }
+    .grade-jump { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; font-size: 14px; color: var(--muted); }
+    .note-text { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .teacher-note {
+      flex-basis: 100%;
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: #fffaeb;
+      border: 1px solid #f5dfa3;
+      border-radius: var(--radius-sm);
+      font-size: 14.5px;
+      font-weight: 400;
+      line-height: 1.7;
+      color: var(--ink);
+      text-align: left;
+      word-break: normal;
+    }
+    .teacher-note-head { font-size: 13px; font-weight: 700; color: var(--amber-deep); }
+    .note-text + .note-text { margin-top: 4px; }
+    .note-extra { color: var(--sky-deep); }
+    .pin-table .note-row td { padding-top: 0; white-space: normal; }
+    .pin-table .note-row .teacher-note { margin-top: 0; }
 
     /* 步驟一快速下載卡 */
     .quick-dl-box {
@@ -1236,8 +1253,9 @@
     </section>
 
     <section class="submit-bar" id="gradePanel" aria-label="老師的批改與補充" hidden>
-      <h2 class="grade-title">老師的批改與補充 <span class="progress-pill" id="gradeTotal"></span></h2>
-      <div id="gradeList"></div>
+      <h2 class="grade-title">老師的批改與補充</h2>
+      <div id="gradeOverall"></div>
+      <div class="grade-jump" id="gradeJump"></div>
     </section>
 
     <!-- ===================================================== -->
@@ -2901,30 +2919,79 @@
       URL.revokeObjectURL(url);
     });
 
-    // ---- 批改結果（只用 textContent，避免評語內容被當成 HTML） ----
-    function renderGrades(grades) {
-      const list = $id('gradeList');
-      list.textContent = '';
-      $id('gradePanel').hidden = !grades.length;
-      let score = 0, full = 0;
-      grades.forEach(g => {
-        if (g.score !== '' && g.full !== '') { score += Number(g.score) || 0; full += Number(g.full) || 0; }
-        const item = document.createElement('div');
-        item.className = 'grade-item';
-        const add = (tag, cls, text) => {
-          if (!text) return;
-          const el = document.createElement(tag);
-          el.className = cls;
-          el.textContent = text;
-          item.appendChild(el);
-        };
-        add('strong', 'grade-label', g.label.replace(/\s*\([^)]*\)$/, '').replace(/_/g, '｜') +
-          (g.score !== '' ? `　${g.score}${g.full !== '' ? ' / ' + g.full : ''} 分` : ''));
-        add('p', 'grade-comment', g.comment);
-        add('p', 'grade-extra', g.extra && '📚 補充：' + g.extra);
-        list.appendChild(item);
+    // ---- 批改註記：直接寫在每一題的框內，不顯示分數（只用 textContent，避免評語被當成 HTML） ----
+    function addNoteText(box, g) {
+      [['note-text', g.comment], ['note-text note-extra', g.extra && '📚 ' + g.extra]].forEach(([cls, text]) => {
+        if (!text) return;
+        const p = document.createElement('p');
+        p.className = cls;
+        p.textContent = text;
+        box.appendChild(p);
       });
-      $id('gradeTotal').textContent = full ? `合計 ${+score.toFixed(2)} / ${+full.toFixed(2)} 分` : '';
+    }
+
+    // 同一題有多個空格時，共用一個註記框
+    function noteBoxFor(field) {
+      const row = field.closest('tr');
+      const host = row || field.closest('.ws-q, .ws-path-box') || field.parentElement;
+      const existing = row
+        ? (row.nextElementSibling?.classList.contains('note-row') ? row.nextElementSibling.querySelector('.teacher-note') : null)
+        : host.querySelector(':scope > .teacher-note');
+      if (existing) return existing;
+      const box = document.createElement('div');
+      box.className = 'teacher-note';
+      const head = document.createElement('div');
+      head.className = 'teacher-note-head';
+      head.textContent = '✏️ 老師的批改';
+      box.appendChild(head);
+      if (row) {
+        const noteRow = document.createElement('tr');
+        noteRow.className = 'note-row';
+        const cell = document.createElement('td');
+        cell.colSpan = row.cells.length;
+        cell.appendChild(box);
+        noteRow.appendChild(cell);
+        row.after(noteRow);
+      } else if (host.matches('.ws-q, .ws-path-box')) host.appendChild(box);
+      else field.after(box);
+      return box;
+    }
+
+    const NOTE_SECTIONS = [
+      ['#tab-warmup', '暖身', el => setTab('warmup', el)],
+      ['#task-1', '任務一', el => setSubTab('task1', el)],
+      ['#task-2', '任務二', el => setSubTab('task2', el)],
+      ['#task-3', '任務三', el => setSubTab('task3', el)],
+      ['#task-4', '任務四', el => setSubTab('task4', el)]
+    ];
+
+    function renderGrades(grades) {
+      document.querySelectorAll('.note-row').forEach(el => el.remove());
+      document.querySelectorAll('.teacher-note').forEach(el => el.remove());
+      const overall = $id('gradeOverall');
+      const jump = $id('gradeJump');
+      overall.textContent = '';
+      jump.textContent = '';
+      $id('gradePanel').hidden = !grades.length;
+      grades.forEach(g => {
+        if (!g.comment && !g.extra) return;
+        const field = draftEls.find(el => fieldKey(el) === g.key);
+        addNoteText(field ? noteBoxFor(field) : overall, g);
+      });
+      NOTE_SECTIONS.forEach(([selector, name, open]) => {
+        const first = document.querySelector(selector + ' .teacher-note');
+        if (!first) return;
+        if (!jump.childElementCount) jump.append('每題的批改寫在題目框內：');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'reset-btn';
+        btn.textContent = `看${name}的批改`;
+        btn.addEventListener('click', () => {
+          open(first);
+          setTimeout(() => first.scrollIntoView({ behavior: 'smooth', block: 'center' }), 60);
+        });
+        jump.appendChild(btn);
+      });
     }
 
     // ---- 開啟頁面 ----
