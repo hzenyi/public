@@ -698,6 +698,204 @@
       text-align: center;
       font-weight: 600;
     }
+    .pin-table {
+      min-width: 880px;
+      table-layout: fixed;
+    }
+    .pin-table th,
+    .pin-table td {
+      padding: 10px 9px;
+      word-break: keep-all;
+    }
+    .pin-table th {
+      white-space: nowrap;
+    }
+    .pin-line {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: nowrap;
+      white-space: nowrap;
+    }
+    .pin-line + .pin-line {
+      margin-top: 6px;
+    }
+    .pin-in-num {
+      width: 46px !important;
+      min-width: 46px !important;
+      text-align: center;
+      padding: 2px 4px !important;
+    }
+    .pin-in-name {
+      width: 72px !important;
+      min-width: 72px !important;
+      text-align: center;
+      padding: 2px 5px !important;
+    }
+    .pin-in-dir {
+      width: 68px !important;
+      min-width: 68px !important;
+      text-align: center;
+      padding: 2px 5px !important;
+    }
+    .pin-in-note {
+      width: 100%;
+      min-width: 110px;
+      padding: 3px 6px !important;
+    }
+
+    /* 學生基本資料與作答繳交列 */
+    .submit-bar {
+      background: linear-gradient(135deg, #ffffff, #f0fbf8);
+      border: 1.5px solid var(--mint);
+      border-radius: var(--radius-lg);
+      padding: 16px 22px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .submit-bar-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .student-fields {
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+      flex: 1 1 480px;
+    }
+    .student-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--mint-deep);
+    }
+    .student-field input {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      background: #fff;
+      outline: none;
+      width: 112px;
+    }
+    .student-field input.sm { width: 78px; text-align: center; }
+    .student-field input:focus {
+      border-color: var(--mint-deep);
+      box-shadow: 0 0 0 3px rgba(43, 181, 148, 0.14);
+    }
+    .req-star { color: var(--red); margin-left: 2px; }
+    .submit-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .submit-main-btn {
+      border: none;
+      background: linear-gradient(135deg, var(--mint), var(--sky));
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 8px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(43, 181, 148, 0.25);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .submit-main-btn:hover { transform: translateY(-1px); }
+    .submit-main-btn:disabled { opacity: 0.65; cursor: wait; transform: none; }
+    .submit-status {
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px dashed var(--border);
+      font-size: 13.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .submit-status.ok { color: var(--mint-deep); font-weight: 700; }
+    .submit-status.err { color: var(--red); font-weight: 700; }
+
+    /* 步驟一快速下載卡 */
+    .quick-dl-box {
+      background: linear-gradient(135deg, #f0fbf8, #edf6fd);
+      border: 1.5px solid var(--mint);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin: 14px 0 18px;
+    }
+    .quick-dl-head {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--mint-deep);
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .quick-dl-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .quick-dl-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .quick-dl-title {
+      font-weight: 800;
+      font-size: 14.5px;
+      color: #102a30;
+    }
+    .quick-dl-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+    }
+    .quick-dl-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .dl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--mint-deep);
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 999px;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+    .dl-btn:hover { background: var(--mint); transform: translateY(-1px); }
+    .dl-btn.secondary {
+      background: var(--sky-pale);
+      color: var(--sky-deep);
+      border: 1px solid #bfdff9;
+    }
+    .dl-btn.secondary:hover { background: #cfe8fb; }
 
     /* 截圖展示卡片 */
     figure.shot {
@@ -961,6 +1159,38 @@
       </div>
     </section>
 
+    <!-- 學生基本資料與作答繳交列 -->
+    <section class="submit-bar" id="studentSubmitBar" aria-label="學生資料與繳交作答">
+      <div class="submit-bar-top">
+        <div class="student-fields">
+          <label class="student-field">
+            <span>班級</span>
+            <input type="text" id="stuClass" placeholder="例：資訊二忠" />
+          </label>
+          <label class="student-field">
+            <span>座號<span class="req-star">*</span></span>
+            <input class="sm" type="text" id="stuSeat" placeholder="例：08" />
+          </label>
+          <label class="student-field">
+            <span>姓名<span class="req-star">*</span></span>
+            <input type="text" id="stuName" placeholder="請填真實姓名" />
+          </label>
+          <label class="student-field">
+            <span>組別</span>
+            <input class="sm" type="text" id="stuGroup" placeholder="例：第2組" />
+          </label>
+        </div>
+        <div class="submit-actions">
+          <span class="progress-pill" id="draftCountPill">已填 0 / 68 格</span>
+          <button class="submit-main-btn" id="submitAnswersBtn" type="button">📤 繳交作答給老師</button>
+          <button class="reset-btn" id="downloadJsonBtn" type="button">下載 JSON 備份</button>
+        </div>
+      </div>
+      <div class="submit-status" id="submitStatus">
+        <span>💡 作答會自動暫存於此瀏覽器；填完「暖身」或「步驟二」任一部分後，點「📤 繳交作答給老師」即可送至 Google Sheet（可重複繳交，以最新一筆為準）。</span>
+      </div>
+    </section>
+
     <!-- ===================================================== -->
     <!-- BOOKMARK 0: 暖身與 AI 提問技巧                           -->
     <!-- ===================================================== -->
@@ -972,7 +1202,7 @@
         </div>
 
         <div class="ws-note-bar">
-          <span>💡 下方空格可先輸入你的課堂草稿（會暫存於目前瀏覽器，不會顯示標準答案），正式作答仍請寫回紙本學習單。</span>
+          <span>💡 下方空格的作答會自動暫存於此瀏覽器（不會顯示標準答案）；填完後可點上方或下方「📤 繳交作答給老師」送至 Google Sheet。</span>
           <button class="reset-btn" id="clearDraftsWarmup" type="button">清空本頁草稿</button>
         </div>
 
@@ -1067,7 +1297,7 @@
         </div>
 
         <div class="pager-row">
-          <span></span>
+          <button class="reset-btn" data-submit-scope="暖身與提問技巧" type="button">📤 繳交目前作答</button>
           <button class="pager-btn" data-jump-tab="step1" type="button">下一步：前往步驟一｜建立數位學習助教 →</button>
         </div>
       </section>
@@ -1121,6 +1351,28 @@
         <p>
           Arduino 開發板背後的核心微控制器其實是 <strong>ATmega328P</strong>，而電腦 USB 與它溝通的翻譯官晶片是 <strong>CH340C</strong>。為了養成自己查找原廠規格書的能力，請自行開啟 <a class="ext-link" href="https://www.google.com/" target="_blank" rel="noopener">Google 搜尋 ↗</a>，透過<strong>晶片製造商公司名稱與型號</strong>找到兩家原廠官網後，再下載最新版 Datasheet PDF。
         </p>
+
+        <div class="quick-dl-box">
+          <div class="quick-dl-head">⚡ 快速下載｜兩份原廠官方資料手冊（PDF）</div>
+          <div class="quick-dl-grid">
+            <div class="quick-dl-item">
+              <div class="quick-dl-title">① CH340C 資料手冊（WCH 原廠）</div>
+              <p class="quick-dl-desc">點入 WCH 官方下載頁後，按網頁中段 <code>Download</code> 取得 <code>CH340DS1.PDF</code>。</p>
+              <div class="quick-dl-btns">
+                <a class="dl-btn" href="https://www.wch-ic.com/downloads/CH340DS1_PDF.html" target="_blank" rel="noopener">前往 WCH 官方下載頁 ↗</a>
+              </div>
+            </div>
+            <div class="quick-dl-item">
+              <div class="quick-dl-title">② ATmega328P 資料手冊（Microchip 原廠）</div>
+              <p class="quick-dl-desc">標準版 <code>DS40002061B.pdf</code>（非 Automotive 車規版，約 33 MB），可直接開啟另存，或複製網址於步驟一 - 3 以網站匯入。</p>
+              <div class="quick-dl-btns">
+                <a class="dl-btn" href="https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf" target="_blank" rel="noopener">直接開啟標準版 PDF ↗</a>
+                <button class="copy-btn" type="button" data-copy="https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf">複製 PDF 網址</button>
+                <a class="dl-btn secondary" href="https://www.microchip.com/en-us/product/atmega328p" target="_blank" rel="noopener">產品頁 ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
 
         <div class="two-col">
           <div class="mini-card">
@@ -1578,7 +1830,7 @@
       </div>
 
       <div class="ws-note-bar">
-        <span>📝 本區依學習單「步驟二」切割四個任務書籤；所有輸入框僅供課堂草稿紀錄（不含解答），正式作業請填回紙本學習單。</span>
+        <span>📝 本區依學習單「步驟二」切割四個任務書籤；所有輸入框會自動暫存（不含解答），填寫完成後請點上方或頁面底部的「📤 繳交作答給老師」送至 Google Sheet。</span>
         <button class="reset-btn" id="clearDraftsStep2" type="button">清空步驟二草稿</button>
       </div>
 
@@ -1693,6 +1945,7 @@
 
           <div class="pager-row">
             <button class="pager-btn secondary" data-jump-tab="step1" type="button">← 回到步驟一｜建立助教</button>
+            <button class="reset-btn" data-submit-scope="任務一" type="button">📤 繳交目前作答</button>
             <button class="pager-btn" data-jump-sub="task2" type="button">下一個任務：任務二｜硬體設計與自動重置 →</button>
           </div>
         </section>
@@ -1837,6 +2090,7 @@
 
           <div class="pager-row">
             <button class="pager-btn secondary" data-jump-sub="task1" type="button">← 上一個：任務一｜通訊路徑與 UART</button>
+            <button class="reset-btn" data-submit-scope="任務二" type="button">📤 繳交目前作答</button>
             <button class="pager-btn" data-jump-sub="task3" type="button">下一個任務：任務三｜接腳對照表 →</button>
           </div>
         </section>
@@ -1855,6 +2109,14 @@
 
           <div class="table-wrap">
             <table class="action-table pin-table">
+              <colgroup>
+                <col style="width: 44px;" />
+                <col style="width: 118px;" />
+                <col style="width: 68px;" />
+                <col style="width: 215px;" />
+                <col style="width: 255px;" />
+                <col style="width: 180px;" />
+              </colgroup>
               <thead>
                 <tr>
                   <th>序</th>
@@ -1869,24 +2131,32 @@
                 <tr>
                   <td>1</td>
                   <td>USB 電源</td>
-                  <td>VBUS</td>
-                  <td>Pin <input class="ws-inline-input sm" type="text" data-draft="p1_c" placeholder="?" /> VCC</td>
-                  <td>Pin <input class="ws-inline-input sm" type="text" data-draft="p1_a1" placeholder="?" />、<input class="ws-inline-input sm" type="text" data-draft="p1_a2" placeholder="?" /> VCC／AVCC</td>
-                  <td>各加 0.1µF 去耦</td>
+                  <td><code>VBUS</code></td>
+                  <td>
+                    <div class="pin-line"><span>Pin</span><input class="ws-inline-input pin-in-num" type="text" data-draft="p1_c" placeholder="?" /><code>VCC</code></div>
+                  </td>
+                  <td>
+                    <div class="pin-line"><span>Pin</span><input class="ws-inline-input pin-in-num" type="text" data-draft="p1_a1" placeholder="?" /><span>、</span><input class="ws-inline-input pin-in-num" type="text" data-draft="p1_a2" placeholder="?" /><code>VCC／AVCC</code></div>
+                  </td>
+                  <td>各加 <code>0.1µF</code> 去耦</td>
                 </tr>
                 <tr>
                   <td>2</td>
                   <td>USB 資料 +</td>
-                  <td>D+</td>
-                  <td>Pin <input class="ws-inline-input sm" type="text" data-draft="p2_c1" placeholder="?" /> <input class="ws-inline-input sm" type="text" data-draft="p2_c2" placeholder="腳名" /></td>
+                  <td><code>D+</code></td>
+                  <td>
+                    <div class="pin-line"><span>Pin</span><input class="ws-inline-input pin-in-num" type="text" data-draft="p2_c1" placeholder="?" /><input class="ws-inline-input pin-in-name" type="text" data-draft="p2_c2" placeholder="腳名" /></div>
+                  </td>
                   <td class="na-cell">—</td>
                   <td>差動訊號線</td>
                 </tr>
                 <tr>
                   <td>3</td>
                   <td>USB 資料 −</td>
-                  <td>D−</td>
-                  <td>Pin <input class="ws-inline-input sm" type="text" data-draft="p3_c1" placeholder="?" /> <input class="ws-inline-input sm" type="text" data-draft="p3_c2" placeholder="腳名" /></td>
+                  <td><code>D−</code></td>
+                  <td>
+                    <div class="pin-line"><span>Pin</span><input class="ws-inline-input pin-in-num" type="text" data-draft="p3_c1" placeholder="?" /><input class="ws-inline-input pin-in-name" type="text" data-draft="p3_c2" placeholder="腳名" /></div>
+                  </td>
                   <td class="na-cell">—</td>
                   <td>差動訊號線</td>
                 </tr>
@@ -1894,40 +2164,62 @@
                   <td>4</td>
                   <td>電腦 → MCU</td>
                   <td class="na-cell">—</td>
-                  <td>Pin <input class="ws-inline-input sm" type="text" data-draft="p4_c1" placeholder="?" /> TXD<br />方向：<input class="ws-inline-input sm" type="text" data-draft="p4_c2" placeholder="送／收" /></td>
-                  <td>Pin <input class="ws-inline-input sm" type="text" data-draft="p4_a1" placeholder="?" /> PD0／<input class="ws-inline-input sm" type="text" data-draft="p4_a2" placeholder="功能" /><br />方向：<input class="ws-inline-input sm" type="text" data-draft="p4_a3" placeholder="送／收" /></td>
+                  <td>
+                    <div class="pin-line"><span>Pin</span><input class="ws-inline-input pin-in-num" type="text" data-draft="p4_c1" placeholder="?" /><code>TXD</code></div>
+                    <div class="pin-line"><span>方向：</span><input class="ws-inline-input pin-in-dir" type="text" data-draft="p4_c2" placeholder="送／收" /></div>
+                  </td>
+                  <td>
+                    <div class="pin-line"><span>Pin</span><input class="ws-inline-input pin-in-num" type="text" data-draft="p4_a1" placeholder="?" /><span>PD0／</span><input class="ws-inline-input pin-in-name" type="text" data-draft="p4_a2" placeholder="功能" /></div>
+                    <div class="pin-line"><span>方向：</span><input class="ws-inline-input pin-in-dir" type="text" data-draft="p4_a3" placeholder="送／收" /></div>
+                  </td>
                   <td>要交叉</td>
                 </tr>
                 <tr>
                   <td>5</td>
                   <td>MCU → 電腦</td>
                   <td class="na-cell">—</td>
-                  <td>Pin <input class="ws-inline-input sm" type="text" data-draft="p5_c1" placeholder="?" /> RXD<br />方向：<input class="ws-inline-input sm" type="text" data-draft="p5_c2" placeholder="送／收" /></td>
-                  <td>Pin <input class="ws-inline-input sm" type="text" data-draft="p5_a1" placeholder="?" /> PD1／<input class="ws-inline-input sm" type="text" data-draft="p5_a2" placeholder="功能" /><br />方向：<input class="ws-inline-input sm" type="text" data-draft="p5_a3" placeholder="送／收" /></td>
+                  <td>
+                    <div class="pin-line"><span>Pin</span><input class="ws-inline-input pin-in-num" type="text" data-draft="p5_c1" placeholder="?" /><code>RXD</code></div>
+                    <div class="pin-line"><span>方向：</span><input class="ws-inline-input pin-in-dir" type="text" data-draft="p5_c2" placeholder="送／收" /></div>
+                  </td>
+                  <td>
+                    <div class="pin-line"><span>Pin</span><input class="ws-inline-input pin-in-num" type="text" data-draft="p5_a1" placeholder="?" /><span>PD1／</span><input class="ws-inline-input pin-in-name" type="text" data-draft="p5_a2" placeholder="功能" /></div>
+                    <div class="pin-line"><span>方向：</span><input class="ws-inline-input pin-in-dir" type="text" data-draft="p5_a3" placeholder="送／收" /></div>
+                  </td>
                   <td>要交叉</td>
                 </tr>
                 <tr>
                   <td>6</td>
                   <td>自動重置</td>
                   <td class="na-cell">—</td>
-                  <td>Pin <input class="ws-inline-input sm" type="text" data-draft="p6_c" placeholder="?" /> DTR#</td>
-                  <td>Pin <input class="ws-inline-input sm" type="text" data-draft="p6_a1" placeholder="?" /> PC6／<input class="ws-inline-input sm" type="text" data-draft="p6_a2" placeholder="功能" /></td>
-                  <td>串聯 0.1µF 電容<br />10kΩ 上拉 5V</td>
+                  <td>
+                    <div class="pin-line"><span>Pin</span><input class="ws-inline-input pin-in-num" type="text" data-draft="p6_c" placeholder="?" /><code>DTR#</code></div>
+                  </td>
+                  <td>
+                    <div class="pin-line"><span>Pin</span><input class="ws-inline-input pin-in-num" type="text" data-draft="p6_a1" placeholder="?" /><span>PC6／</span><input class="ws-inline-input pin-in-name" type="text" data-draft="p6_a2" placeholder="功能" /></div>
+                  </td>
+                  <td>串聯 <code>0.1µF</code> 電容<br /><code>10kΩ</code> 上拉 5V</td>
                 </tr>
                 <tr>
                   <td>7</td>
                   <td>內部穩壓</td>
                   <td class="na-cell">—</td>
-                  <td>Pin <input class="ws-inline-input sm" type="text" data-draft="p7_c" placeholder="?" /> V3</td>
+                  <td>
+                    <div class="pin-line"><span>Pin</span><input class="ws-inline-input pin-in-num" type="text" data-draft="p7_c" placeholder="?" /><code>V3</code></div>
+                  </td>
                   <td class="na-cell">—</td>
-                  <td>5V 模式接法：<br /><input class="ws-inline-input" style="min-width: 120px;" type="text" data-draft="p7_note" placeholder="填入接法" /></td>
+                  <td>5V 模式接法：<br /><input class="ws-inline-input pin-in-note" type="text" data-draft="p7_note" placeholder="填入接法" /></td>
                 </tr>
                 <tr>
                   <td>8</td>
                   <td>共地</td>
-                  <td>GND</td>
-                  <td>Pin <input class="ws-inline-input sm" type="text" data-draft="p8_c" placeholder="?" /> GND</td>
-                  <td>Pin <input class="ws-inline-input sm" type="text" data-draft="p8_a1" placeholder="?" />、<input class="ws-inline-input sm" type="text" data-draft="p8_a2" placeholder="?" /> GND</td>
+                  <td><code>GND</code></td>
+                  <td>
+                    <div class="pin-line"><span>Pin</span><input class="ws-inline-input pin-in-num" type="text" data-draft="p8_c" placeholder="?" /><code>GND</code></div>
+                  </td>
+                  <td>
+                    <div class="pin-line"><span>Pin</span><input class="ws-inline-input pin-in-num" type="text" data-draft="p8_a1" placeholder="?" /><span>、</span><input class="ws-inline-input pin-in-num" type="text" data-draft="p8_a2" placeholder="?" /><code>GND</code></div>
+                  </td>
                   <td>全部共地</td>
                 </tr>
               </tbody>
@@ -1956,6 +2248,7 @@
 
           <div class="pager-row">
             <button class="pager-btn secondary" data-jump-sub="task2" type="button">← 上一個：任務二｜硬體設計與自動重置</button>
+            <button class="reset-btn" data-submit-scope="任務三" type="button">📤 繳交目前作答</button>
             <button class="pager-btn" data-jump-sub="task4" type="button">下一個任務：任務四｜隱藏任務 →</button>
           </div>
         </section>
@@ -1987,6 +2280,7 @@
 
           <div class="pager-row">
             <button class="pager-btn secondary" data-jump-sub="task3" type="button">← 上一個：任務三｜接腳對照表</button>
+            <button class="reset-btn" data-submit-scope="任務四" type="button">📤 繳交全部作答</button>
             <button class="pager-btn" data-jump-tab="step1" type="button">回到步驟一檢視流程圖解</button>
           </div>
         </section>
@@ -2259,9 +2553,30 @@
     });
     loadChecklist();
 
-    // 學習單草稿輸入暫存 (localStorage)
+    // 學習單草稿輸入暫存 (localStorage) 與 Google Sheet 繳交
+    // 老師部署「09_學習單收件_GoogleAppsScript.gs」後，將 /exec 網址貼到下方引號內即可啟用雲端收件
+    const GAS_WEB_APP_URL = "";
+
     const DRAFT_KEY = 'ch340_worksheet_drafts_v1';
+    const PROFILE_KEY = 'ch340_student_profile_v1';
+    const LAST_SUBMIT_KEY = 'ch340_last_submit_v1';
+
     const draftEls = Array.from(document.querySelectorAll('[data-draft]'));
+    const draftCountPill = document.getElementById('draftCountPill');
+    const stuClass = document.getElementById('stuClass');
+    const stuSeat = document.getElementById('stuSeat');
+    const stuName = document.getElementById('stuName');
+    const stuGroup = document.getElementById('stuGroup');
+    const submitAnswersBtn = document.getElementById('submitAnswersBtn');
+    const downloadJsonBtn = document.getElementById('downloadJsonBtn');
+    const submitStatus = document.getElementById('submitStatus');
+
+    function updateDraftCount() {
+      const filled = draftEls.filter(el => el.value.trim() !== '').length;
+      if (draftCountPill) {
+        draftCountPill.textContent = `已填 ${filled} / ${draftEls.length} 格`;
+      }
+    }
 
     function loadDrafts() {
       let saved = {};
@@ -2274,6 +2589,7 @@
         const key = el.getAttribute('data-draft');
         if (typeof saved[key] === 'string') el.value = saved[key];
       });
+      updateDraftCount();
     }
 
     function saveDrafts() {
@@ -2284,6 +2600,7 @@
       try {
         localStorage.setItem(DRAFT_KEY, JSON.stringify(state));
       } catch {}
+      updateDraftCount();
     }
 
     draftEls.forEach(el => el.addEventListener('input', saveDrafts));
@@ -2297,6 +2614,144 @@
     }
     document.getElementById('clearDraftsWarmup')?.addEventListener('click', () => clearDraftScope('#tab-warmup'));
     document.getElementById('clearDraftsStep2')?.addEventListener('click', () => clearDraftScope('#tab-step2'));
+
+    function loadProfile() {
+      let p = {};
+      try {
+        p = JSON.parse(localStorage.getItem(PROFILE_KEY) || '{}');
+      } catch {
+        p = {};
+      }
+      if (stuClass && p.className) stuClass.value = p.className;
+      if (stuSeat && p.seatNo) stuSeat.value = p.seatNo;
+      if (stuName && p.studentName) stuName.value = p.studentName;
+      if (stuGroup && p.groupNo) stuGroup.value = p.groupNo;
+
+      try {
+        const last = localStorage.getItem(LAST_SUBMIT_KEY);
+        if (last && submitStatus) {
+          submitStatus.className = 'submit-status ok';
+          submitStatus.textContent = `✓ 上次已送出作答：${last}（可繼續修改後再次繳交）`;
+        }
+      } catch {}
+    }
+
+    function saveProfile() {
+      const p = {
+        className: stuClass ? stuClass.value.trim() : '',
+        seatNo: stuSeat ? stuSeat.value.trim() : '',
+        studentName: stuName ? stuName.value.trim() : '',
+        groupNo: stuGroup ? stuGroup.value.trim() : ''
+      };
+      try {
+        localStorage.setItem(PROFILE_KEY, JSON.stringify(p));
+      } catch {}
+      return p;
+    }
+
+    [stuClass, stuSeat, stuName, stuGroup].forEach(el => {
+      el?.addEventListener('input', saveProfile);
+    });
+    loadProfile();
+
+    function buildSubmissionPayload(scopeLabel) {
+      const profile = saveProfile();
+      const answers = {};
+      draftEls.forEach(el => {
+        const key = el.getAttribute('data-draft');
+        answers[key] = el.value.trim();
+      });
+      return {
+        className: profile.className,
+        seatNo: profile.seatNo,
+        studentName: profile.studentName,
+        groupNo: profile.groupNo,
+        submitScope: scopeLabel || '全頁作答',
+        clientTime: new Date().toISOString(),
+        answers
+      };
+    }
+
+    function setStatus(type, message) {
+      if (!submitStatus) return;
+      submitStatus.className = 'submit-status' + (type ? ' ' + type : '');
+      submitStatus.textContent = message;
+    }
+
+    async function handleSubmitAnswers(scopeLabel) {
+      const payload = buildSubmissionPayload(scopeLabel);
+      if (!payload.seatNo || !payload.studentName) {
+        setStatus('err', '⚠ 請先在上方填寫「座號」與「姓名」（必填），才能送出作答。');
+        document.getElementById('studentSubmitBar')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (!payload.seatNo) stuSeat?.focus();
+        else stuName?.focus();
+        return;
+      }
+
+      const filledCount = Object.values(payload.answers).filter(v => v !== '').length;
+      if (filledCount === 0) {
+        setStatus('err', '⚠ 目前尚未填寫任何填充題格，請先作答後再繳交。');
+        return;
+      }
+
+      if (!GAS_WEB_APP_URL) {
+        setStatus('err', '⚠ 老師尚未設定雲端收件網址，請先點右側「下載 JSON 備份」留存作答，或稍後再試。');
+        document.getElementById('studentSubmitBar')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      if (submitAnswersBtn) {
+        submitAnswersBtn.disabled = true;
+        submitAnswersBtn.textContent = '傳送中…';
+      }
+      setStatus('', '⏳ 正在將作答傳送至老師的 Google Sheet…');
+
+      try {
+        await fetch(GAS_WEB_APP_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const nowStr = new Date().toLocaleString('zh-TW', { hour12: false });
+        const summary = `${nowStr}（${payload.seatNo}號 ${payload.studentName}｜${payload.submitScope}｜已填 ${filledCount} 格）`;
+        try {
+          localStorage.setItem(LAST_SUBMIT_KEY, summary);
+        } catch {}
+        setStatus('ok', `✓ 已送出作答：${summary}。可繼續補充後再點一次重新繳交。`);
+      } catch (err) {
+        setStatus('err', '⚠ 送出時發生網路異常，請改點「下載 JSON 備份」並通知老師。');
+      } finally {
+        if (submitAnswersBtn) {
+          submitAnswersBtn.disabled = false;
+          submitAnswersBtn.textContent = '📤 繳交作答給老師';
+        }
+      }
+    }
+
+    submitAnswersBtn?.addEventListener('click', () => handleSubmitAnswers('全頁作答'));
+    document.querySelectorAll('[data-submit-scope]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const scope = btn.getAttribute('data-submit-scope') || '全頁作答';
+        handleSubmitAnswers(scope);
+      });
+    });
+
+    downloadJsonBtn?.addEventListener('click', () => {
+      const payload = buildSubmissionPayload('JSON備份');
+      const seat = payload.seatNo || '未填座號';
+      const name = payload.studentName || '未填姓名';
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `CH340C作答_${seat}_${name}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      setStatus('ok', `✓ 已下載備份檔案：CH340C作答_${seat}_${name}.json`);
+    });
   </script>
 </body>
 </html>
