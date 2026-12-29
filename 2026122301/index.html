@@ -829,6 +829,21 @@
     .submit-status.ok { color: var(--mint-deep); font-weight: 700; }
     .submit-status.err { color: var(--red); font-weight: 700; }
 
+    /* 登入與批改結果 */
+    .submit-bar [hidden], .submit-bar[hidden] { display: none; }
+    .student-field input.lg { width: 160px; }
+    .student-id { font-size: 16px; color: var(--ink); padding-bottom: 4px; }
+    .import-bar {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      margin-top: 10px; padding: 8px 12px; font-size: 13.5px;
+      background: var(--amber-pale); border-radius: var(--radius-sm);
+    }
+    .grade-title { margin: 0 0 8px; font-size: 18px; }
+    .grade-item { padding: 10px 0; border-top: 1px dashed var(--border); }
+    .grade-item p { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .grade-label { color: var(--mint-deep); }
+    .grade-extra { color: var(--sky-deep); }
+
     /* 步驟一快速下載卡 */
     .quick-dl-box {
       background: linear-gradient(135deg, #f0fbf8, #edf6fd);
@@ -1159,26 +1174,51 @@
       </div>
     </section>
 
-    <!-- 學生基本資料與作答繳交列 -->
-    <section class="submit-bar" id="studentSubmitBar" aria-label="學生資料與繳交作答">
-      <div class="submit-bar-top">
+    <!-- 學生登入、自動存檔與繳交列 -->
+    <section class="submit-bar" id="studentSubmitBar" aria-label="學生登入與繳交作答">
+      <form class="submit-bar-top" id="loginForm">
         <div class="student-fields">
           <label class="student-field">
-            <span>班級</span>
-            <input type="text" id="stuClass" placeholder="例：資訊二忠" />
+            <span>帳號</span>
+            <input class="lg" type="text" id="loginAccount" autocomplete="username" autocapitalize="none" spellcheck="false" required />
           </label>
           <label class="student-field">
-            <span>座號<span class="req-star">*</span></span>
-            <input class="sm" type="text" id="stuSeat" placeholder="例：08" />
+            <span>密碼</span>
+            <input class="lg" type="password" id="loginPassword" autocomplete="current-password" required />
+          </label>
+          <button class="submit-main-btn" id="loginBtn" type="submit">登入</button>
+        </div>
+      </form>
+
+      <form class="submit-bar-top" id="passwordForm" hidden>
+        <input type="text" id="passwordAccount" autocomplete="username" hidden />
+        <div class="student-fields">
+          <label class="student-field">
+            <span>目前密碼</span>
+            <input class="lg" type="password" id="oldPassword" autocomplete="current-password" required />
           </label>
           <label class="student-field">
-            <span>姓名<span class="req-star">*</span></span>
-            <input type="text" id="stuName" placeholder="請填真實姓名" />
+            <span>新密碼（至少 8 個字）</span>
+            <input class="lg" type="password" id="newPassword" autocomplete="new-password" minlength="8" required />
           </label>
+          <label class="student-field">
+            <span>再輸入一次新密碼</span>
+            <input class="lg" type="password" id="newPassword2" autocomplete="new-password" minlength="8" required />
+          </label>
+          <button class="submit-main-btn" id="passwordBtn" type="submit">設定新密碼</button>
+          <button class="reset-btn" id="passwordCancel" type="button">取消</button>
+        </div>
+      </form>
+
+      <div class="submit-bar-top" id="studentPanel" hidden>
+        <div class="student-fields">
+          <strong class="student-id" id="studentId"></strong>
           <label class="student-field">
             <span>組別</span>
             <input class="sm" type="text" id="stuGroup" placeholder="例：第2組" />
           </label>
+          <button class="reset-btn" id="changePasswordBtn" type="button">改密碼</button>
+          <button class="reset-btn" id="logoutBtn" type="button">登出</button>
         </div>
         <div class="submit-actions">
           <span class="progress-pill" id="draftCountPill">已填 0 / 68 格</span>
@@ -1186,9 +1226,18 @@
           <button class="reset-btn" id="downloadJsonBtn" type="button">下載 JSON 備份</button>
         </div>
       </div>
-      <div class="submit-status" id="submitStatus">
-        <span>💡 作答會自動暫存於此瀏覽器；填完「暖身」或「步驟二」任一部分後，點「📤 繳交作答給老師」即可送至 Google Sheet（可重複繳交，以最新一筆為準）。</span>
+
+      <div class="import-bar" id="importBar" hidden>
+        <span id="importText"></span>
+        <button class="reset-btn" id="importBtn" type="button">是我的，匯入空白格</button>
+        <button class="reset-btn" id="importDiscard" type="button">不是我的，清除</button>
       </div>
+      <div class="submit-status" id="submitStatus" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="submit-bar" id="gradePanel" aria-label="老師的批改與補充" hidden>
+      <h2 class="grade-title">老師的批改與補充 <span class="progress-pill" id="gradeTotal"></span></h2>
+      <div id="gradeList"></div>
     </section>
 
     <!-- ===================================================== -->
@@ -1202,8 +1251,8 @@
         </div>
 
         <div class="ws-note-bar">
-          <span>💡 下方空格的作答會自動暫存於此瀏覽器（不會顯示標準答案）；填完後可點上方或下方「📤 繳交作答給老師」送至 Google Sheet。</span>
-          <button class="reset-btn" id="clearDraftsWarmup" type="button">清空本頁草稿</button>
+          <span>💡 登入後，下方空格會自動存到老師的後台（不會顯示標準答案）；填完請按「📤 繳交」。</span>
+          <button class="reset-btn" id="clearDraftsWarmup" type="button">清空暖身作答</button>
         </div>
 
         <div class="ws-q-list">
@@ -1830,8 +1879,8 @@
       </div>
 
       <div class="ws-note-bar">
-        <span>📝 本區依學習單「步驟二」切割四個任務書籤；所有輸入框會自動暫存（不含解答），填寫完成後請點上方或頁面底部的「📤 繳交作答給老師」送至 Google Sheet。</span>
-        <button class="reset-btn" id="clearDraftsStep2" type="button">清空步驟二草稿</button>
+        <span>📝 本區依學習單「步驟二」切割四個任務書籤；登入後，所有輸入框會自動存到老師的後台（不含解答），完成後請按「📤 繳交」。</span>
+        <button class="reset-btn" id="clearDraftsStep2" type="button">清空步驟二作答</button>
       </div>
 
       <!-- SUB-BOOKMARK 2-1: 任務一 -->
@@ -2553,205 +2602,360 @@
     });
     loadChecklist();
 
-    // 學習單草稿輸入暫存 (localStorage) 與 Google Sheet 繳交
-    // 老師部署「09_學習單收件_GoogleAppsScript.gs」後，將 /exec 網址貼到下方引號內即可啟用雲端收件
+    // 學生登入、自動存檔、繳交與批改回饋（後台：Google Apps Script，密碼不寫在本頁）
     const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwV-s7Opw4lclFQs5x9PLabznyofC2y58dOopur-LDcZrh4F_Trzo-k0Gqi0CZfeqPh/exec";
 
-    const DRAFT_KEY = 'ch340_worksheet_drafts_v1';
-    const PROFILE_KEY = 'ch340_student_profile_v1';
-    const LAST_SUBMIT_KEY = 'ch340_last_submit_v1';
+    const GUEST_DRAFT_KEY = 'ch340_worksheet_drafts_v1';   // 未登入時的草稿
+    const PENDING_PREFIX = 'ch340_pending_v2:';            // 已登入、尚未存到後台的修改
+    const SESSION_KEY = 'ch340_session_v2';
+    const SAVE_DELAY = 5000;
+    const RETRY_DELAY = 20000;
 
+    const $id = id => document.getElementById(id);
     const draftEls = Array.from(document.querySelectorAll('[data-draft]'));
-    const draftCountPill = document.getElementById('draftCountPill');
-    const stuClass = document.getElementById('stuClass');
-    const stuSeat = document.getElementById('stuSeat');
-    const stuName = document.getElementById('stuName');
-    const stuGroup = document.getElementById('stuGroup');
-    const submitAnswersBtn = document.getElementById('submitAnswersBtn');
-    const downloadJsonBtn = document.getElementById('downloadJsonBtn');
-    const submitStatus = document.getElementById('submitStatus');
+    const stuGroup = $id('stuGroup');
+    const submitAnswersBtn = $id('submitAnswersBtn');
+    const submitStatus = $id('submitStatus');
 
-    function updateDraftCount() {
-      const filled = draftEls.filter(el => el.value.trim() !== '').length;
-      if (draftCountPill) {
-        draftCountPill.textContent = `已填 ${filled} / ${draftEls.length} 格`;
-      }
-    }
+    let session = null;      // { token, profile }；登入過期時 token 為 null，仍保留本人的未存修改
+    let pending = {};        // 尚未存到後台的欄位
+    let saveTimer = null;
+    let queue = Promise.resolve();
 
-    function loadDrafts() {
-      let saved = {};
+    const readJson = (store, key) => {
+      try { return JSON.parse(store.getItem(key) || 'null') || {}; } catch { return {}; }
+    };
+    const writeJson = (store, key, value) => {
       try {
-        saved = JSON.parse(localStorage.getItem(DRAFT_KEY) || '{}');
-      } catch {
-        saved = {};
-      }
-      draftEls.forEach(el => {
-        const key = el.getAttribute('data-draft');
-        if (typeof saved[key] === 'string') el.value = saved[key];
-      });
-      updateDraftCount();
-    }
-
-    function saveDrafts() {
-      const state = {};
-      draftEls.forEach(el => {
-        if (el.value) state[el.getAttribute('data-draft')] = el.value;
-      });
-      try {
-        localStorage.setItem(DRAFT_KEY, JSON.stringify(state));
+        if (value && Object.keys(value).length) store.setItem(key, JSON.stringify(value));
+        else store.removeItem(key);
       } catch {}
-      updateDraftCount();
-    }
-
-    draftEls.forEach(el => el.addEventListener('input', saveDrafts));
-    loadDrafts();
-
-    function clearDraftScope(containerSelector) {
-      document.querySelectorAll(containerSelector + ' [data-draft]').forEach(el => {
-        el.value = '';
-      });
-      saveDrafts();
-    }
-    document.getElementById('clearDraftsWarmup')?.addEventListener('click', () => clearDraftScope('#tab-warmup'));
-    document.getElementById('clearDraftsStep2')?.addEventListener('click', () => clearDraftScope('#tab-step2'));
-
-    function loadProfile() {
-      let p = {};
-      try {
-        p = JSON.parse(localStorage.getItem(PROFILE_KEY) || '{}');
-      } catch {
-        p = {};
-      }
-      if (stuClass && p.className) stuClass.value = p.className;
-      if (stuSeat && p.seatNo) stuSeat.value = p.seatNo;
-      if (stuName && p.studentName) stuName.value = p.studentName;
-      if (stuGroup && p.groupNo) stuGroup.value = p.groupNo;
-
-      try {
-        const last = localStorage.getItem(LAST_SUBMIT_KEY);
-        if (last && submitStatus) {
-          submitStatus.className = 'submit-status ok';
-          submitStatus.textContent = `✓ 上次已送出作答：${last}（可繼續修改後再次繳交）`;
-        }
-      } catch {}
-    }
-
-    function saveProfile() {
-      const p = {
-        className: stuClass ? stuClass.value.trim() : '',
-        seatNo: stuSeat ? stuSeat.value.trim() : '',
-        studentName: stuName ? stuName.value.trim() : '',
-        groupNo: stuGroup ? stuGroup.value.trim() : ''
-      };
-      try {
-        localStorage.setItem(PROFILE_KEY, JSON.stringify(p));
-      } catch {}
-      return p;
-    }
-
-    [stuClass, stuSeat, stuName, stuGroup].forEach(el => {
-      el?.addEventListener('input', saveProfile);
-    });
-    loadProfile();
-
-    function buildSubmissionPayload(scopeLabel) {
-      const profile = saveProfile();
-      const answers = {};
-      draftEls.forEach(el => {
-        const key = el.getAttribute('data-draft');
-        answers[key] = el.value.trim();
-      });
-      return {
-        className: profile.className,
-        seatNo: profile.seatNo,
-        studentName: profile.studentName,
-        groupNo: profile.groupNo,
-        submitScope: scopeLabel || '全頁作答',
-        clientTime: new Date().toISOString(),
-        answers
-      };
-    }
+    };
+    const pendingKey = () => PENDING_PREFIX + session.profile.account;
+    const fieldKey = el => el === stuGroup ? 'groupNo' : el.getAttribute('data-draft');
+    const allFields = [stuGroup, ...draftEls];
 
     function setStatus(type, message) {
-      if (!submitStatus) return;
       submitStatus.className = 'submit-status' + (type ? ' ' + type : '');
       submitStatus.textContent = message;
     }
 
-    async function handleSubmitAnswers(scopeLabel) {
-      const payload = buildSubmissionPayload(scopeLabel);
-      if (!payload.seatNo || !payload.studentName) {
-        setStatus('err', '⚠ 請先在上方填寫「座號」與「姓名」（必填），才能送出作答。');
-        document.getElementById('studentSubmitBar')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        if (!payload.seatNo) stuSeat?.focus();
-        else stuName?.focus();
-        return;
-      }
+    function updateDraftCount() {
+      const filled = draftEls.filter(el => el.value.trim() !== '').length;
+      $id('draftCountPill').textContent = `已填 ${filled} / ${draftEls.length} 格`;
+      return filled;
+    }
 
-      const filledCount = Object.values(payload.answers).filter(v => v !== '').length;
-      if (filledCount === 0) {
-        setStatus('err', '⚠ 目前尚未填寫任何填充題格，請先作答後再繳交。');
-        return;
-      }
+    function fillFields(values) {
+      allFields.forEach(el => { el.value = values[fieldKey(el)] || ''; });
+      updateDraftCount();
+    }
 
-      if (!GAS_WEB_APP_URL) {
-        setStatus('err', '⚠ 老師尚未設定雲端收件網址，請先點右側「下載 JSON 備份」留存作答，或稍後再試。');
-        document.getElementById('studentSubmitBar')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        return;
-      }
+    function showView(view) {
+      $id('loginForm').hidden = view !== 'login';
+      $id('passwordForm').hidden = view !== 'password';
+      $id('studentPanel').hidden = view !== 'student';
+    }
 
-      if (submitAnswersBtn) {
-        submitAnswersBtn.disabled = true;
-        submitAnswersBtn.textContent = '傳送中…';
-      }
-      setStatus('', '⏳ 正在將作答傳送至老師的 Google Sheet…');
-
+    async function api(action, data, options) {
+      let result;
       try {
-        await fetch(GAS_WEB_APP_URL, {
+        const res = await fetch(GAS_WEB_APP_URL, {
           method: 'POST',
-          mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
+          body: JSON.stringify({ action, ...data }),
+          ...options
         });
-        const nowStr = new Date().toLocaleString('zh-TW', { hour12: false });
-        const summary = `${nowStr}（${payload.seatNo}號 ${payload.studentName}｜${payload.submitScope}｜已填 ${filledCount} 格）`;
-        try {
-          localStorage.setItem(LAST_SUBMIT_KEY, summary);
-        } catch {}
-        setStatus('ok', `✓ 已送出作答：${summary}。可繼續補充後再點一次重新繳交。`);
-      } catch (err) {
-        setStatus('err', '⚠ 送出時發生網路異常，請改點「下載 JSON 備份」並通知老師。');
-      } finally {
-        if (submitAnswersBtn) {
-          submitAnswersBtn.disabled = false;
-          submitAnswersBtn.textContent = '📤 繳交作答給老師';
+        result = await res.json();
+      } catch {
+        throw Object.assign(new Error('連不到後台，請檢查網路後再試。'), { code: 'NETWORK' });
+      }
+      if (!result.ok) throw Object.assign(new Error(result.error || '發生錯誤，請稍後再試。'), { code: result.code });
+      return result;
+    }
+
+    // ---- 作答輸入與自動存檔 ----
+    function onFieldInput(el) {
+      if (session) {
+        pending[fieldKey(el)] = el.value;
+        writeJson(localStorage, pendingKey(), pending);
+        if (session.token) {
+          setStatus('', '✏️ 有修改尚未存檔，停止輸入後會自動存檔…');
+          scheduleSave(SAVE_DELAY + Math.random() * 3000);
         }
+      } else {
+        const draft = {};
+        draftEls.forEach(d => { if (d.value) draft[fieldKey(d)] = d.value; });
+        writeJson(localStorage, GUEST_DRAFT_KEY, draft);
+      }
+      updateDraftCount();
+    }
+    allFields.forEach(el => el.addEventListener('input', () => onFieldInput(el)));
+
+    function scheduleSave(delay) {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => sync('save'), delay);
+    }
+
+    // 存檔與繳交依序執行，只送出有修改的欄位
+    function sync(action, extra, options) {
+      clearTimeout(saveTimer);
+      const run = async () => {
+        const current = session;
+        if (!current || !current.token) return false;
+        const changes = { ...pending };
+        if (action === 'save' && !Object.keys(changes).length) return true;
+        try {
+          const result = await api(action, { token: current.token, changes, ...extra }, options);
+          if (session !== current) return true;
+          Object.keys(changes).forEach(k => { if (pending[k] === changes[k]) delete pending[k]; });
+          writeJson(localStorage, pendingKey(), pending);
+          if (action === 'submit') setStatus('ok', `✓ 已繳交，後台確認收到：${result.submittedAt}。可繼續修改，改完請再繳交一次。`);
+          else if (!Object.keys(pending).length) {
+            setStatus('ok', `✓ 已自動存檔：${result.savedAt}（${result.status}）${result.status === '繳交後有修改' ? '。請記得再按一次繳交。' : ''}`);
+          }
+          if (Object.keys(pending).length) scheduleSave(SAVE_DELAY);
+          return true;
+        } catch (err) {
+          if (session !== current) return false;
+          handleError(err);
+          if (session.token) scheduleSave(RETRY_DELAY);
+          return false;
+        }
+      };
+      queue = queue.then(run, run);
+      return queue;
+    }
+
+    function handleError(err) {
+      if (err.code === 'AUTH' && session) {
+        session.token = null;
+        writeJson(sessionStorage, SESSION_KEY, null);
+        $id('loginAccount').value = session.profile.account;
+        showView('login');
+        setStatus('err', '⚠ 登入已過期，請重新登入。未存檔的修改仍保留在這台電腦，登入後會自動補存。');
+      } else if (err.code === 'NETWORK' && session) {
+        setStatus('err', '⚠ 連不到後台，修改已先留在這台電腦，稍後會自動重試。請勿登出。');
+      } else {
+        setStatus('err', '⚠ ' + err.message);
       }
     }
 
-    submitAnswersBtn?.addEventListener('click', () => handleSubmitAnswers('全頁作答'));
-    document.querySelectorAll('[data-submit-scope]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const scope = btn.getAttribute('data-submit-scope') || '全頁作答';
-        handleSubmitAnswers(scope);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden' && session?.token && Object.keys(pending).length) {
+        sync('save', {}, { keepalive: true });
+      }
+    });
+
+    // ---- 登入、改密碼、登出 ----
+    function openSession(result) {
+      session = { token: result.token, profile: result.profile };
+      writeJson(sessionStorage, SESSION_KEY, session);
+      $id('loginPassword').value = '';
+      const p = result.profile;
+      $id('studentId').textContent = [p.className, p.seatNo && p.seatNo + ' 號', p.name].filter(Boolean).join('　') || p.account;
+      if (result.mustChange) {
+        openPasswordForm(false);
+        setStatus('', '🔑 第一次登入，請先設定自己的新密碼，不要和其他網站共用。');
+        return;
+      }
+      pending = readJson(localStorage, pendingKey());
+      fillFields({ ...result.answers, groupNo: result.groupNo, ...pending });
+      renderGrades(result.grades || []);
+      showView('student');
+      offerImport();
+      if (Object.keys(pending).length) {
+        setStatus('', '⏳ 正在補存上次尚未存檔的修改…');
+        sync('save');
+      } else if (result.submittedAt) {
+        setStatus('ok', `✓ 已登入。上次繳交：${result.submittedAt}（目前狀態：${result.status}）`);
+      } else {
+        setStatus('ok', result.savedAt ? `✓ 已登入，已載入 ${result.savedAt} 的存檔。尚未繳交。` : '✓ 已登入。作答會自動存檔，完成後請按「繳交作答給老師」。');
+      }
+    }
+
+    async function withButton(btn, busyText, fn) {
+      const text = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = busyText;
+      try { await fn(); } catch (err) { handleError(err); } finally {
+        btn.disabled = false;
+        btn.textContent = text;
+      }
+    }
+
+    $id('loginForm').addEventListener('submit', e => {
+      e.preventDefault();
+      withButton($id('loginBtn'), '登入中…', async () => {
+        const password = $id('loginPassword').value;
+        const result = await api('login', { account: $id('loginAccount').value.trim(), password });
+        openSession(result);
+        if (result.mustChange) $id('oldPassword').value = password;
       });
     });
 
-    downloadJsonBtn?.addEventListener('click', () => {
-      const payload = buildSubmissionPayload('JSON備份');
-      const seat = payload.seatNo || '未填座號';
-      const name = payload.studentName || '未填姓名';
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
+    function openPasswordForm(canCancel) {
+      $id('passwordForm').reset();
+      $id('passwordAccount').value = session.profile.account;
+      $id('passwordCancel').hidden = !canCancel;
+      showView('password');
+    }
+    $id('changePasswordBtn').addEventListener('click', () => openPasswordForm(true));
+    $id('passwordCancel').addEventListener('click', () => { $id('passwordForm').reset(); showView('student'); });
+    $id('passwordForm').addEventListener('submit', e => {
+      e.preventDefault();
+      if ($id('newPassword').value !== $id('newPassword2').value) {
+        setStatus('err', '⚠ 兩次輸入的新密碼不同，請重新輸入。');
+        return;
+      }
+      withButton($id('passwordBtn'), '設定中…', async () => {
+        await queue;
+        const result = await api('changePassword', {
+          token: session.token, oldPassword: $id('oldPassword').value, newPassword: $id('newPassword').value
+        });
+        $id('passwordForm').reset();
+        openSession(result);
+      });
+    });
+
+    $id('logoutBtn').addEventListener('click', () => withButton($id('logoutBtn'), '登出中…', async () => {
+      const saved = await sync('save');
+      if (!saved && Object.keys(pending).length &&
+          !confirm('有修改還沒存到後台。現在登出，這些修改只會留在這台電腦。確定要登出嗎？')) return;
+      clearTimeout(saveTimer);
+      session = null;
+      pending = {};
+      writeJson(sessionStorage, SESSION_KEY, null);
+      $id('loginForm').reset();
+      $id('importBar').hidden = true;
+      renderGrades([]);
+      fillFields({});
+      showView('login');
+      setStatus('ok', saved ? '✓ 已存檔並登出。' : '已登出。');
+    }));
+
+    // ---- 匯入登入前寫的草稿（只填入空白格） ----
+    function offerImport() {
+      const count = Object.keys(readJson(localStorage, GUEST_DRAFT_KEY)).length;
+      $id('importBar').hidden = !count;
+      $id('importText').textContent = `這台電腦有登入前留下的 ${count} 格草稿，是你寫的嗎？`;
+    }
+    $id('importBtn').addEventListener('click', () => {
+      const draft = readJson(localStorage, GUEST_DRAFT_KEY);
+      draftEls.forEach(el => {
+        if (!el.value && draft[fieldKey(el)]) {
+          el.value = draft[fieldKey(el)];
+          onFieldInput(el);
+        }
+      });
+      writeJson(localStorage, GUEST_DRAFT_KEY, null);
+      offerImport();
+      sync('save');
+    });
+    $id('importDiscard').addEventListener('click', () => {
+      writeJson(localStorage, GUEST_DRAFT_KEY, null);
+      offerImport();
+    });
+
+    // ---- 繳交、清空、備份 ----
+    function handleSubmit(btn, scope) {
+      if (!session?.token) {
+        setStatus('err', '⚠ 請先登入，才能把作答繳交給老師。');
+        $id('studentSubmitBar').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (!$id('loginForm').hidden) $id('loginAccount').focus({ preventScroll: true });
+        return;
+      }
+      if (!updateDraftCount()) {
+        setStatus('err', '⚠ 目前沒有任何作答，請填寫後再繳交。');
+        $id('studentSubmitBar').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      withButton(btn, '繳交中…', async () => {
+        const ok = await sync('submit', { scope });
+        if (btn !== submitAnswersBtn) $id('studentSubmitBar').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (!ok && session?.token) setStatus('err', submitStatus.textContent + '（這次繳交沒有完成，請再按一次）');
+      });
+    }
+    submitAnswersBtn.addEventListener('click', () => handleSubmit(submitAnswersBtn, '全頁作答'));
+    document.querySelectorAll('[data-submit-scope]').forEach(btn => {
+      btn.addEventListener('click', () => handleSubmit(btn, btn.getAttribute('data-submit-scope')));
+    });
+
+    function clearScope(selector, name) {
+      const targets = Array.from(document.querySelectorAll(selector + ' [data-draft]')).filter(el => el.value);
+      if (!targets.length || !confirm(`確定清空「${name}」的 ${targets.length} 格作答？清空後無法復原。`)) return;
+      targets.forEach(el => { el.value = ''; onFieldInput(el); });
+    }
+    $id('clearDraftsWarmup')?.addEventListener('click', () => clearScope('#tab-warmup', '暖身'));
+    $id('clearDraftsStep2')?.addEventListener('click', () => clearScope('#tab-step2', '步驟二'));
+
+    $id('downloadJsonBtn').addEventListener('click', () => {
+      const answers = {};
+      draftEls.forEach(el => { answers[fieldKey(el)] = el.value.trim(); });
+      const data = { account: session.profile.account, groupNo: stuGroup.value.trim(), time: new Date().toISOString(), answers };
+      const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
       const a = document.createElement('a');
       a.href = url;
-      a.download = `CH340C作答_${seat}_${name}.json`;
-      document.body.appendChild(a);
+      a.download = `CH340C作答_${session.profile.account}.json`;
       a.click();
-      document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      setStatus('ok', `✓ 已下載備份檔案：CH340C作答_${seat}_${name}.json`);
     });
+
+    // ---- 批改結果（只用 textContent，避免評語內容被當成 HTML） ----
+    function renderGrades(grades) {
+      const list = $id('gradeList');
+      list.textContent = '';
+      $id('gradePanel').hidden = !grades.length;
+      let score = 0, full = 0;
+      grades.forEach(g => {
+        if (g.score !== '' && g.full !== '') { score += Number(g.score) || 0; full += Number(g.full) || 0; }
+        const item = document.createElement('div');
+        item.className = 'grade-item';
+        const add = (tag, cls, text) => {
+          if (!text) return;
+          const el = document.createElement(tag);
+          el.className = cls;
+          el.textContent = text;
+          item.appendChild(el);
+        };
+        add('strong', 'grade-label', g.label.replace(/\s*\([^)]*\)$/, '').replace(/_/g, '｜') +
+          (g.score !== '' ? `　${g.score}${g.full !== '' ? ' / ' + g.full : ''} 分` : ''));
+        add('p', 'grade-comment', g.comment);
+        add('p', 'grade-extra', g.extra && '📚 補充：' + g.extra);
+        list.appendChild(item);
+      });
+      $id('gradeTotal').textContent = full ? `合計 ${+score.toFixed(2)} / ${+full.toFixed(2)} 分` : '';
+    }
+
+    // ---- 開啟頁面 ----
+    (async () => {
+      const saved = readJson(sessionStorage, SESSION_KEY);
+      if (saved.token) {
+        session = saved;
+        pending = readJson(localStorage, pendingKey());
+        $id('loginBtn').disabled = true;
+        setStatus('', '⏳ 正在載入你的作答…');
+        allFields.forEach(el => { el.disabled = true; });
+        try {
+          openSession({ ...await api('load', { token: saved.token }), token: saved.token, profile: saved.profile });
+        } catch (err) {
+          fillFields(pending);
+          if (err.code === 'MUST_CHANGE') openSession({ ...saved, mustChange: true });
+          else if (err.code === 'NETWORK' || err.code === 'SERVER') {
+            session = null;
+            pending = {};
+            fillFields({});
+            setStatus('err', '⚠ 連不到後台，請重新整理頁面，或稍後再登入。');
+          } else handleError(err);
+        } finally {
+          $id('loginBtn').disabled = false;
+          allFields.forEach(el => { el.disabled = false; });
+        }
+        return;
+      }
+      fillFields(readJson(localStorage, GUEST_DRAFT_KEY));
+      setStatus('', '💡 請先登入再作答。登入後會自動存到老師的後台，換電腦也能繼續寫。未登入時，作答只留在這台電腦。');
+    })();
   </script>
 </body>
 </html>
