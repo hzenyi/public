@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 英語口說 7 天實戰教學｜ChatGPT × Gemini Live 提示詞全攻略</title>
+  <style>
+    :root {
+      --bg: #e9f6f2;
+      --surface: #ffffff;
+      --surface-soft: #f3faf8;
+      --ink: #1f3d3a;
+      --ink2: #4b6a66;
+      --mint: #2bb594;
+      --mint-d: #1b8f74;
+      --mint-l: #dff6ee;
+      --sky: #3b9de0;
+      --sky-d: #1d6ea8;
+      --sky-l: #e1f1fd;
+      --leaf: #66b355;
+      --leaf-d: #3b742e;
+      --leaf-l: #eaf8e4;
+      --sun: #f6c453;
+      --sun-d: #8a6106;
+      --sun-l: #fff4d6;
+      --coral: #ff8a7a;
+      --coral-d: #b4443a;
+      --coral-l: #ffe9e5;
+      --violet: #7c6ee6;
+      --violet-d: #4f42b5;
+      --violet-l: #efedff;
+      --line: #d6ebe5;
+      --code-bg: #162b29;
+      --code-ink: #e8f7f3;
+      --shadow-sm: 0 8px 22px rgba(43, 181, 148, 0.08);
+      --shadow-md: 0 14px 36px rgba(43, 181, 148, 0.14);
+      --radius: 22px;
+      --radius-sm: 14px;
+      --max-w: 1120px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+
+    body {
+      min-height: 100vh;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", sans-serif;
+      color: var(--ink);
+      background: linear-gradient(135deg, #e8f7f1 0%, #effaf7 45%, #e6f2fc 100%);
+      line-height: 1.75;
+      font-size: 16px;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Decorative background blobs */
+    .bg-blobs {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(54px);
+      opacity: 0.45;
+      animation: drift 16s ease-in-out infinite;
+    }
+    .b1 { width: 420px; height: 420px; background: #bdeedd; left: -120px; top: -100px; }
+    .b2 { width: 380px; height: 380px; background: #c9e6fb; right: -100px; bottom: -100px; animation-delay: -6s; }
+    .b3 { width: 250px; height: 250px; background: #fbeaa8; right: 14%; top: 18%; animation-delay: -10s; opacity: 0.34; }
+    @keyframes drift {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(22px, 14px); }
+    }
+
+    /* Reading progress bar */
+    .read-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 5px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--mint), var(--sky));
+      z-index: 1200;
+      transition: width 0.08s linear;
+    }
+
+    /* Sticky nav */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(248, 253, 251, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--line);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 15.5px;
+    }
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--mint), var(--sky));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(43, 181, 148, 0.25);
+    }
+    .nav-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--mint-d);
+      background: var(--mint-l);
+      border: 1.5px solid #a8e6d2;
+      padding: 4px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .nav-back:hover { background: #c8f0e2; transform: translateY(-1px); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink2);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      background: var(--mint-l);
+      color: var(--mint-d);
+    }
+
+    /* Container */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 32px 20px 72px;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--surface);
+      border: 2px solid var(--line);
+      border-radius: 28px;
+      padding: 40px 36px 34px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      right: -70px;
+      top: -70px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(43, 181, 148, 0.14) 0%, rgba(59, 157, 224, 0.04) 70%, transparent 100%);
+      pointer-events: none;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--mint-d);
+      background: var(--mint-l);
+      border: 1.5px solid #b2ebd8;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(26px, 4vw, 38px);
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .hero-sub {
+      color: var(--ink2);
+      font-size: 16.5px;
+      max-width: 780px;
+      margin-bottom: 22px;
+    }
+    .formula-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-soft);
+      border: 1.5px dashed #9ddac8;
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+    }
+    .formula-label {
+      font-weight: 800;
+      font-size: 13.5px;
+      color: var(--mint-d);
+      margin-right: 4px;
+    }
+    .formula-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 1.5px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 13px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .formula-plus {
+      color: var(--mint);
+      font-weight: 900;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 14.5px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--mint), var(--mint-d));
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(27, 143, 116, 0.25);
+    }
+    .btn-sky {
+      background: linear-gradient(135deg, var(--sky), var(--sky-d));
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(29, 110, 168, 0.22);
+    }
+    .btn-outline {
+      background: #fff;
+      color: var(--ink);
+      border: 2px solid var(--line);
+    }
+    .btn-outline:hover { background: var(--surface-soft); border-color: var(--mint); }
+
+    /* Section */
+    .section {
+      margin-bottom: 36px;
+    }
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .sec-tag {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 3px 11px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      letter-spacing: 0.03em;
+    }
+    .tag-mint { background: var(--mint-l); color: var(--mint-d); }
+    .tag-sky { background: var(--sky-l); color: var(--sky-d); }
+    .tag-sun { background: var(--sun-l); color: var(--sun-d); }
+    .tag-violet { background: var(--violet-l); color: var(--violet-d); }
+    .sec-title {
+      font-size: clamp(22px, 3vw, 28px);
+      line-height: 1.3;
+    }
+    .sec-desc {
+      color: var(--ink2);
+      font-size: 15px;
+      margin-top: 4px;
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px 26px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .mini-card {
+      background: var(--surface);
+      border: 2px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .mini-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .mini-card h3 {
+      font-size: 16.5px;
+      margin-bottom: 6px;
+    }
+    .mini-card p {
+      font-size: 14.5px;
+      color: var(--ink2);
+      line-height: 1.65;
+    }
+
+    /* Rules banner */
+    .rules-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .rule-pill {
+      background: var(--surface);
+      border: 2px solid var(--line);
+      border-left: 6px solid var(--mint);
+      border-radius: 16px;
+      padding: 15px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .rule-pill.sky { border-left-color: var(--sky); }
+    .rule-pill strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 3px;
+    }
+    .rule-pill span {
+      font-size: 14px;
+      color: var(--ink2);
+    }
+
+    /* Stage / Prompt Card */
+    .stage-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .stage-card {
+      background: var(--surface);
+      border: 2px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      box-shadow: var(--shadow-sm);
+    }
+    .stage-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .stage-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .stage-title {
+      font-size: 20px;
+      line-height: 1.35;
+    }
+    .stage-goal {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink2);
+      background: var(--surface-soft);
+      border: 1.5px solid var(--line);
+      padding: 6px 13px;
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+    .stage-body {
+      color: var(--ink2);
+      font-size: 15px;
+      margin-bottom: 16px;
+    }
+    .stage-body strong { color: var(--ink); }
+
+    /* Before/After example box */
+    .example-box {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      font-size: 14.5px;
+    }
+    .example-box .ex-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--mint-d);
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+    .example-box.sky .ex-title { color: var(--sky-d); }
+    .ba-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .ba-row:last-child { margin-bottom: 0; }
+    .ba-before {
+      background: var(--coral-l);
+      color: var(--coral-d);
+      padding: 2px 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13.5px;
+    }
+    .ba-arrow { font-weight: 900; color: var(--ink2); }
+    .ba-after {
+      background: var(--leaf-l);
+      color: var(--leaf-d);
+      padding: 2px 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13.5px;
+    }
+    .word-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .word-chip {
+      background: #fff;
+      border: 1.5px solid #bfe0f8;
+      color: var(--sky-d);
+      border-radius: 999px;
+      padding: 3px 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    /* Interactive customizer for Debate prompt */
+    .customizer {
+      background: var(--sky-l);
+      border: 1.5px solid #b6dcf8;
+      border-radius: 14px;
+      padding: 15px 18px;
+      margin-bottom: 14px;
+    }
+    .customizer-head {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--sky-d);
+      margin-bottom: 10px;
+    }
+    .topic-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .topic-chip {
+      background: #fff;
+      border: 1.5px solid #9fd0f5;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .topic-chip:hover, .topic-chip.active {
+      background: var(--sky);
+      border-color: var(--sky);
+      color: #fff;
+    }
+    .customizer-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .topic-input {
+      flex: 1 1 260px;
+      padding: 9px 13px;
+      border-radius: 10px;
+      border: 1.5px solid #9fd0f5;
+      background: #fff;
+      font-family: inherit;
+      font-size: 14.5px;
+      color: var(--ink);
+      outline: none;
+    }
+    .topic-input:focus { border-color: var(--sky-d); box-shadow: 0 0 0 3px rgba(59, 157, 224, 0.18); }
+    .slow-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      user-select: none;
+    }
+    .slow-toggle input { width: 17px; height: 17px; accent-color: var(--sky-d); cursor: pointer; }
+
+    /* Prompt Box */
+    .prompt-box {
+      background: var(--code-bg);
+      color: var(--code-ink);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid #244743;
+    }
+    .prompt-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 16px;
+      background: rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .prompt-label {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #8ee5cf;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1.5px solid rgba(142, 229, 207, 0.45);
+      background: rgba(43, 181, 148, 0.2);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 5px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .copy-btn:hover { background: var(--mint); border-color: var(--mint); transform: translateY(-1px); }
+    .copy-btn.copied { background: var(--leaf); border-color: var(--leaf); }
+    .prompt-code {
+      padding: 16px 18px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: 14.5px;
+      line-height: 1.7;
+      white-space: pre-wrap;
+      word-break: break-word;
+      user-select: all;
+    }
+    .prompt-zh {
+      margin-top: 10px;
+      font-size: 14px;
+      color: var(--ink2);
+      padding-left: 12px;
+      border-left: 3px solid var(--line);
+    }
+
+    /* Callout */
+    .callout {
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-top: 18px;
+      font-size: 14.5px;
+    }
+    .callout-sun {
+      background: var(--sun-l);
+      border: 1.5px solid #f2d586;
+      color: #5b4104;
+    }
+    .callout-mint {
+      background: var(--mint-l);
+      border: 1.5px solid #a9e5d3;
+      color: #154e41;
+    }
+    .callout strong { display: block; margin-bottom: 4px; font-size: 15px; }
+
+    /* Timestamps */
+    .ts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .ts-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 14px;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+    .ts-item:hover { border-color: var(--sky); background: var(--sky-l); transform: translateY(-1px); }
+    .ts-time {
+      background: var(--sky);
+      color: #fff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Comparison table */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 18px;
+      border: 2px solid var(--line);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+    }
+    th, td {
+      padding: 15px 18px;
+      text-align: left;
+      border-bottom: 1.5px solid var(--line);
+      font-size: 14.5px;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-soft);
+      font-weight: 800;
+      color: var(--ink);
+    }
+    tr:last-child td { border-bottom: none; }
+    .col-chat { background: rgba(43, 181, 148, 0.05); }
+    .col-gem { background: rgba(59, 157, 224, 0.05); }
+
+    /* Interactive 7-day checklist */
+    .tracker-card {
+      background: var(--surface);
+      border: 2px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+      margin-top: 20px;
+    }
+    .tracker-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--mint-l);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--mint), var(--sky));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .check-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 13px 15px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .check-item:hover { border-color: var(--mint); }
+    .check-item.done {
+      background: var(--leaf-l);
+      border-color: #a9d99d;
+    }
+    .check-item input {
+      margin-top: 4px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--mint-d);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .check-item strong { display: block; font-size: 14.5px; }
+    .check-item span { font-size: 13.5px; color: var(--ink2); }
+    .check-item.done strong { text-decoration: line-through; color: var(--leaf-d); }
+    .reset-btn {
+      background: transparent;
+      border: 1.5px solid var(--line);
+      color: var(--ink2);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .reset-btn:hover { border-color: var(--coral); color: var(--coral-d); }
+
+    /* References / Footer */
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .ref-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      background: var(--surface);
+      border: 2px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .ref-card:hover { transform: translateY(-2px); border-color: var(--mint); }
+    .ref-card .ref-k { font-size: 12.5px; font-weight: 800; color: var(--mint-d); }
+    .ref-card h3 { font-size: 15.5px; line-height: 1.45; }
+    .ref-card .ref-go { font-size: 13.5px; font-weight: 800; color: var(--sky-d); }
+
+    footer {
+      text-align: center;
+      color: var(--ink2);
+      font-size: 13.5px;
+      padding-top: 20px;
+      border-top: 1.5px solid var(--line);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--code-bg);
+      color: #fff;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 2000;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3, .rules-strip, .ref-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .hero { padding: 28px 20px 24px; }
+      .stage-card { padding: 20px 18px; }
+      .grid-2, .ts-grid, .check-list { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-blobs" aria-hidden="true">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+  </div>
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="top-nav">
+    <div class="nav-inner">
+      <div class="brand-group">
+        <a class="brand" href="#top">
+          <span class="brand-badge">AI</span>
+          <span>AI 英語口說 7 天實戰教學</span>
+        </a>
+        <a class="nav-back" href="../#teaching">← 返回教學總覽</a>
+      </div>
+      <nav class="nav-links" aria-label="章節導覽">
+        <a href="#mindset">核心心法</a>
+        <a href="#chatgpt">ChatGPT 3 階段</a>
+        <a href="#gemini">Gemini Live 3 階段</a>
+        <a href="#compare">工具比較與打卡</a>
+        <a href="#sources">參考出處</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="eyebrow">🎧 零外師預算 · 單頁式自學指南 · 6 組提示詞一鍵複製</div>
+      <h1>AI 英語口說 7 天實戰教學<br>ChatGPT × Gemini Live 提示詞全攻略</h1>
+      <p class="hero-sub">
+        很多人學英文卡在「背了很多單字卻開不了口、沒有環境、外師又太貴」。
+        本頁整理 YouTube 頻道 <strong>Brain 學霸</strong> 兩支 7 天實測影片的完整做法與說明欄細節，
+        帶你用 <strong>ChatGPT 語音模式</strong> 與 <strong>Gemini Live 多模態鏡頭</strong>，在家打造零壓力的全英語練習環境。
+      </p>
+
+      <div class="formula-bar">
+        <span class="formula-label">自學成功公式</span>
+        <span class="formula-chip">1. 給角色人設</span>
+        <span class="formula-plus">+</span>
+        <span class="formula-chip">2. 限制短句互動</span>
+        <span class="formula-plus">+</span>
+        <span class="formula-chip">3. 要求即時糾錯</span>
+        <span class="formula-plus">+</span>
+        <span class="formula-chip">4. 立刻複誦輸出</span>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#chatgpt">📞 ChatGPT 3 組提示詞</a>
+        <a class="btn btn-sky" href="#gemini">📷 Gemini Live 3 組提示詞</a>
+        <button class="btn btn-outline" type="button" id="copyAllBtn">📋 一鍵複製全部 6 組提示詞</button>
+      </div>
+    </section>
+
+    <!-- Section 1: Core Mindset -->
+    <section class="section" id="mindset">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag tag-mint">STEP 0 · 開始前必懂</span>
+          <h2 class="sec-title">為什麼多數人用 AI 練口說會失敗？</h2>
+          <p class="sec-desc">先搞懂四個底層觀念，再複製提示詞，練習效果才會翻倍。</p>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="mini-card">
+          <div class="mini-icon" style="background:var(--mint-l);color:var(--mint-d);">🧠</div>
+          <h3>區分「學得」與「習得」</h3>
+          <p>在學校背單字、學文法是「學得」；在真實語境中自然吸收才是「習得」。用 AI 打造的正是每日沉浸的習得環境。</p>
+        </div>
+        <div class="mini-card">
+          <div class="mini-icon" style="background:var(--sky-l);color:var(--sky-d);">💬</div>
+          <h3>別當搜尋引擎一問一答</h3>
+          <p>單純問一句答一句只是問答，不是對話。必須用指令工程（Prompt Engineering）設定角色與簡短回覆規則。</p>
+        </div>
+        <div class="mini-card">
+          <div class="mini-icon" style="background:var(--sun-l);color:var(--sun-d);">🎯</div>
+          <h3>沒有回饋的重複無效</h3>
+          <p>刻意練習的核心在於「即時回饋」。只顧著說卻沒人糾正，只會變成「更流利地講出中式英文」。</p>
+        </div>
+        <div class="mini-card">
+          <div class="mini-icon" style="background:var(--violet-l);color:var(--violet-d);">🔁</div>
+          <h3>看過是輸入，唸出來才是輸出</h3>
+          <p>AI 幫你改成母語句型後，一定要<strong>立刻模仿再唸一遍</strong>，才能把短期記憶轉化為長期肌肉記憶。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: ChatGPT -->
+    <section class="section" id="chatgpt">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag tag-mint">PART 1 · 像「打電話」的口說教練</span>
+          <h2 class="sec-title">ChatGPT 7 天封閉式口說訓練（3 組提示詞）</h2>
+          <p class="sec-desc">適合想要「打破翻譯腔、突破簡單詞彙舒適圈、強化句型自然度」的學習者。</p>
+        </div>
+      </div>
+
+      <div class="rules-strip">
+        <div class="rule-pill">
+          <strong>規則 1｜每日 30 分鐘</strong>
+          <span>每天至少與 ChatGPT 語音通話半小時，維持開口頻率。</span>
+        </div>
+        <div class="rule-pill">
+          <strong>規則 2｜全程禁用中文</strong>
+          <span>遇到不會講的詞，強迫自己用簡單英文解釋英文。</span>
+        </div>
+        <div class="rule-pill">
+          <strong>規則 3｜逐句打分糾錯</strong>
+          <span>把 AI 設成嚴格教練，不只陪聊，每一輪都要即時回饋。</span>
+        </div>
+      </div>
+
+      <div class="stage-stack">
+        <!-- Prompt 1 -->
+        <article class="stage-card">
+          <div class="stage-top">
+            <div>
+              <span class="stage-badge tag-mint">ChatGPT · Prompt 1（Day 1）</span>
+              <h3 class="stage-title">設定 Native Friend 人設，打破翻譯腔</h3>
+            </div>
+            <span class="stage-goal">🎯 目標：有來有往＋即時糾錯</span>
+          </div>
+          <p class="stage-body">
+            要求 AI 像母語朋友隨意聊天、<strong>不要長篇大論</strong>，並於每次回覆後立刻糾正文法錯誤。
+            第一天對著機器開口通常最不習慣，但即時修正能迅速把中式直譯轉成道地口語。
+          </p>
+          <div class="example-box">
+            <div class="ex-title">✨ 影片實測改寫範例（中式直譯 → 母語表達）</div>
+            <div class="ba-row">
+              <span class="ba-before">I want to go to the supermarket.</span>
+              <span class="ba-arrow">→</span>
+              <span class="ba-after">I'm thinking of heading to the supermarket.</span>
+            </div>
+            <div class="ba-row">
+              <span class="ba-before">...what is lack on me.</span>
+              <span class="ba-arrow">→</span>
+              <span class="ba-after">I'm not sure what I'm short on / what I need.</span>
+            </div>
+          </div>
+          <div class="prompt-box">
+            <div class="prompt-bar">
+              <span class="prompt-label">Prompt #1 · Native Friend</span>
+              <button class="copy-btn" type="button" data-copy-target="prompt-1">📋 複製提示詞</button>
+            </div>
+            <pre class="prompt-code" id="prompt-1">Let's practice speaking English.
+Act like a native-speaker friend and chat casually.
+Do not give me long lectures.
+Keep your responses short and natural.
+Most importantly, correct my grammar mistakes after every response.</pre>
+          </div>
+          <p class="prompt-zh">中文意思：我們來練習說英文吧。像母語朋友一樣隨意聊天，不要長篇大論，保持回答簡短自然。最重要的是，每次回覆後都要糾正我的文法錯誤。</p>
+        </article>
+
+        <!-- Prompt 2 -->
+        <article class="stage-card">
+          <div class="stage-top">
+            <div>
+              <span class="stage-badge tag-mint">ChatGPT · Prompt 2（Day 2–3）</span>
+              <h3 class="stage-title">用 Role-play 角色扮演，強迫進入情境思考</h3>
+            </div>
+            <span class="stage-goal">🎯 目標：從「翻譯」轉為「解決問題」</span>
+          </div>
+          <p class="stage-body">
+            停止漫無目的的閒聊，設計一個有壓力的具體情境，甚至請 AI <strong>「刁難你（give me a hard time）」</strong>。
+            當你專注在處理問題（例如找不到飯店訂房號碼）時，會自然忘記對文法的恐懼，達成語言學所說的<strong>降低情感過濾（Affective Filter）</strong>。
+          </p>
+          <div class="prompt-box">
+            <div class="prompt-bar">
+              <span class="prompt-label">Prompt #2 · Role-play（五星級飯店入住危機）</span>
+              <button class="copy-btn" type="button" data-copy-target="prompt-2">📋 複製提示詞</button>
+            </div>
+            <pre class="prompt-code" id="prompt-2">Let's do a role play.
+You're the front desk staff at a five-star hotel.
+I'm a guest trying to check in,
+but I can't find my reservation.
+Please give me a hard time.</pre>
+          </div>
+          <p class="prompt-zh">中文意思：我們來做角色扮演。你是五星級飯店櫃檯人員，我是準備入住的房客，但我找不到訂房紀錄。請刁難我。（情境可自由替換為餐廳點錯餐、機場改簽、面試追問等）</p>
+        </article>
+
+        <!-- Prompt 3 -->
+        <article class="stage-card">
+          <div class="stage-top">
+            <div>
+              <span class="stage-badge tag-mint">ChatGPT · Prompt 3（Day 4–6）</span>
+              <h3 class="stage-title">用 Score &amp; Rewrite 機制，強迫升級詞彙與表達</h3>
+            </div>
+            <span class="stage-goal">🎯 目標：跳出 good / bad / happy 舒適圈</span>
+          </div>
+          <p class="stage-body">
+            練到第 4 天通常會遇到瓶頸：敢開口了，卻都在重複簡單字。此時改用「打分＋重寫」循環——
+            AI 提問 → 你回答 → AI 給 1–10 分並示範母語說法 → <strong>你立刻模仿新句子重唸一遍</strong>，真正把詞彙升級內化。
+          </p>
+          <div class="example-box">
+            <div class="ex-title">✨ 影片實測升級範例（Day 5–7）</div>
+            <div class="ba-row">
+              <span class="ba-before">I am very tired.（6 分）</span>
+              <span class="ba-arrow">→</span>
+              <span class="ba-after">I'm absolutely drained. / I'm exhausted.</span>
+            </div>
+            <div class="ba-row">
+              <span class="ba-before">描述工作壓力頻繁停頓</span>
+              <span class="ba-arrow">→</span>
+              <span class="ba-after">自然使用 overwhelmed，語速變快且語調有起伏</span>
+            </div>
+          </div>
+          <div class="prompt-box">
+            <div class="prompt-bar">
+              <span class="prompt-label">Prompt #3 · Score &amp; Rewrite</span>
+              <button class="copy-btn" type="button" data-copy-target="prompt-3">📋 複製提示詞</button>
+            </div>
+            <pre class="prompt-code" id="prompt-3">I will answer your question.
+Score my answer from 1 to 10 for fluency and naturalness.
+Then, tell me exactly which words sounded unnatural and suggest a better, native way to say it.</pre>
+          </div>
+          <p class="prompt-zh">中文意思：我會回答你的問題。請就流暢度與自然度給我的答案打 1 到 10 分。接著明確告訴我哪些字詞聽起來不自然，並建議更道地的母語說法。</p>
+        </article>
+      </div>
+
+      <div class="callout callout-sun">
+        <strong>💡 ChatGPT 實測結論與客觀侷限：健身房 vs. 賽場</strong>
+        面對真人外師擔心講錯顯笨，容易耗掉一半腦力；對 ChatGPT 則完全零社交壓力，同一句練 20 遍也不怕對方不耐煩。
+        但它仍缺乏眼神與肢體語言，且語音在諷刺、幽默等細微情感上不及真人——請把 AI 當成<strong>「健身房」</strong>，最終仍要走進真實世界<strong>「賽場」</strong>與真人交流。
+      </div>
+    </section>
+
+    <!-- Section 3: Gemini Live -->
+    <section class="section" id="gemini">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag tag-sky">PART 2 · 像「視訊通話」的生活環境導師</span>
+          <h2 class="sec-title">Gemini Live 7 天多模態沉浸式挑戰（3 組提示詞）</h2>
+          <p class="sec-desc">善用 Gemini Live 鏡頭、螢幕辨識與隨時插嘴（Interruptible）特性，不出國也能把生活變成全英語角。</p>
+        </div>
+      </div>
+
+      <div class="rules-strip">
+        <div class="rule-pill sky">
+          <strong>唯一核心原則</strong>
+          <span>Everything I see, I say in English——看到什麼就用英文說。</span>
+        </div>
+        <div class="rule-pill sky">
+          <strong>不會講就直接拍</strong>
+          <span>開啟 Gemini Live 鏡頭當第二雙眼睛，免查字典即問即學。</span>
+        </div>
+        <div class="rule-pill sky">
+          <strong>三階段沉浸菜單</strong>
+          <span>看圖擴充詞彙 → 魔鬼辯論練反應 → 讀新聞練即時糾錯。</span>
+        </div>
+      </div>
+
+      <div class="stage-stack">
+        <!-- Prompt 4 -->
+        <article class="stage-card">
+          <div class="stage-top">
+            <div>
+              <span class="stage-badge tag-sky">Gemini Live · Prompt 4（Day 1–2）</span>
+              <h3 class="stage-title">Visual Vocabulary｜看圖說話模式</h3>
+            </div>
+            <span class="stage-goal">🎯 適合：建立具體名詞庫，跳過中文翻譯</span>
+          </div>
+          <p class="stage-body">
+            讓視覺直接連結英文，不只問「這是什麼」，還強制 Gemini 補充 <strong>3 個描述質地或外觀的形容詞</strong>。
+            作者實測對著炒鍋煎蛋與街頭消防捲盤、電動車充電車位、反光鏡提問，結合真實畫面記下的詞彙遠比死背單字書深刻。
+          </p>
+          <div class="example-box sky">
+            <div class="ex-title">🍳 影片實測案例：對著炒鍋煎蛋問 Gemini，立刻學會 6 個質感形容詞</div>
+            <div class="word-chips">
+              <span class="word-chip">delicate（細嫩的）</span>
+              <span class="word-chip">glossy（有光澤的）</span>
+              <span class="word-chip">sizzling（滋滋作響的）</span>
+              <span class="word-chip">crispy（酥脆的）</span>
+              <span class="word-chip">golden（金黃的）</span>
+              <span class="word-chip">porous（多孔隙的）</span>
+            </div>
+          </div>
+          <div class="prompt-box">
+            <div class="prompt-bar">
+              <span class="prompt-label">Prompt #4 · Visual Vocabulary</span>
+              <button class="copy-btn" type="button" data-copy-target="prompt-4">📋 複製提示詞</button>
+            </div>
+            <pre class="prompt-code" id="prompt-4">I will show you things around me. Tell me what they are, and give me 3 adjectives to describe their texture or look. Don't just give me the name.</pre>
+          </div>
+          <p class="prompt-zh">中文意思：我會秀給你看周圍的東西。告訴我那是什麼，並給我 3 個形容詞來描述它的質地或外觀。不要只告訴我名字。</p>
+        </article>
+
+        <!-- Prompt 5 with interactive topic customizer -->
+        <article class="stage-card">
+          <div class="stage-top">
+            <div>
+              <span class="stage-badge tag-sky">Gemini Live · Prompt 5（Day 3–5）</span>
+              <h3 class="stage-title">The Devil's Advocate｜魔鬼辯論模式（支援互動自訂主題）</h3>
+            </div>
+            <span class="stage-goal">🎯 適合：訓練反應速度與流利度</span>
+          </div>
+          <p class="stage-body">
+            善用 Gemini Live <strong>可隨時打斷（Interruptible）</strong> 的即時語音，設定一個立場讓它全力反對你；
+            猶豫太久還會被它插嘴追擊，強迫自己持續輸出並同時訓練聽力輸入。
+            <br><small>（實測小提醒：若當下網路訊號不穩，偶爾會出現等待回應的短暫延遲。）</small>
+          </p>
+
+          <div class="customizer">
+            <div class="customizer-head">⚡ 互動自訂辯論主題（點選或輸入，下方提示詞即時更新）</div>
+            <div class="topic-chips" id="topicChips">
+              <button type="button" class="topic-chip active" data-topic="Coffee is better than Tea">咖啡比茶好</button>
+              <button type="button" class="topic-chip" data-topic="Cats are better pets than dogs">養貓比養狗好</button>
+              <button type="button" class="topic-chip" data-topic="AI helps students learn better">AI 能幫學生學更好</button>
+              <button type="button" class="topic-chip" data-topic="Working from home is better than working in an office">在家工作比進辦公室好</button>
+              <button type="button" class="topic-chip" data-topic="E-books are better than paper books">電子書比紙本書好</button>
+            </div>
+            <div class="customizer-row">
+              <input type="text" class="topic-input" id="debateTopicInput" value="Coffee is better than Tea" aria-label="自訂英文辯論主題" placeholder="輸入你的英文主張，例如：Morning study is better than night study">
+              <label class="slow-toggle">
+                <input type="checkbox" id="slowToggle">
+                <span>初學者模式：加上放慢語速提示</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="prompt-box">
+            <div class="prompt-bar">
+              <span class="prompt-label">Prompt #5 · The Devil's Advocate</span>
+              <button class="copy-btn" type="button" data-copy-target="prompt-5">📋 複製提示詞</button>
+            </div>
+            <pre class="prompt-code" id="prompt-5">Let's debate. I think [Coffee is better than Tea]. You disagree with me. Keep your answers short and conversational. Interrupt me if I hesitate too long.</pre>
+          </div>
+          <p class="prompt-zh">中文意思：我們來辯論。我認為［咖啡比茶好］。你要反對我。保持回答簡短且口語化。如果我猶豫太久，請打斷我。（中括號內主題可隨意替換）</p>
+        </article>
+
+        <!-- Prompt 6 -->
+        <article class="stage-card">
+          <div class="stage-top">
+            <div>
+              <span class="stage-badge tag-sky">Gemini Live · Prompt 6（Day 6–7）</span>
+              <h3 class="stage-title">Context Explorer｜情境糾錯模式</h3>
+            </div>
+            <span class="stage-goal">🎯 適合：閱讀新聞、影片總結練習</span>
+          </div>
+          <p class="stage-body">
+            開啟鏡頭對準電腦螢幕（或分享畫面），讓連網的 Gemini 先讀懂你正在看的英文新聞，再由你用自己的英文口頭總結。
+            它會依據文章上下文即時糾正誤用單字，並補充你漏掉的關鍵術語（例如影片實測文章中的 <code>chapter prompts</code>）。
+          </p>
+          <div class="prompt-box">
+            <div class="prompt-bar">
+              <span class="prompt-label">Prompt #6 · Context Explorer</span>
+              <button class="copy-btn" type="button" data-copy-target="prompt-6">📋 複製提示詞</button>
+            </div>
+            <pre class="prompt-code" id="prompt-6">I'm going to summarize this news article I'm reading. If I misuse any word based on the context, correct me immediately.</pre>
+          </div>
+          <p class="prompt-zh">中文意思：我要總結我正在讀的這篇新聞。如果我根據上下文用錯了任何單字，請立刻糾正我。</p>
+        </article>
+      </div>
+
+      <!-- Timestamps card -->
+      <div class="card" style="margin-top: 20px;">
+        <h3 style="font-size: 17px; margin-bottom: 4px;">⏱️ 影片二章節時間軸速查（點擊直接跳至原片對應位置）</h3>
+        <p style="font-size: 14px; color: var(--ink2);">註：說明欄與章節標示為 Day 1–2／Day 3–5／Day 6–7；旁白口述為第 1–3 天／第 4–5 天／第 6–7 天，訓練內容完全一致。</p>
+        <div class="ts-grid">
+          <a class="ts-item" href="https://youtu.be/o5u-Uymqvvs?t=0" target="_blank" rel="noopener"><span class="ts-time">0:00</span><span>挑戰開始：Gemini 也能「看」得見？</span></a>
+          <a class="ts-item" href="https://youtu.be/o5u-Uymqvvs?t=50" target="_blank" rel="noopener"><span class="ts-time">0:50</span><span>為什麼選 Gemini Live？（沉浸式 vs 電話教學）</span></a>
+          <a class="ts-item" href="https://youtu.be/o5u-Uymqvvs?t=135" target="_blank" rel="noopener"><span class="ts-time">2:15</span><span>Day 1–2：看到什麼說什麼（Point &amp; Speak）</span></a>
+          <a class="ts-item" href="https://youtu.be/o5u-Uymqvvs?t=270" target="_blank" rel="noopener"><span class="ts-time">4:30</span><span>Day 3–5：刺激的插嘴辯論（Live Debate）</span></a>
+          <a class="ts-item" href="https://youtu.be/o5u-Uymqvvs?t=405" target="_blank" rel="noopener"><span class="ts-time">6:45</span><span>Day 6–7：閱讀與即時糾錯（Real-time Feedback）</span></a>
+          <a class="ts-item" href="https://youtu.be/o5u-Uymqvvs?t=510" target="_blank" rel="noopener"><span class="ts-time">8:30</span><span>結論：Gemini vs ChatGPT 誰才是口語王者？</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Comparison + 7-Day Tracker -->
+    <section class="section" id="compare">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag tag-violet">PART 3 · 選擇指南與實戰計畫</span>
+          <h2 class="sec-title">ChatGPT vs. Gemini Live 怎麼選？＋7 天混合打卡表</h2>
+          <p class="sec-desc">兩個工具各有所長，不必二選一，依練習目標混搭效果最好。</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 18%;">比較面向</th>
+              <th class="col-chat" style="width: 41%;">📞 ChatGPT 語音模式</th>
+              <th class="col-gem" style="width: 41%;">📷 Gemini Live（多模態）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>互動隱喻</strong></td>
+              <td class="col-chat">像打電話給一對一外師</td>
+              <td class="col-gem">像視訊通話的生活導師</td>
+            </tr>
+            <tr>
+              <td><strong>核心優勢</strong></td>
+              <td class="col-chat">邏輯推理較強、句型打分與母語重寫精準、適合深挖表達</td>
+              <td class="col-gem">鏡頭沉浸感強、語音情感變化自然、支援即時打斷與看圖／看螢幕</td>
+            </tr>
+            <tr>
+              <td><strong>已知限制</strong></td>
+              <td class="col-chat">無視覺輸入與非語言訊號、語音仍略帶細微機械感</td>
+              <td class="col-gem">較依賴穩定網路連線，偶有訊號等待停頓</td>
+            </tr>
+            <tr>
+              <td><strong>最推薦用途</strong></td>
+              <td class="col-chat">雅思寫作、深度文法糾錯、角色扮演、詞彙升級（Score &amp; Rewrite）</td>
+              <td class="col-gem">日常生活口說、初學者建立具體名詞庫、即時反應辯論、新聞口頭總結</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Interactive 7-Day Checklist -->
+      <div class="tracker-card">
+        <div class="tracker-head">
+          <div>
+            <h3 style="font-size: 18.5px;">✅ 7 天混合實戰打卡表（自動儲存在本機瀏覽器）</h3>
+            <p style="font-size: 14px; color: var(--ink2);" id="progressText">已完成 0 / 7 天——勾選每天完成的練習，把輸入變成輸出！</p>
+          </div>
+          <button type="button" class="reset-btn" id="resetTrackerBtn">重設勾選</button>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+        <div class="check-list" id="checkList">
+          <label class="check-item" data-day="1">
+            <input type="checkbox">
+            <div>
+              <strong>Day 1｜破冰暖身（Prompt #1 或 #4）</strong>
+              <span>與 ChatGPT 開啟 Native Friend 聊 15–30 分鐘，或用 Gemini Live 拍家裡 10 樣物品學 30 個形容詞。</span>
+            </div>
+          </label>
+          <label class="check-item" data-day="2">
+            <input type="checkbox">
+            <div>
+              <strong>Day 2｜看圖直連（Prompt #4）</strong>
+              <span>出門或煮飯時開啟 Gemini Live，實踐 Everything I see, I say in English，遇到新字當場複誦 3 遍。</span>
+            </div>
+          </label>
+          <label class="check-item" data-day="3">
+            <input type="checkbox">
+            <div>
+              <strong>Day 3｜情境抗壓（Prompt #2）</strong>
+              <span>用 ChatGPT 進行飯店入住 Role-play，請對方刁難自己，練習在緊張下直接用英文解決問題。</span>
+            </div>
+          </label>
+          <label class="check-item" data-day="4">
+            <input type="checkbox">
+            <div>
+              <strong>Day 4｜魔鬼辯論（Prompt #5）</strong>
+              <span>選一個生活立場與 Gemini Live 辯論，挑戰被插嘴也不冷場，持續輸出想法。</span>
+            </div>
+          </label>
+          <label class="check-item" data-day="5">
+            <input type="checkbox">
+            <div>
+              <strong>Day 5｜詞彙升級（Prompt #3）</strong>
+              <span>用 ChatGPT 開啟 Score &amp; Rewrite，至少挑 5 句低於 8 分的回答，模仿母語句型大聲重唸。</span>
+            </div>
+          </label>
+          <label class="check-item" data-day="6">
+            <input type="checkbox">
+            <div>
+              <strong>Day 6｜新聞口頭總結（Prompt #6）</strong>
+              <span>挑一篇英文短新聞開螢幕讓 Gemini Live 看，口頭摘要大意並請它依上下文即時糾錯。</span>
+            </div>
+          </label>
+          <label class="check-item" data-day="7">
+            <input type="checkbox">
+            <div>
+              <strong>Day 7｜成果對比回顧（自選 Prompt）</strong>
+              <span>重新聊一次 Day 1 聊過的主題，錄音比對語速、停頓次數與詞彙豐富度的進步！</span>
+            </div>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: References -->
+    <section class="section" id="sources">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag tag-sun">參考出處與延伸閱讀</span>
+          <h2 class="sec-title">原影片與作者附錄資源</h2>
+          <p class="sec-desc">本教學頁內容與六組提示詞均整理自 YouTube 頻道 <strong>Brain 學霸</strong> 之公開影片與說明欄。</p>
+        </div>
+      </div>
+
+      <div class="ref-grid">
+        <a class="ref-card" href="https://youtu.be/xfgqnBsCYXA" target="_blank" rel="noopener">
+          <div>
+            <div class="ref-k">YouTube 影片一 · 2026-02-12</div>
+            <h3>我用 ChatGPT 當口語外教 7 天，結果比真人還狠，結果驚掉下巴！</h3>
+          </div>
+          <span class="ref-go">前往觀看原片 →</span>
+        </a>
+        <a class="ref-card" href="https://youtu.be/o5u-Uymqvvs" target="_blank" rel="noopener">
+          <div>
+            <div class="ref-k">YouTube 影片二 · 2026-02-26</div>
+            <h3>7 天沉浸式英語挑戰｜Gemini Live 真的是你的最佳英語夥伴嗎？</h3>
+          </div>
+          <span class="ref-go">前往觀看原片 →</span>
+        </a>
+        <a class="ref-card" href="https://lianxp.gumroad.com/l/nwqpr" target="_blank" rel="noopener">
+          <div>
+            <div class="ref-k">影片說明欄附錄 · 外部資源</div>
+            <h3>100 篇 TED 演講 PDF 100LS 影子跟讀訓練素材</h3>
+          </div>
+          <span class="ref-go">查看作者說明欄連結 →</span>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <p>整理自 YouTube 頻道「Brain 學霸」公開教學影片｜僅供英語自學與教學參考使用</p>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">已複製提示詞</div>
+
+  <script>
+    // Reading progress bar
+    const progressBar = document.getElementById('readProgress');
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      progressBar.style.width = Math.min(100, Math.max(0, pct)) + '%';
+    }, { passive: true });
+
+    // Active nav highlight
+    const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
+    const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
+        }
+      });
+    }, { rootMargin: '-25% 0px -65% 0px' });
+    sections.forEach(s => observer.observe(s));
+
+    // Toast helper
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+    }
+
+    // Robust copy function
+    async function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return;
+      }
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+
+    // Wire individual prompt copy buttons
+    document.querySelectorAll('[data-copy-target]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const target = document.getElementById(btn.dataset.copyTarget);
+        if (!target) return;
+        try {
+          await copyText(target.textContent.trim());
+          const orig = btn.textContent;
+          btn.textContent = '✓ 已複製';
+          btn.classList.add('copied');
+          showToast('已複製提示詞，可以直接貼給 AI 使用！');
+          setTimeout(() => {
+            btn.textContent = orig;
+            btn.classList.remove('copied');
+          }, 1800);
+        } catch (err) {
+          showToast('複製失敗，請手動選取文字複製');
+        }
+      });
+    });
+
+    // Debate prompt live customizer
+    const topicInput = document.getElementById('debateTopicInput');
+    const slowToggle = document.getElementById('slowToggle');
+    const prompt5El = document.getElementById('prompt-5');
+    const topicChipBtns = Array.from(document.querySelectorAll('#topicChips .topic-chip'));
+
+    function updateDebatePrompt() {
+      const topic = (topicInput.value || 'Coffee is better than Tea').trim();
+      const slowPart = slowToggle.checked ? ' Make sure you speak slowly.' : '';
+      prompt5El.textContent = `Let's debate. I think [${topic}]. You disagree with me. Keep your answers short and conversational. Interrupt me if I hesitate too long.${slowPart}`;
+      topicChipBtns.forEach(c => c.classList.toggle('active', c.dataset.topic === topic));
+    }
+
+    topicChipBtns.forEach(chip => {
+      chip.addEventListener('click', () => {
+        topicInput.value = chip.dataset.topic;
+        updateDebatePrompt();
+      });
+    });
+    topicInput.addEventListener('input', updateDebatePrompt);
+    slowToggle.addEventListener('change', updateDebatePrompt);
+
+    // Copy all 6 prompts button
+    document.getElementById('copyAllBtn').addEventListener('click', async () => {
+      const titles = [
+        '【ChatGPT #1｜Native Friend 打破翻譯腔】',
+        '【ChatGPT #2｜Role-play 情境模擬】',
+        '【ChatGPT #3｜Score & Rewrite 打分重寫】',
+        '【Gemini Live #4｜Visual Vocabulary 看圖說話】',
+        '【Gemini Live #5｜The Devil\'s Advocate 魔鬼辯論】',
+        '【Gemini Live #6｜Context Explorer 閱讀新聞即時糾錯】'
+      ];
+      const combined = titles.map((t, idx) => {
+        const el = document.getElementById('prompt-' + (idx + 1));
+        return `${t}\n${el ? el.textContent.trim() : ''}`;
+      }).join('\n\n---\n\n');
+      try {
+        await copyText(combined);
+        showToast('已複製全部 6 組提示詞！');
+      } catch (err) {
+        showToast('複製失敗，請改用各卡片按鈕複製');
+      }
+    });
+
+    // 7-Day localStorage checklist
+    const STORAGE_KEY = 'ai_english_7day_tracker_v1';
+    const checkItems = Array.from(document.querySelectorAll('#checkList .check-item'));
+    const progressFill = document.getElementById('progressFill');
+    const progressText = document.getElementById('progressText');
+
+    function loadTracker() {
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) { saved = {}; }
+      checkItems.forEach(item => {
+        const cb = item.querySelector('input[type="checkbox"]');
+        const checked = !!saved[item.dataset.day];
+        cb.checked = checked;
+        item.classList.toggle('done', checked);
+      });
+      renderProgress();
+    }
+
+    function saveTracker() {
+      const state = {};
+      checkItems.forEach(item => {
+        state[item.dataset.day] = item.querySelector('input[type="checkbox"]').checked;
+      });
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function renderProgress() {
+      const done = checkItems.filter(i => i.querySelector('input[type="checkbox"]').checked).length;
+      const total = checkItems.length;
+      progressFill.style.width = ((done / total) * 100) + '%';
+      progressText.textContent = done === total
+        ? `🎉 太棒了！已完成 ${done} / ${total} 天挑戰，記得找真人檢驗實戰成果！`
+        : `已完成 ${done} / ${total} 天——勾選每天完成的練習，把輸入變成輸出！`;
+    }
+
+    checkItems.forEach(item => {
+      const cb = item.querySelector('input[type="checkbox"]');
+      cb.addEventListener('change', () => {
+        item.classList.toggle('done', cb.checked);
+        saveTracker();
+        renderProgress();
+      });
+    });
+
+    document.getElementById('resetTrackerBtn').addEventListener('click', () => {
+      checkItems.forEach(item => {
+        item.querySelector('input[type="checkbox"]').checked = false;
+        item.classList.remove('done');
+      });
+      saveTracker();
+      renderProgress();
+      showToast('已重設 7 天打卡進度');
+    });
+
+    loadTracker();
+  </script>
+</body>
+</html>
