@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI 英語口說 7 天實戰教學｜ChatGPT × Gemini Live 提示詞全攻略</title>
+  <title>AI 英語口說 7 天實戰與自學工具全攻略｜ChatGPT × Gemini Live × 推薦 App</title>
   <style>
     :root {
       --bg: #e9f6f2;
@@ -53,7 +53,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Decorative background blobs */
     .bg-blobs {
       position: fixed;
       inset: 0;
@@ -76,19 +75,17 @@
       50% { transform: translate(22px, 14px); }
     }
 
-    /* Reading progress bar */
     .read-progress {
       position: fixed;
       top: 0;
       left: 0;
       height: 5px;
       width: 0%;
-      background: linear-gradient(90deg, var(--mint), var(--sky));
+      background: linear-gradient(90deg, var(--mint), var(--sky), var(--violet));
       z-index: 1200;
       transition: width 0.08s linear;
     }
 
-    /* Sticky nav */
     .top-nav {
       position: sticky;
       top: 0;
@@ -154,15 +151,15 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
     }
     .nav-links a {
       text-decoration: none;
       color: var(--ink2);
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 999px;
       transition: background 0.15s ease, color 0.15s ease;
     }
@@ -171,7 +168,6 @@
       color: var(--mint-d);
     }
 
-    /* Container */
     .container {
       position: relative;
       z-index: 1;
@@ -223,8 +219,8 @@
     }
     .hero-sub {
       color: var(--ink2);
-      font-size: 16.5px;
-      max-width: 780px;
+      font-size: 16px;
+      max-width: 820px;
       margin-bottom: 22px;
     }
     .formula-bar {
@@ -256,14 +252,11 @@
       font-weight: 700;
       color: var(--ink);
     }
-    .formula-plus {
-      color: var(--mint);
-      font-weight: 900;
-    }
+    .formula-plus { color: var(--mint); font-weight: 900; }
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 11px;
     }
     .btn {
       display: inline-flex;
@@ -275,8 +268,8 @@
       text-decoration: none;
       font-family: inherit;
       font-weight: 800;
-      font-size: 14.5px;
-      padding: 11px 20px;
+      font-size: 14px;
+      padding: 11px 19px;
       border-radius: 999px;
       transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
     }
@@ -291,6 +284,11 @@
       color: #fff;
       box-shadow: 0 6px 18px rgba(29, 110, 168, 0.22);
     }
+    .btn-violet {
+      background: linear-gradient(135deg, var(--violet), var(--violet-d));
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(79, 66, 181, 0.22);
+    }
     .btn-outline {
       background: #fff;
       color: var(--ink);
@@ -299,9 +297,7 @@
     .btn-outline:hover { background: var(--surface-soft); border-color: var(--mint); }
 
     /* Section */
-    .section {
-      margin-bottom: 36px;
-    }
+    .section { margin-bottom: 40px; }
     .sec-head {
       display: flex;
       align-items: flex-end;
@@ -323,15 +319,9 @@
     .tag-sky { background: var(--sky-l); color: var(--sky-d); }
     .tag-sun { background: var(--sun-l); color: var(--sun-d); }
     .tag-violet { background: var(--violet-l); color: var(--violet-d); }
-    .sec-title {
-      font-size: clamp(22px, 3vw, 28px);
-      line-height: 1.3;
-    }
-    .sec-desc {
-      color: var(--ink2);
-      font-size: 15px;
-      margin-top: 4px;
-    }
+    .tag-coral { background: var(--coral-l); color: var(--coral-d); }
+    .sec-title { font-size: clamp(22px, 3vw, 28px); line-height: 1.3; }
+    .sec-desc { color: var(--ink2); font-size: 15px; margin-top: 4px; }
 
     /* Cards & Grids */
     .card {
@@ -341,21 +331,9 @@
       padding: 26px 26px 24px;
       box-shadow: var(--shadow-sm);
     }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-    }
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
-    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 
     .mini-card {
       background: var(--surface);
@@ -374,17 +352,79 @@
       font-weight: 800;
       margin-bottom: 12px;
     }
-    .mini-card h3 {
-      font-size: 16.5px;
-      margin-bottom: 6px;
+    .mini-card h3 { font-size: 16.5px; margin-bottom: 6px; }
+    .mini-card p { font-size: 14.5px; color: var(--ink2); line-height: 1.65; }
+
+    /* App review cards */
+    .app-card {
+      background: var(--surface);
+      border: 2px solid var(--line);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
-    .mini-card p {
-      font-size: 14.5px;
+    .app-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .app-name { font-size: 19px; font-weight: 800; }
+    .metaphor-pill {
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 3px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .pros-cons {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 14px;
       color: var(--ink2);
-      line-height: 1.65;
+    }
+    .pros-cons li { padding-left: 22px; position: relative; }
+    .pros-cons li.pro::before { content: "✓"; position: absolute; left: 0; color: var(--leaf-d); font-weight: 900; }
+    .pros-cons li.con::before { content: "△"; position: absolute; left: 0; color: var(--coral-d); font-weight: 900; }
+    .app-fit {
+      margin-top: auto;
+      padding: 10px 13px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--line);
+      font-size: 13.5px;
+      color: var(--ink);
+      font-weight: 700;
     }
 
-    /* Rules banner */
+    /* 4-step pills */
+    .step4-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 14px 0 16px;
+    }
+    .step4-box {
+      background: var(--violet-l);
+      border: 1.5px solid #d2cbf9;
+      border-radius: 14px;
+      padding: 13px 14px;
+    }
+    .step4-num {
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--violet-d);
+      margin-bottom: 4px;
+    }
+    .step4-box strong { display: block; font-size: 14.5px; margin-bottom: 2px; }
+    .step4-box span { font-size: 13px; color: var(--ink2); }
+
+    /* Rules strip */
     .rules-strip {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -400,22 +440,12 @@
       box-shadow: var(--shadow-sm);
     }
     .rule-pill.sky { border-left-color: var(--sky); }
-    .rule-pill strong {
-      display: block;
-      font-size: 15px;
-      margin-bottom: 3px;
-    }
-    .rule-pill span {
-      font-size: 14px;
-      color: var(--ink2);
-    }
+    .rule-pill.violet { border-left-color: var(--violet); }
+    .rule-pill strong { display: block; font-size: 15px; margin-bottom: 3px; }
+    .rule-pill span { font-size: 14px; color: var(--ink2); }
 
-    /* Stage / Prompt Card */
-    .stage-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
+    /* Stage / Prompt Cards */
+    .stage-stack { display: flex; flex-direction: column; gap: 20px; }
     .stage-card {
       background: var(--surface);
       border: 2px solid var(--line);
@@ -441,10 +471,7 @@
       border-radius: 999px;
       margin-bottom: 8px;
     }
-    .stage-title {
-      font-size: 20px;
-      line-height: 1.35;
-    }
+    .stage-title { font-size: 20px; line-height: 1.35; }
     .stage-goal {
       font-size: 13.5px;
       font-weight: 700;
@@ -455,14 +482,10 @@
       border-radius: 12px;
       white-space: nowrap;
     }
-    .stage-body {
-      color: var(--ink2);
-      font-size: 15px;
-      margin-bottom: 16px;
-    }
+    .stage-body { color: var(--ink2); font-size: 15px; margin-bottom: 16px; }
     .stage-body strong { color: var(--ink); }
 
-    /* Before/After example box */
+    /* Example Box */
     .example-box {
       background: var(--surface-soft);
       border: 1.5px solid var(--line);
@@ -476,15 +499,15 @@
       font-weight: 800;
       color: var(--mint-d);
       margin-bottom: 8px;
-      letter-spacing: 0.02em;
     }
     .example-box.sky .ex-title { color: var(--sky-d); }
+    .example-box.violet .ex-title { color: var(--violet-d); }
     .ba-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      margin-bottom: 6px;
+      margin-bottom: 7px;
     }
     .ba-row:last-child { margin-bottom: 0; }
     .ba-before {
@@ -506,12 +529,7 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 13.5px;
     }
-    .word-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 6px;
-    }
+    .word-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
     .word-chip {
       background: #fff;
       border: 1.5px solid #bfe0f8;
@@ -522,7 +540,7 @@
       font-weight: 700;
     }
 
-    /* Interactive customizer for Debate prompt */
+    /* Interactive customizer */
     .customizer {
       background: var(--sky-l);
       border: 1.5px solid #b6dcf8;
@@ -530,18 +548,18 @@
       padding: 15px 18px;
       margin-bottom: 14px;
     }
+    .customizer.violet {
+      background: var(--violet-l);
+      border-color: #cec6fa;
+    }
     .customizer-head {
       font-size: 13.5px;
       font-weight: 800;
       color: var(--sky-d);
       margin-bottom: 10px;
     }
-    .topic-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
+    .customizer.violet .customizer-head { color: var(--violet-d); }
+    .topic-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
     .topic-chip {
       background: #fff;
       border: 1.5px solid #9fd0f5;
@@ -554,19 +572,12 @@
       cursor: pointer;
       transition: all 0.15s ease;
     }
-    .topic-chip:hover, .topic-chip.active {
-      background: var(--sky);
-      border-color: var(--sky);
-      color: #fff;
-    }
-    .customizer-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-    }
-    .topic-input {
-      flex: 1 1 260px;
+    .topic-chip:hover, .topic-chip.active { background: var(--sky); border-color: var(--sky); color: #fff; }
+    .customizer.violet .topic-chip { border-color: #beb4f5; }
+    .customizer.violet .topic-chip:hover,
+    .customizer.violet .topic-chip.active { background: var(--violet); border-color: var(--violet); color: #fff; }
+    .customizer-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .topic-input, .level-select {
       padding: 9px 13px;
       border-radius: 10px;
       border: 1.5px solid #9fd0f5;
@@ -576,7 +587,10 @@
       color: var(--ink);
       outline: none;
     }
-    .topic-input:focus { border-color: var(--sky-d); box-shadow: 0 0 0 3px rgba(59, 157, 224, 0.18); }
+    .topic-input { flex: 1 1 240px; }
+    .customizer.violet .topic-input,
+    .customizer.violet .level-select { border-color: #beb4f5; }
+    .topic-input:focus, .level-select:focus { box-shadow: 0 0 0 3px rgba(59, 157, 224, 0.18); }
     .slow-toggle {
       display: inline-flex;
       align-items: center;
@@ -654,16 +668,8 @@
       margin-top: 18px;
       font-size: 14.5px;
     }
-    .callout-sun {
-      background: var(--sun-l);
-      border: 1.5px solid #f2d586;
-      color: #5b4104;
-    }
-    .callout-mint {
-      background: var(--mint-l);
-      border: 1.5px solid #a9e5d3;
-      color: #154e41;
-    }
+    .callout-sun { background: var(--sun-l); border: 1.5px solid #f2d586; color: #5b4104; }
+    .callout-coral { background: var(--coral-l); border: 1.5px solid #f5beb6; color: #6e261f; }
     .callout strong { display: block; margin-bottom: 4px; font-size: 15px; }
 
     /* Timestamps */
@@ -707,23 +713,15 @@
       background: var(--surface);
       box-shadow: var(--shadow-sm);
     }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 620px;
-    }
+    table { width: 100%; border-collapse: collapse; min-width: 640px; }
     th, td {
-      padding: 15px 18px;
+      padding: 14px 17px;
       text-align: left;
       border-bottom: 1.5px solid var(--line);
       font-size: 14.5px;
       vertical-align: top;
     }
-    th {
-      background: var(--surface-soft);
-      font-weight: 800;
-      color: var(--ink);
-    }
+    th { background: var(--surface-soft); font-weight: 800; color: var(--ink); }
     tr:last-child td { border-bottom: none; }
     .col-chat { background: rgba(43, 181, 148, 0.05); }
     .col-gem { background: rgba(59, 157, 224, 0.05); }
@@ -760,11 +758,7 @@
       border-radius: 999px;
       transition: width 0.25s ease;
     }
-    .check-list {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
+    .check-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .check-item {
       display: flex;
       align-items: flex-start;
@@ -777,18 +771,8 @@
       transition: all 0.15s ease;
     }
     .check-item:hover { border-color: var(--mint); }
-    .check-item.done {
-      background: var(--leaf-l);
-      border-color: #a9d99d;
-    }
-    .check-item input {
-      margin-top: 4px;
-      width: 18px;
-      height: 18px;
-      accent-color: var(--mint-d);
-      flex-shrink: 0;
-      cursor: pointer;
-    }
+    .check-item.done { background: var(--leaf-l); border-color: #a9d99d; }
+    .check-item input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--mint-d); flex-shrink: 0; cursor: pointer; }
     .check-item strong { display: block; font-size: 14.5px; }
     .check-item span { font-size: 13.5px; color: var(--ink2); }
     .check-item.done strong { text-decoration: line-through; color: var(--leaf-d); }
@@ -806,11 +790,7 @@
     .reset-btn:hover { border-color: var(--coral); color: var(--coral-d); }
 
     /* References / Footer */
-    .ref-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
+    .ref-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
     .ref-card {
       display: flex;
       flex-direction: column;
@@ -838,7 +818,6 @@
       border-top: 1.5px solid var(--line);
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       left: 50%;
@@ -856,19 +835,16 @@
       z-index: 2000;
       transition: opacity 0.2s ease, transform 0.2s ease;
     }
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    @media (max-width: 900px) {
-      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .grid-3, .rules-strip, .ref-grid { grid-template-columns: 1fr; }
+    @media (max-width: 920px) {
+      .grid-4, .step4-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3, .rules-strip { grid-template-columns: 1fr; }
     }
     @media (max-width: 720px) {
       .hero { padding: 28px 20px 24px; }
       .stage-card { padding: 20px 18px; }
-      .grid-2, .ts-grid, .check-list { grid-template-columns: 1fr; }
+      .grid-2, .ts-grid, .check-list, .ref-grid, .step4-grid { grid-template-columns: 1fr; }
       .nav-links { display: none; }
     }
   </style>
@@ -886,7 +862,7 @@
       <div class="brand-group">
         <a class="brand" href="#top">
           <span class="brand-badge">AI</span>
-          <span>AI 英語口說 7 天實戰教學</span>
+          <span>AI 英語自學與工具攻略</span>
         </a>
         <a class="nav-back" href="../#teaching">← 返回教學總覽</a>
       </div>
@@ -894,7 +870,8 @@
         <a href="#mindset">核心心法</a>
         <a href="#chatgpt">ChatGPT 3 階段</a>
         <a href="#gemini">Gemini Live 3 階段</a>
-        <a href="#compare">工具比較與打卡</a>
+        <a href="#apps">推薦自學 App</a>
+        <a href="#compare">工具總覽與打卡</a>
         <a href="#sources">參考出處</a>
       </nav>
     </div>
@@ -903,19 +880,18 @@
   <main class="container" id="top">
     <!-- Hero -->
     <section class="hero">
-      <div class="eyebrow">🎧 零外師預算 · 單頁式自學指南 · 6 組提示詞一鍵複製</div>
-      <h1>AI 英語口說 7 天實戰教學<br>ChatGPT × Gemini Live 提示詞全攻略</h1>
+      <div class="eyebrow">🎧 單頁式自學指南 · 7 組提示詞一鍵複製 · 含 App 選用與跟讀流程</div>
+      <h1>AI 英語口說 7 天實戰與自學工具全攻略<br>ChatGPT × Gemini Live × 推薦 App</h1>
       <p class="hero-sub">
-        很多人學英文卡在「背了很多單字卻開不了口、沒有環境、外師又太貴」。
-        本頁整理 YouTube 頻道 <strong>Brain 學霸</strong> 兩支 7 天實測影片的完整做法與說明欄細節，
-        帶你用 <strong>ChatGPT 語音模式</strong> 與 <strong>Gemini Live 多模態鏡頭</strong>，在家打造零壓力的全英語練習環境。
+        彙整 <strong>Brain 學霸</strong>（ChatGPT 語音、Gemini Live 7 天實測）與 <strong>Whenever English 隨時英語 Wei 老師</strong>（成人自學必備 App 實測與選用建議），
+        從 7 組即用提示詞到單字、翻譯、聽讀工具搭配，幫你在家建立不焦慮、可持續的英語練習系統。
       </p>
 
       <div class="formula-bar">
         <span class="formula-label">自學成功公式</span>
-        <span class="formula-chip">1. 給角色人設</span>
+        <span class="formula-chip">1. 選對 1 款主力工具</span>
         <span class="formula-plus">+</span>
-        <span class="formula-chip">2. 限制短句互動</span>
+        <span class="formula-chip">2. 給角色與短句互動</span>
         <span class="formula-plus">+</span>
         <span class="formula-chip">3. 要求即時糾錯</span>
         <span class="formula-plus">+</span>
@@ -923,9 +899,10 @@
       </div>
 
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#chatgpt">📞 ChatGPT 3 組提示詞</a>
-        <a class="btn btn-sky" href="#gemini">📷 Gemini Live 3 組提示詞</a>
-        <button class="btn btn-outline" type="button" id="copyAllBtn">📋 一鍵複製全部 6 組提示詞</button>
+        <a class="btn btn-primary" href="#chatgpt">📞 ChatGPT 提示詞</a>
+        <a class="btn btn-sky" href="#gemini">📷 Gemini Live 提示詞</a>
+        <a class="btn btn-violet" href="#apps">📱 自學 App 與跟讀法</a>
+        <button class="btn btn-outline" type="button" id="copyAllBtn">📋 一鍵複製全部 7 組提示詞</button>
       </div>
     </section>
 
@@ -934,8 +911,8 @@
       <div class="sec-head">
         <div>
           <span class="sec-tag tag-mint">STEP 0 · 開始前必懂</span>
-          <h2 class="sec-title">為什麼多數人用 AI 練口說會失敗？</h2>
-          <p class="sec-desc">先搞懂四個底層觀念，再複製提示詞，練習效果才會翻倍。</p>
+          <h2 class="sec-title">為什麼多數人用 AI／App 學英文會半途而廢？</h2>
+          <p class="sec-desc">先避開四個常見盲點，再挑工具與複製提示詞，練習效果才會翻倍。</p>
         </div>
       </div>
 
@@ -943,22 +920,22 @@
         <div class="mini-card">
           <div class="mini-icon" style="background:var(--mint-l);color:var(--mint-d);">🧠</div>
           <h3>區分「學得」與「習得」</h3>
-          <p>在學校背單字、學文法是「學得」；在真實語境中自然吸收才是「習得」。用 AI 打造的正是每日沉浸的習得環境。</p>
+          <p>背單字、學文法是「學得」；在語境中自然吸收才是「習得」。用 AI 打造的正是每日沉浸的習得環境。</p>
         </div>
         <div class="mini-card">
           <div class="mini-icon" style="background:var(--sky-l);color:var(--sky-d);">💬</div>
           <h3>別當搜尋引擎一問一答</h3>
-          <p>單純問一句答一句只是問答，不是對話。必須用指令工程（Prompt Engineering）設定角色與簡短回覆規則。</p>
+          <p>單純問答不是對話。必須用指令工程（Prompt Engineering）設定角色、程度與簡短回覆規則。</p>
         </div>
         <div class="mini-card">
           <div class="mini-icon" style="background:var(--sun-l);color:var(--sun-d);">🎯</div>
-          <h3>沒有回饋的重複無效</h3>
-          <p>刻意練習的核心在於「即時回饋」。只顧著說卻沒人糾正，只會變成「更流利地講出中式英文」。</p>
+          <h3>工具貴精不貴多</h3>
+          <p>別一次裝一堆綜合 App！挑 1 款最符合當下目標的，持續練到有感進步再擴充。</p>
         </div>
         <div class="mini-card">
           <div class="mini-icon" style="background:var(--violet-l);color:var(--violet-d);">🔁</div>
           <h3>看過是輸入，唸出來才是輸出</h3>
-          <p>AI 幫你改成母語句型後，一定要<strong>立刻模仿再唸一遍</strong>，才能把短期記憶轉化為長期肌肉記憶。</p>
+          <p>AI 幫你改成母語句型後，一定要<strong>立刻模仿再唸一遍</strong>，才能把短期記憶轉化為肌肉記憶。</p>
         </div>
       </div>
     </section>
@@ -967,8 +944,8 @@
     <section class="section" id="chatgpt">
       <div class="sec-head">
         <div>
-          <span class="sec-tag tag-mint">PART 1 · 像「打電話」的口說教練</span>
-          <h2 class="sec-title">ChatGPT 7 天封閉式口說訓練（3 組提示詞）</h2>
+          <span class="sec-tag tag-mint">PART 1 · 像「打電話」的口說教練（Brain 學霸）</span>
+          <h2 class="sec-title">ChatGPT 7 天封閉式口說訓練（Prompt #1–#3）</h2>
           <p class="sec-desc">適合想要「打破翻譯腔、突破簡單詞彙舒適圈、強化句型自然度」的學習者。</p>
         </div>
       </div>
@@ -993,7 +970,7 @@
         <article class="stage-card">
           <div class="stage-top">
             <div>
-              <span class="stage-badge tag-mint">ChatGPT · Prompt 1（Day 1）</span>
+              <span class="stage-badge tag-mint">ChatGPT · Prompt #1（Day 1）</span>
               <h3 class="stage-title">設定 Native Friend 人設，打破翻譯腔</h3>
             </div>
             <span class="stage-goal">🎯 目標：有來有往＋即時糾錯</span>
@@ -1033,7 +1010,7 @@ Most importantly, correct my grammar mistakes after every response.</pre>
         <article class="stage-card">
           <div class="stage-top">
             <div>
-              <span class="stage-badge tag-mint">ChatGPT · Prompt 2（Day 2–3）</span>
+              <span class="stage-badge tag-mint">ChatGPT · Prompt #2（Day 2–3）</span>
               <h3 class="stage-title">用 Role-play 角色扮演，強迫進入情境思考</h3>
             </div>
             <span class="stage-goal">🎯 目標：從「翻譯」轉為「解決問題」</span>
@@ -1060,7 +1037,7 @@ Please give me a hard time.</pre>
         <article class="stage-card">
           <div class="stage-top">
             <div>
-              <span class="stage-badge tag-mint">ChatGPT · Prompt 3（Day 4–6）</span>
+              <span class="stage-badge tag-mint">ChatGPT · Prompt #3（Day 4–6）</span>
               <h3 class="stage-title">用 Score &amp; Rewrite 機制，強迫升級詞彙與表達</h3>
             </div>
             <span class="stage-goal">🎯 目標：跳出 good / bad / happy 舒適圈</span>
@@ -1094,20 +1071,14 @@ Then, tell me exactly which words sounded unnatural and suggest a better, native
           <p class="prompt-zh">中文意思：我會回答你的問題。請就流暢度與自然度給我的答案打 1 到 10 分。接著明確告訴我哪些字詞聽起來不自然，並建議更道地的母語說法。</p>
         </article>
       </div>
-
-      <div class="callout callout-sun">
-        <strong>💡 ChatGPT 實測結論與客觀侷限：健身房 vs. 賽場</strong>
-        面對真人外師擔心講錯顯笨，容易耗掉一半腦力；對 ChatGPT 則完全零社交壓力，同一句練 20 遍也不怕對方不耐煩。
-        但它仍缺乏眼神與肢體語言，且語音在諷刺、幽默等細微情感上不及真人——請把 AI 當成<strong>「健身房」</strong>，最終仍要走進真實世界<strong>「賽場」</strong>與真人交流。
-      </div>
     </section>
 
     <!-- Section 3: Gemini Live -->
     <section class="section" id="gemini">
       <div class="sec-head">
         <div>
-          <span class="sec-tag tag-sky">PART 2 · 像「視訊通話」的生活環境導師</span>
-          <h2 class="sec-title">Gemini Live 7 天多模態沉浸式挑戰（3 組提示詞）</h2>
+          <span class="sec-tag tag-sky">PART 2 · 像「視訊通話」的生活環境導師（Brain 學霸）</span>
+          <h2 class="sec-title">Gemini Live 7 天多模態沉浸式挑戰（Prompt #4–#6）</h2>
           <p class="sec-desc">善用 Gemini Live 鏡頭、螢幕辨識與隨時插嘴（Interruptible）特性，不出國也能把生活變成全英語角。</p>
         </div>
       </div>
@@ -1132,14 +1103,14 @@ Then, tell me exactly which words sounded unnatural and suggest a better, native
         <article class="stage-card">
           <div class="stage-top">
             <div>
-              <span class="stage-badge tag-sky">Gemini Live · Prompt 4（Day 1–2）</span>
+              <span class="stage-badge tag-sky">Gemini Live · Prompt #4（Day 1–2）</span>
               <h3 class="stage-title">Visual Vocabulary｜看圖說話模式</h3>
             </div>
             <span class="stage-goal">🎯 適合：建立具體名詞庫，跳過中文翻譯</span>
           </div>
           <p class="stage-body">
             讓視覺直接連結英文，不只問「這是什麼」，還強制 Gemini 補充 <strong>3 個描述質地或外觀的形容詞</strong>。
-            作者實測對著炒鍋煎蛋與街頭消防捲盤、電動車充電車位、反光鏡提問，結合真實畫面記下的詞彙遠比死背單字書深刻。
+            實測對著炒鍋煎蛋與街頭消防捲盤、電動車充電車位、反光鏡提問，結合真實畫面記下的詞彙遠比死背單字書深刻。
           </p>
           <div class="example-box sky">
             <div class="ex-title">🍳 影片實測案例：對著炒鍋煎蛋問 Gemini，立刻學會 6 個質感形容詞</div>
@@ -1162,11 +1133,11 @@ Then, tell me exactly which words sounded unnatural and suggest a better, native
           <p class="prompt-zh">中文意思：我會秀給你看周圍的東西。告訴我那是什麼，並給我 3 個形容詞來描述它的質地或外觀。不要只告訴我名字。</p>
         </article>
 
-        <!-- Prompt 5 with interactive topic customizer -->
+        <!-- Prompt 5 -->
         <article class="stage-card">
           <div class="stage-top">
             <div>
-              <span class="stage-badge tag-sky">Gemini Live · Prompt 5（Day 3–5）</span>
+              <span class="stage-badge tag-sky">Gemini Live · Prompt #5（Day 3–5）</span>
               <h3 class="stage-title">The Devil's Advocate｜魔鬼辯論模式（支援互動自訂主題）</h3>
             </div>
             <span class="stage-goal">🎯 適合：訓練反應速度與流利度</span>
@@ -1209,7 +1180,7 @@ Then, tell me exactly which words sounded unnatural and suggest a better, native
         <article class="stage-card">
           <div class="stage-top">
             <div>
-              <span class="stage-badge tag-sky">Gemini Live · Prompt 6（Day 6–7）</span>
+              <span class="stage-badge tag-sky">Gemini Live · Prompt #6（Day 6–7）</span>
               <h3 class="stage-title">Context Explorer｜情境糾錯模式</h3>
             </div>
             <span class="stage-goal">🎯 適合：閱讀新聞、影片總結練習</span>
@@ -1231,8 +1202,8 @@ Then, tell me exactly which words sounded unnatural and suggest a better, native
 
       <!-- Timestamps card -->
       <div class="card" style="margin-top: 20px;">
-        <h3 style="font-size: 17px; margin-bottom: 4px;">⏱️ 影片二章節時間軸速查（點擊直接跳至原片對應位置）</h3>
-        <p style="font-size: 14px; color: var(--ink2);">註：說明欄與章節標示為 Day 1–2／Day 3–5／Day 6–7；旁白口述為第 1–3 天／第 4–5 天／第 6–7 天，訓練內容完全一致。</p>
+        <h3 style="font-size: 17px; margin-bottom: 4px;">⏱️ Gemini Live 影片章節時間軸速查（點擊直接跳至原片對應位置）</h3>
+        <p style="font-size: 14px; color: var(--ink2);">註：說明欄與章節標示為 Day 1–2／Day 3–5／Day 6–7；旁白口述為第 1–3 天／第 4–5 天／第 6–7 天，訓練內容一致。</p>
         <div class="ts-grid">
           <a class="ts-item" href="https://youtu.be/o5u-Uymqvvs?t=0" target="_blank" rel="noopener"><span class="ts-time">0:00</span><span>挑戰開始：Gemini 也能「看」得見？</span></a>
           <a class="ts-item" href="https://youtu.be/o5u-Uymqvvs?t=50" target="_blank" rel="noopener"><span class="ts-time">0:50</span><span>為什麼選 Gemini Live？（沉浸式 vs 電話教學）</span></a>
@@ -1244,13 +1215,210 @@ Then, tell me exactly which words sounded unnatural and suggest a better, native
       </div>
     </section>
 
-    <!-- Section 4: Comparison + 7-Day Tracker -->
+    <!-- Section 4: Recommended Apps & Self-Study Workflow (Whenever English) -->
+    <section class="section" id="apps">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag tag-violet">PART 3 · 延伸工具生態與自學建議（Whenever English 隨時英語）</span>
+          <h2 class="sec-title">在家自學英文必備 App 實測與「四步驟跟讀法」</h2>
+          <p class="sec-desc">成年後自學三種外語的 Wei 老師無業配實測：涵蓋綜合進度、單字記憶、文字劇本跟讀、自然翻譯與寫作聽力工具。</p>
+        </div>
+      </div>
+
+      <!-- 3 Self-paced Apps -->
+      <div class="grid-3" style="margin-bottom: 20px;">
+        <article class="app-card">
+          <div class="app-head">
+            <span class="app-name">Duolingo</span>
+            <span class="metaphor-pill tag-sun">🍬 像糖果</span>
+          </div>
+          <ul class="pros-cons">
+            <li class="pro">遊戲化（積分、排行榜）讓人上癮，不知不覺越學越多</li>
+            <li class="pro">單元極短適合忙碌族，免費版對初學者已夠用（付費主要去廣告）</li>
+            <li class="con">無法自選學習順序，想學的主題沒解鎖只能等</li>
+            <li class="con">多為孤立短句，較難學會如何延伸話題、流利對話</li>
+          </ul>
+          <div class="app-fit">👉 適合：想輕鬆入門、建立每日接觸習慣者</div>
+        </article>
+
+        <article class="app-card">
+          <div class="app-head">
+            <span class="app-name">Memrise</span>
+            <span class="metaphor-pill tag-mint">🍱 像便當盒</span>
+          </div>
+          <ul class="pros-cons">
+            <li class="pro">同時教教科書標準說法與母語真實口語縮讀，含多種口音真人影片</li>
+            <li class="pro">結合記憶大師聯想記憶法（Mnemonics），且可按主題自由選課</li>
+            <li class="con">練習仍偏重翻譯，容易拖慢反應、較難直接用英文思考</li>
+            <li class="con">介面較老派，視覺吸引力不及遊戲型 App</li>
+          </ul>
+          <div class="app-fit">👉 適合：想練真實道地聽力與記憶技巧者</div>
+        </article>
+
+        <article class="app-card">
+          <div class="app-head">
+            <span class="app-name">Speak</span>
+            <span class="metaphor-pill tag-violet">🏋️ 像健身房</span>
+          </div>
+          <ul class="pros-cons">
+            <li class="pro">主打 AI 口說對話＋即時回饋，提供點餐、機場、自我介紹等情境</li>
+            <li class="pro">AI 不會批判你，可在零尷尬的安全環境放心開口</li>
+            <li class="con">費用較高；AI 回覆偶爾略生硬、深度與生活經驗有限</li>
+            <li class="con">整體互動感與真實人類對話仍有差距</li>
+          </ul>
+          <div class="app-fit">👉 適合：最大目標明確是「開口練口說」者</div>
+        </article>
+      </div>
+
+      <div class="callout callout-sun" style="margin-top: 0; margin-bottom: 20px;">
+        <strong>💡 Wei 老師核心提醒：這三款綜合 App「擇一就好」，不必三個全裝！</strong>
+        先選一款最符合現階段目標的持續使用，直到真的感覺到進步再換，才能避免工具過多造成的分心與疲乏。
+      </div>
+
+      <!-- Anki & DeepL -->
+      <div class="grid-2" style="margin-bottom: 20px;">
+        <article class="card">
+          <span class="stage-badge tag-violet">單字長期記憶 · 老師愛用 8 年</span>
+          <h3 style="font-size: 19px; margin-bottom: 8px;">Anki（間隔重複記憶卡）</h3>
+          <p class="stage-body" style="margin-bottom: 12px;">
+            運用<strong>間隔重複記憶法（Spaced Repetition）</strong>，在你快忘記單字前提醒複習。
+            可自製文字、圖片、音訊、例句卡，也能直接下載社群現成牌組（托福到旅遊英文都有）。
+          </p>
+          <ul class="pros-cons">
+            <li class="pro">記憶效果極紮實，適合英語及其他外語／學科長期累積</li>
+            <li class="con">新手介面樸素無遊戲感、自製卡片較耗時（每課約 30–40 分鐘）</li>
+            <li class="con">中斷 1–2 天容易瞬間累積超過 200 張待複習，建議每日定量消化</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <span class="stage-badge tag-mint">翻譯升級 · 免費版即夠用</span>
+          <h3 style="font-size: 19px; margin-bottom: 8px;">DeepL（取代 Google 翻譯）</h3>
+          <p class="stage-body" style="margin-bottom: 12px;">
+            比 Google 翻譯更懂中文語境，不只譯文自然，還會提供多種禮貌與道地替換說法（免費版每月 30 萬字內對日常自學綽綽有餘）。
+          </p>
+          <div class="example-box" style="margin-bottom: 0;">
+            <div class="ex-title">✨ 影片實測對照（Google 翻譯 → DeepL）</div>
+            <div class="ba-row">
+              <span>「請坐下」</span>
+              <span class="ba-before">Please sit down</span>
+              <span class="ba-arrow">→</span>
+              <span class="ba-after">Please take a seat / have a seat</span>
+            </div>
+            <div class="ba-row">
+              <span>「要去校外教學」</span>
+              <span class="ba-before">teach outside the school</span>
+              <span class="ba-arrow">→</span>
+              <span class="ba-after">go on a field trip / school trip</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Prompt #7: Wei's ChatGPT Script + NaturalReader 4-Step Routine -->
+      <article class="stage-card" style="margin-bottom: 20px;">
+        <div class="stage-top">
+          <div>
+            <span class="stage-badge tag-violet">進階組合技 · Prompt #7（Wei 老師推薦）</span>
+            <h3 class="stage-title">ChatGPT 分級情境劇本 ＋ NaturalReader「四步驟自學法」</h3>
+          </div>
+          <span class="stage-goal">🎯 適合：想先精聽跟讀再開口的學習者</span>
+        </div>
+        <p class="stage-body">
+          如果不確定自己的英文程度，Wei 老師建議先做免費線上分級測驗（如<strong>劍橋英文 Cambridge English</strong> 免費測驗），
+          再請 ChatGPT 依你的程度客製化情境對話（例如買火車票），貼入免費文字轉語音工具 <strong>NaturalReader</strong>（可任選口音與聲音），
+          搭配以下四步驟就能把單人閱讀變成高互動口說訓練：
+        </p>
+
+        <div class="step4-grid">
+          <div class="step4-box">
+            <div class="step4-num">STEP 1</div>
+            <strong>先純聽</strong>
+            <span>Listen first，熟悉語調與節奏</span>
+          </div>
+          <div class="step4-box">
+            <div class="step4-num">STEP 2</div>
+            <strong>大聲朗讀</strong>
+            <span>Read aloud，打開口腔肌肉</span>
+          </div>
+          <div class="step4-box">
+            <div class="step4-num">STEP 3</div>
+            <strong>邊聽邊跟讀</strong>
+            <span>Listen &amp; read 同步校準發音</span>
+          </div>
+          <div class="step4-box">
+            <div class="step4-num">STEP 4</div>
+            <strong>閉眼暫停回答</strong>
+            <span>Pause &amp; answer 模擬真實應對</span>
+          </div>
+        </div>
+
+        <div class="customizer violet">
+          <div class="customizer-head">⚡ 互動自訂分級劇本提示詞（選情境、選程度，直接貼給 ChatGPT）</div>
+          <div class="topic-chips" id="scriptChips">
+            <button type="button" class="topic-chip active" data-scene="buying a train ticket at a station">車站買火車票</button>
+            <button type="button" class="topic-chip" data-scene="ordering food and asking for recommendations at a restaurant">餐廳點餐與詢問推薦</button>
+            <button type="button" class="topic-chip" data-scene="checking in and asking about gate changes at an airport">機場報到與登機門變更</button>
+            <button type="button" class="topic-chip" data-scene="making small talk with a new colleague at work">與新同事職場寒暄</button>
+          </div>
+          <div class="customizer-row">
+            <input type="text" class="topic-input" id="scriptSceneInput" value="buying a train ticket at a station" aria-label="自訂情境" placeholder="輸入英文情境">
+            <select class="level-select" id="scriptLevelSelect" aria-label="選擇英文程度">
+              <option value="A1 (Beginner)">程度：A1 初學</option>
+              <option value="A2 (Elementary)">程度：A2 基礎</option>
+              <option value="B1 (Intermediate)" selected>程度：B1 中級</option>
+              <option value="B2 (Upper-Intermediate)">程度：B2 中高級</option>
+              <option value="C1 (Advanced)">程度：C1 高級</option>
+            </select>
+            <label class="slow-toggle">
+              <input type="checkbox" id="zhToggle" checked>
+              <span>附繁體中文翻譯</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="prompt-box">
+          <div class="prompt-bar">
+            <span class="prompt-label">Prompt #7 · 客製化分級角色扮演劇本（搭配 NaturalReader）</span>
+            <button class="copy-btn" type="button" data-copy-target="prompt-7">📋 複製提示詞</button>
+          </div>
+          <pre class="prompt-code" id="prompt-7">Please write a realistic role-play dialogue about [buying a train ticket at a station].
+My English level is B1 (Intermediate).
+Adjust the vocabulary and sentence patterns to fit my level, and include Traditional Chinese translations for each line.</pre>
+        </div>
+        <p class="prompt-zh">中文意思：請幫我寫一段關於［在車站買火車票］的真實情境角色扮演對話。我的英文程度是 B1，請依我的程度調整單字與句型，並為每一句附上繁體中文翻譯。</p>
+      </article>
+
+      <!-- Bonus skills strip + Honest Conclusion -->
+      <div class="rules-strip">
+        <div class="rule-pill violet">
+          <strong>✍️ 寫作校對補充｜Grammarly</strong>
+          <span>即時檢查英文文法、用字與語氣，適合 Email 與作文自修。</span>
+        </div>
+        <div class="rule-pill violet">
+          <strong>🎬 聽力理解補充｜YouTube &amp; VoiceTube</strong>
+          <span>從有興趣的真實影音累積語感與文化脈絡。</span>
+        </div>
+        <div class="rule-pill violet">
+          <strong>📝 程度測驗｜Cambridge English</strong>
+          <span>先測出自己的 CEFR 分級，AI 產出的教材才不會太難或太簡單。</span>
+        </div>
+      </div>
+
+      <div class="callout callout-coral">
+        <strong>❤️ 兩位創作者的一致提醒：不能「只靠 AI 或 App」就學好語言！</strong>
+        AI 與 App 是極佳的零壓力「健身房」，但無法給予語言的<strong>人性面（Human Side）</strong>：
+        面對真人時才能學到臉部表情、語氣、手勢如何改變話語意義，掌握何時該禮貌正式、何時該輕鬆隨意，並適應真實對話中的插話、追問與不同語速。練熟後，請務必走入真實世界「賽場」與真人互動！
+      </div>
+    </section>
+
+    <!-- Section 5: Comparison + 7-Day Tracker -->
     <section class="section" id="compare">
       <div class="sec-head">
         <div>
-          <span class="sec-tag tag-violet">PART 3 · 選擇指南與實戰計畫</span>
-          <h2 class="sec-title">ChatGPT vs. Gemini Live 怎麼選？＋7 天混合打卡表</h2>
-          <p class="sec-desc">兩個工具各有所長，不必二選一，依練習目標混搭效果最好。</p>
+          <span class="sec-tag tag-sun">PART 4 · 選擇總覽與實戰計畫</span>
+          <h2 class="sec-title">全工具定位對照表 ＋ 7 天混合打卡表</h2>
+          <p class="sec-desc">依自己的練習目標挑選組合，把每一天的輸入確實轉化為口說輸出。</p>
         </div>
       </div>
 
@@ -1258,31 +1426,46 @@ Then, tell me exactly which words sounded unnatural and suggest a better, native
         <table>
           <thead>
             <tr>
-              <th style="width: 18%;">比較面向</th>
-              <th class="col-chat" style="width: 41%;">📞 ChatGPT 語音模式</th>
-              <th class="col-gem" style="width: 41%;">📷 Gemini Live（多模態）</th>
+              <th style="width: 22%;">你的學習目標</th>
+              <th class="col-chat" style="width: 28%;">推薦首選工具</th>
+              <th class="col-gem" style="width: 50%;">建議操作方式</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>互動隱喻</strong></td>
-              <td class="col-chat">像打電話給一對一外師</td>
-              <td class="col-gem">像視訊通話的生活導師</td>
+              <td><strong>生活沉浸、看圖記單字</strong></td>
+              <td class="col-chat"><strong>Gemini Live</strong></td>
+              <td class="col-gem">使用 Prompt #4 看圖學名詞＋3 個形容詞；用 Prompt #6 看電腦螢幕做新聞口頭總結</td>
             </tr>
             <tr>
-              <td><strong>核心優勢</strong></td>
-              <td class="col-chat">邏輯推理較強、句型打分與母語重寫精準、適合深挖表達</td>
-              <td class="col-gem">鏡頭沉浸感強、語音情感變化自然、支援即時打斷與看圖／看螢幕</td>
+              <td><strong>反應速度、不怕被插話</strong></td>
+              <td class="col-chat"><strong>Gemini Live</strong></td>
+              <td class="col-gem">使用 Prompt #5 魔鬼辯論，善用隨時打斷特性練習高壓即時應對</td>
             </tr>
             <tr>
-              <td><strong>已知限制</strong></td>
-              <td class="col-chat">無視覺輸入與非語言訊號、語音仍略帶細微機械感</td>
-              <td class="col-gem">較依賴穩定網路連線，偶有訊號等待停頓</td>
+              <td><strong>口說糾錯、句型升級</strong></td>
+              <td class="col-chat"><strong>ChatGPT（語音）</strong></td>
+              <td class="col-gem">依序走 Prompt #1 Native Friend → #2 Role-play → #3 Score &amp; Rewrite，改完立刻大聲複誦</td>
             </tr>
             <tr>
-              <td><strong>最推薦用途</strong></td>
-              <td class="col-chat">雅思寫作、深度文法糾錯、角色扮演、詞彙升級（Score &amp; Rewrite）</td>
-              <td class="col-gem">日常生活口說、初學者建立具體名詞庫、即時反應辯論、新聞口頭總結</td>
+              <td><strong>分級劇本、精聽跟讀</strong></td>
+              <td class="col-chat"><strong>ChatGPT ＋ NaturalReader</strong></td>
+              <td class="col-gem">先測劍橋分級 → Prompt #7 產生適齡劇本 → NaturalReader 四步驟（聽→唸→跟讀→閉眼問答）</td>
+            </tr>
+            <tr>
+              <td><strong>零碎時間單軌打底</strong></td>
+              <td class="col-chat"><strong>Duolingo / Memrise / Speak</strong></td>
+              <td class="col-gem">三選一即可：養成習慣選 Duolingo、真實聽力選 Memrise、專練口說選 Speak</td>
+            </tr>
+            <tr>
+              <td><strong>單字長期記憶與翻譯</strong></td>
+              <td class="col-chat"><strong>Anki ＋ DeepL</strong></td>
+              <td class="col-gem">Anki 每日固定清空複習字卡；查語境表達改用 DeepL 避免中式直譯</td>
+            </tr>
+            <tr>
+              <td><strong>寫作與影音聽力延伸</strong></td>
+              <td class="col-chat"><strong>Grammarly / YouTube / VoiceTube</strong></td>
+              <td class="col-gem">日常閱讀、寫作與真實語速影音輸入補充</td>
             </tr>
           </tbody>
         </table>
@@ -1303,36 +1486,36 @@ Then, tell me exactly which words sounded unnatural and suggest a better, native
           <label class="check-item" data-day="1">
             <input type="checkbox">
             <div>
-              <strong>Day 1｜破冰暖身（Prompt #1 或 #4）</strong>
-              <span>與 ChatGPT 開啟 Native Friend 聊 15–30 分鐘，或用 Gemini Live 拍家裡 10 樣物品學 30 個形容詞。</span>
+              <strong>Day 1｜分級定位＋破冰暖身（Prompt #1 或 #7）</strong>
+              <span>確認英文程度並與 ChatGPT 開啟 Native Friend 聊 15–30 分鐘，或產出一段買車票劇本跑 NaturalReader 四步驟。</span>
             </div>
           </label>
           <label class="check-item" data-day="2">
             <input type="checkbox">
             <div>
-              <strong>Day 2｜看圖直連（Prompt #4）</strong>
-              <span>出門或煮飯時開啟 Gemini Live，實踐 Everything I see, I say in English，遇到新字當場複誦 3 遍。</span>
+              <strong>Day 2｜看圖直連＋建字卡（Prompt #4＋Anki）</strong>
+              <span>開啟 Gemini Live 拍生活中 10 樣物品學 30 個形容詞，將最實用的 5–8 個詞放進 Anki。</span>
             </div>
           </label>
           <label class="check-item" data-day="3">
             <input type="checkbox">
             <div>
               <strong>Day 3｜情境抗壓（Prompt #2）</strong>
-              <span>用 ChatGPT 進行飯店入住 Role-play，請對方刁難自己，練習在緊張下直接用英文解決問題。</span>
+              <span>用 ChatGPT 進行飯店入住 Role-play，請對方刁難自己，練習在緊張下用英文解決問題。</span>
             </div>
           </label>
           <label class="check-item" data-day="4">
             <input type="checkbox">
             <div>
               <strong>Day 4｜魔鬼辯論（Prompt #5）</strong>
-              <span>選一個生活立場與 Gemini Live 辯論，挑戰被插嘴也不冷場，持續輸出想法。</span>
+              <span>自訂生活立場與 Gemini Live 辯論，挑戰被插嘴也不冷場，持續輸出想法。</span>
             </div>
           </label>
           <label class="check-item" data-day="5">
             <input type="checkbox">
             <div>
-              <strong>Day 5｜詞彙升級（Prompt #3）</strong>
-              <span>用 ChatGPT 開啟 Score &amp; Rewrite，至少挑 5 句低於 8 分的回答，模仿母語句型大聲重唸。</span>
+              <strong>Day 5｜詞彙升級＋自然翻譯（Prompt #3＋DeepL）</strong>
+              <span>用 ChatGPT Score &amp; Rewrite 挑 5 句低於 8 分的回答重唸，卡詞時用 DeepL 學自然說法。</span>
             </div>
           </label>
           <label class="check-item" data-day="6">
@@ -1346,50 +1529,57 @@ Then, tell me exactly which words sounded unnatural and suggest a better, native
             <input type="checkbox">
             <div>
               <strong>Day 7｜成果對比回顧（自選 Prompt）</strong>
-              <span>重新聊一次 Day 1 聊過的主題，錄音比對語速、停頓次數與詞彙豐富度的進步！</span>
+              <span>重新聊一次 Day 1 的主題，錄音比對語速、停頓次數與詞彙豐富度，並規劃下次真人對話練習！</span>
             </div>
           </label>
         </div>
       </div>
     </section>
 
-    <!-- Section 5: References -->
+    <!-- Section 6: References -->
     <section class="section" id="sources">
       <div class="sec-head">
         <div>
           <span class="sec-tag tag-sun">參考出處與延伸閱讀</span>
-          <h2 class="sec-title">原影片與作者附錄資源</h2>
-          <p class="sec-desc">本教學頁內容與六組提示詞均整理自 YouTube 頻道 <strong>Brain 學霸</strong> 之公開影片與說明欄。</p>
+          <h2 class="sec-title">原影片與延伸資源連結</h2>
+          <p class="sec-desc">本教學頁內容與提示詞整理自下列三位／三部公開 YouTube 教學影片與說明欄。</p>
         </div>
       </div>
 
       <div class="ref-grid">
         <a class="ref-card" href="https://youtu.be/xfgqnBsCYXA" target="_blank" rel="noopener">
           <div>
-            <div class="ref-k">YouTube 影片一 · 2026-02-12</div>
+            <div class="ref-k">Brain 學霸 · 2026-02-12</div>
             <h3>我用 ChatGPT 當口語外教 7 天，結果比真人還狠，結果驚掉下巴！</h3>
           </div>
           <span class="ref-go">前往觀看原片 →</span>
         </a>
         <a class="ref-card" href="https://youtu.be/o5u-Uymqvvs" target="_blank" rel="noopener">
           <div>
-            <div class="ref-k">YouTube 影片二 · 2026-02-26</div>
+            <div class="ref-k">Brain 學霸 · 2026-02-26</div>
             <h3>7 天沉浸式英語挑戰｜Gemini Live 真的是你的最佳英語夥伴嗎？</h3>
+          </div>
+          <span class="ref-go">前往觀看原片 →</span>
+        </a>
+        <a class="ref-card" href="https://youtu.be/GoJ3CJXk1Zc" target="_blank" rel="noopener">
+          <div>
+            <div class="ref-k">Whenever English 隨時英語（Wei 老師）· 2025-11-30</div>
+            <h3>在家自學英文必備！最好用的英文學習 APP 推薦</h3>
           </div>
           <span class="ref-go">前往觀看原片 →</span>
         </a>
         <a class="ref-card" href="https://lianxp.gumroad.com/l/nwqpr" target="_blank" rel="noopener">
           <div>
-            <div class="ref-k">影片說明欄附錄 · 外部資源</div>
+            <div class="ref-k">Brain 學霸說明欄附錄 · 外部資源</div>
             <h3>100 篇 TED 演講 PDF 100LS 影子跟讀訓練素材</h3>
           </div>
-          <span class="ref-go">查看作者說明欄連結 →</span>
+          <span class="ref-go">查看外部資源 →</span>
         </a>
       </div>
     </section>
 
     <footer>
-      <p>整理自 YouTube 頻道「Brain 學霸」公開教學影片｜僅供英語自學與教學參考使用</p>
+      <p>整理自 YouTube 頻道「Brain 學霸」與「Whenever English 隨時英語」公開教學影片｜僅供英語自學與教學參考使用</p>
     </footer>
   </main>
 
@@ -1442,7 +1632,7 @@ Then, tell me exactly which words sounded unnatural and suggest a better, native
       document.body.removeChild(ta);
     }
 
-    // Wire individual prompt copy buttons
+    // Individual copy buttons
     document.querySelectorAll('[data-copy-target]').forEach(btn => {
       btn.addEventListener('click', async () => {
         const target = document.getElementById(btn.dataset.copyTarget);
@@ -1463,7 +1653,7 @@ Then, tell me exactly which words sounded unnatural and suggest a better, native
       });
     });
 
-    // Debate prompt live customizer
+    // Debate prompt customizer (Prompt #5)
     const topicInput = document.getElementById('debateTopicInput');
     const slowToggle = document.getElementById('slowToggle');
     const prompt5El = document.getElementById('prompt-5');
@@ -1485,7 +1675,34 @@ Then, tell me exactly which words sounded unnatural and suggest a better, native
     topicInput.addEventListener('input', updateDebatePrompt);
     slowToggle.addEventListener('change', updateDebatePrompt);
 
-    // Copy all 6 prompts button
+    // Script prompt customizer (Prompt #7)
+    const scriptSceneInput = document.getElementById('scriptSceneInput');
+    const scriptLevelSelect = document.getElementById('scriptLevelSelect');
+    const zhToggle = document.getElementById('zhToggle');
+    const prompt7El = document.getElementById('prompt-7');
+    const scriptChipBtns = Array.from(document.querySelectorAll('#scriptChips .topic-chip'));
+
+    function updateScriptPrompt() {
+      const scene = (scriptSceneInput.value || 'buying a train ticket at a station').trim();
+      const level = scriptLevelSelect.value;
+      const zhPart = zhToggle.checked
+        ? ', and include Traditional Chinese translations for each line.'
+        : '. Keep the dialogue strictly in English without Chinese translations.';
+      prompt7El.textContent = `Please write a realistic role-play dialogue about [${scene}].\nMy English level is ${level}.\nAdjust the vocabulary and sentence patterns to fit my level${zhPart}`;
+      scriptChipBtns.forEach(c => c.classList.toggle('active', c.dataset.scene === scene));
+    }
+
+    scriptChipBtns.forEach(chip => {
+      chip.addEventListener('click', () => {
+        scriptSceneInput.value = chip.dataset.scene;
+        updateScriptPrompt();
+      });
+    });
+    scriptSceneInput.addEventListener('input', updateScriptPrompt);
+    scriptLevelSelect.addEventListener('change', updateScriptPrompt);
+    zhToggle.addEventListener('change', updateScriptPrompt);
+
+    // Copy all 7 prompts
     document.getElementById('copyAllBtn').addEventListener('click', async () => {
       const titles = [
         '【ChatGPT #1｜Native Friend 打破翻譯腔】',
@@ -1493,7 +1710,8 @@ Then, tell me exactly which words sounded unnatural and suggest a better, native
         '【ChatGPT #3｜Score & Rewrite 打分重寫】',
         '【Gemini Live #4｜Visual Vocabulary 看圖說話】',
         '【Gemini Live #5｜The Devil\'s Advocate 魔鬼辯論】',
-        '【Gemini Live #6｜Context Explorer 閱讀新聞即時糾錯】'
+        '【Gemini Live #6｜Context Explorer 閱讀新聞即時糾錯】',
+        '【ChatGPT＋NaturalReader #7｜客製化分級角色扮演劇本】'
       ];
       const combined = titles.map((t, idx) => {
         const el = document.getElementById('prompt-' + (idx + 1));
@@ -1501,7 +1719,7 @@ Then, tell me exactly which words sounded unnatural and suggest a better, native
       }).join('\n\n---\n\n');
       try {
         await copyText(combined);
-        showToast('已複製全部 6 組提示詞！');
+        showToast('已複製全部 7 組提示詞！');
       } catch (err) {
         showToast('複製失敗，請改用各卡片按鈕複製');
       }
