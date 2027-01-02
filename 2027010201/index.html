@@ -371,6 +371,200 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      flex-wrap: wrap;
+    }
+    .app-title-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .official-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--sky-d);
+      background: var(--sky-l);
+      border: 1.5px solid #b5dcf7;
+      padding: 2px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      vertical-align: middle;
+      transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+    .official-link:hover {
+      background: var(--sky);
+      border-color: var(--sky);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+    .official-link.mint {
+      color: var(--mint-d);
+      background: var(--mint-l);
+      border-color: #a9e5d3;
+    }
+    .official-link.mint:hover {
+      background: var(--mint);
+      border-color: var(--mint);
+      color: #fff;
+    }
+    .official-link.violet {
+      color: var(--violet-d);
+      background: var(--violet-l);
+      border-color: #cbc2f8;
+    }
+    .official-link.violet:hover {
+      background: var(--violet);
+      border-color: var(--violet);
+      color: #fff;
+    }
+    .inline-ext {
+      color: var(--sky-d);
+      font-weight: 800;
+      text-decoration: none;
+      border-bottom: 1.5px dashed #8bc5ef;
+    }
+    .inline-ext:hover { color: var(--mint-d); border-bottom-color: var(--mint); }
+
+    /* Embedded Zh-to-En Lookup Widget */
+    .translate-widget {
+      background: var(--surface);
+      border: 2px solid #9fdcc9;
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 20px;
+    }
+    .tw-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .tw-samples {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .tw-sample {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--line);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tw-sample:hover {
+      background: var(--mint-l);
+      border-color: var(--mint);
+      color: var(--mint-d);
+    }
+    .tw-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      align-items: stretch;
+    }
+    .tw-pane {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+    .tw-pane-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--mint-d);
+    }
+    .tw-textarea {
+      width: 100%;
+      min-height: 108px;
+      resize: vertical;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-family: inherit;
+      font-size: 15.5px;
+      line-height: 1.6;
+      color: var(--ink);
+      background: #fff;
+      outline: none;
+    }
+    .tw-textarea:focus { border-color: var(--mint); box-shadow: 0 0 0 3px rgba(43, 181, 148, 0.16); }
+    .tw-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .tw-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .tw-btn:hover { transform: translateY(-1px); }
+    .tw-btn-go { background: linear-gradient(135deg, var(--mint), var(--mint-d)); color: #fff; }
+    .tw-btn-deepl { background: #0f2b46; color: #fff; }
+    .tw-btn-ghost { background: #fff; color: var(--ink2); border: 1.5px solid var(--line); }
+    .tw-result {
+      min-height: 108px;
+      background: #fff;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.65;
+      white-space: pre-wrap;
+    }
+    .tw-result.placeholder { color: #7a9894; font-weight: 500; font-size: 14.5px; }
+    .tw-alts {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13.5px;
+      color: var(--ink2);
+    }
+    .tw-alt-item {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .tw-note {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--ink2);
     }
     .app-name { font-size: 19px; font-weight: 800; }
     .metaphor-pill {
@@ -844,7 +1038,7 @@
     @media (max-width: 720px) {
       .hero { padding: 28px 20px 24px; }
       .stage-card { padding: 20px 18px; }
-      .grid-2, .ts-grid, .check-list, .ref-grid, .step4-grid { grid-template-columns: 1fr; }
+      .grid-2, .ts-grid, .check-list, .ref-grid, .step4-grid, .tw-grid { grid-template-columns: 1fr; }
       .nav-links { display: none; }
     }
   </style>
@@ -871,6 +1065,7 @@
         <a href="#chatgpt">ChatGPT 3 階段</a>
         <a href="#gemini">Gemini Live 3 階段</a>
         <a href="#apps">推薦自學 App</a>
+        <a href="#deepl-lookup">中翻英查詢</a>
         <a href="#compare">工具總覽與打卡</a>
         <a href="#sources">參考出處</a>
       </nav>
@@ -945,7 +1140,7 @@
       <div class="sec-head">
         <div>
           <span class="sec-tag tag-mint">PART 1 · 像「打電話」的口說教練（Brain 學霸）</span>
-          <h2 class="sec-title">ChatGPT 7 天封閉式口說訓練（Prompt #1–#3）</h2>
+          <h2 class="sec-title">ChatGPT 7 天封閉式口說訓練（Prompt #1–#3） <a class="official-link mint" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT 官網 ↗</a></h2>
           <p class="sec-desc">適合想要「打破翻譯腔、突破簡單詞彙舒適圈、強化句型自然度」的學習者。</p>
         </div>
       </div>
@@ -1078,7 +1273,7 @@ Then, tell me exactly which words sounded unnatural and suggest a better, native
       <div class="sec-head">
         <div>
           <span class="sec-tag tag-sky">PART 2 · 像「視訊通話」的生活環境導師（Brain 學霸）</span>
-          <h2 class="sec-title">Gemini Live 7 天多模態沉浸式挑戰（Prompt #4–#6）</h2>
+          <h2 class="sec-title">Gemini Live 7 天多模態沉浸式挑戰（Prompt #4–#6） <a class="official-link" href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini 官網 ↗</a></h2>
           <p class="sec-desc">善用 Gemini Live 鏡頭、螢幕辨識與隨時插嘴（Interruptible）特性，不出國也能把生活變成全英語角。</p>
         </div>
       </div>
@@ -1229,7 +1424,10 @@ Then, tell me exactly which words sounded unnatural and suggest a better, native
       <div class="grid-3" style="margin-bottom: 20px;">
         <article class="app-card">
           <div class="app-head">
-            <span class="app-name">Duolingo</span>
+            <div class="app-title-wrap">
+              <span class="app-name">Duolingo</span>
+              <a class="official-link mint" href="https://www.duolingo.com/" target="_blank" rel="noopener">官網 ↗</a>
+            </div>
             <span class="metaphor-pill tag-sun">🍬 像糖果</span>
           </div>
           <ul class="pros-cons">
@@ -1243,7 +1441,10 @@ Then, tell me exactly which words sounded unnatural and suggest a better, native
 
         <article class="app-card">
           <div class="app-head">
-            <span class="app-name">Memrise</span>
+            <div class="app-title-wrap">
+              <span class="app-name">Memrise</span>
+              <a class="official-link mint" href="https://www.memrise.com/" target="_blank" rel="noopener">官網 ↗</a>
+            </div>
             <span class="metaphor-pill tag-mint">🍱 像便當盒</span>
           </div>
           <ul class="pros-cons">
@@ -1257,7 +1458,10 @@ Then, tell me exactly which words sounded unnatural and suggest a better, native
 
         <article class="app-card">
           <div class="app-head">
-            <span class="app-name">Speak</span>
+            <div class="app-title-wrap">
+              <span class="app-name">Speak</span>
+              <a class="official-link violet" href="https://www.speak.com/" target="_blank" rel="noopener">官網 ↗</a>
+            </div>
             <span class="metaphor-pill tag-violet">🏋️ 像健身房</span>
           </div>
           <ul class="pros-cons">
@@ -1279,7 +1483,7 @@ Then, tell me exactly which words sounded unnatural and suggest a better, native
       <div class="grid-2" style="margin-bottom: 20px;">
         <article class="card">
           <span class="stage-badge tag-violet">單字長期記憶 · 老師愛用 8 年</span>
-          <h3 style="font-size: 19px; margin-bottom: 8px;">Anki（間隔重複記憶卡）</h3>
+          <h3 style="font-size: 19px; margin-bottom: 8px;">Anki（間隔重複記憶卡） <a class="official-link violet" href="https://apps.ankiweb.net/" target="_blank" rel="noopener">官網下載 ↗</a></h3>
           <p class="stage-body" style="margin-bottom: 12px;">
             運用<strong>間隔重複記憶法（Spaced Repetition）</strong>，在你快忘記單字前提醒複習。
             可自製文字、圖片、音訊、例句卡，也能直接下載社群現成牌組（托福到旅遊英文都有）。
@@ -1293,7 +1497,7 @@ Then, tell me exactly which words sounded unnatural and suggest a better, native
 
         <article class="card">
           <span class="stage-badge tag-mint">翻譯升級 · 免費版即夠用</span>
-          <h3 style="font-size: 19px; margin-bottom: 8px;">DeepL（取代 Google 翻譯）</h3>
+          <h3 style="font-size: 19px; margin-bottom: 8px;">DeepL（取代 Google 翻譯） <a class="official-link mint" href="https://www.deepl.com/zh/translator" target="_blank" rel="noopener">DeepL 官網 ↗</a></h3>
           <p class="stage-body" style="margin-bottom: 12px;">
             比 Google 翻譯更懂中文語境，不只譯文自然，還會提供多種禮貌與道地替換說法（免費版每月 30 萬字內對日常自學綽綽有餘）。
           </p>
@@ -1315,18 +1519,68 @@ Then, tell me exactly which words sounded unnatural and suggest a better, native
         </article>
       </div>
 
+      <!-- Embedded Zh-to-En Quick Lookup + DeepL Direct Launch -->
+      <div class="translate-widget" id="deepl-lookup">
+        <div class="tw-head">
+          <div>
+            <span class="stage-badge tag-mint">🔍 嵌入式即時中翻英查詢 ＋ DeepL 直通車</span>
+            <h3 style="font-size: 19px;">直接在這裡輸入中文查英文，並一鍵帶入 DeepL 官網比對道地說法</h3>
+          </div>
+          <a class="official-link mint" href="https://www.deepl.com/zh/translator#zh/en-us/" target="_blank" rel="noopener">開啟完整 DeepL 翻譯 ↗</a>
+        </div>
+
+        <div class="tw-samples" aria-label="範例句子">
+          <button type="button" class="tw-sample" data-tw="請坐下">試查：請坐下</button>
+          <button type="button" class="tw-sample" data-tw="他要去校外教學">試查：他要去校外教學</button>
+          <button type="button" class="tw-sample" data-tw="我找不到我的訂房紀錄">試查：我找不到我的訂房紀錄</button>
+          <button type="button" class="tw-sample" data-tw="可以幫我推薦這裡的招牌菜嗎？">試查：推薦招牌菜</button>
+          <button type="button" class="tw-sample" data-tw="請問這班火車幾點發車？">試查：火車幾點發車</button>
+        </div>
+
+        <div class="tw-grid">
+          <div class="tw-pane">
+            <div class="tw-pane-label">
+              <span>🇹🇼 輸入中文（繁體中文）</span>
+              <span style="font-weight:600;color:var(--ink2);">按 Ctrl + Enter 立即查詢</span>
+            </div>
+            <textarea class="tw-textarea" id="twInput" placeholder="輸入想說的中文句子，例如：他要去校外教學"></textarea>
+            <div class="tw-actions">
+              <button type="button" class="tw-btn tw-btn-go" id="twTranslateBtn">⚡ 頁內即時中翻英</button>
+              <a class="tw-btn tw-btn-deepl" id="twDeeplBtn" href="https://www.deepl.com/zh/translator#zh/en-us/" target="_blank" rel="noopener">🚀 帶入字句直開 DeepL ↗</a>
+              <button type="button" class="tw-btn tw-btn-ghost" id="twClearBtn">清除</button>
+            </div>
+          </div>
+
+          <div class="tw-pane">
+            <div class="tw-pane-label">
+              <span>🇺🇸 英文翻譯結果</span>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="tw-btn tw-btn-ghost" id="twSpeakBtn" style="padding:3px 10px;font-size:12.5px;">🔊 朗讀</button>
+                <button type="button" class="tw-btn tw-btn-ghost" id="twCopyBtn" style="padding:3px 10px;font-size:12.5px;">📋 複製</button>
+              </div>
+            </div>
+            <div class="tw-result placeholder" id="twOutput">點上方範例或輸入中文後按「頁內即時中翻英」，結果會直接顯示在這裡。</div>
+            <div class="tw-alts" id="twAlts"></div>
+          </div>
+        </div>
+
+        <p class="tw-note">
+          ℹ️ 說明：DeepL 官網因瀏覽器安全政策（<code>frame-ancestors</code>）限制外部網頁以 <code>&lt;iframe&gt;</code> 直接內嵌；因此本頁整合免金鑰即時翻譯引擎供頁內快速查詢與語音朗讀，同時支援一鍵將原句自動填入 DeepL 官網檢視多組母語替換句。
+        </p>
+      </div>
+
       <!-- Prompt #7: Wei's ChatGPT Script + NaturalReader 4-Step Routine -->
       <article class="stage-card" style="margin-bottom: 20px;">
         <div class="stage-top">
           <div>
             <span class="stage-badge tag-violet">進階組合技 · Prompt #7（Wei 老師推薦）</span>
-            <h3 class="stage-title">ChatGPT 分級情境劇本 ＋ NaturalReader「四步驟自學法」</h3>
+            <h3 class="stage-title">ChatGPT 分級情境劇本 ＋ NaturalReader「四步驟自學法」 <a class="official-link violet" href="https://www.naturalreaders.com/online/" target="_blank" rel="noopener">NaturalReader 官網 ↗</a></h3>
           </div>
           <span class="stage-goal">🎯 適合：想先精聽跟讀再開口的學習者</span>
         </div>
         <p class="stage-body">
-          如果不確定自己的英文程度，Wei 老師建議先做免費線上分級測驗（如<strong>劍橋英文 Cambridge English</strong> 免費測驗），
-          再請 ChatGPT 依你的程度客製化情境對話（例如買火車票），貼入免費文字轉語音工具 <strong>NaturalReader</strong>（可任選口音與聲音），
+          如果不確定自己的英文程度，Wei 老師建議先做免費線上分級測驗（如 <a class="inline-ext" href="https://www.cambridgeenglish.org/test-your-english/" target="_blank" rel="noopener">劍橋英文 Cambridge English 免費測驗 ↗</a>），
+          再請 <a class="inline-ext" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT ↗</a> 依你的程度客製化情境對話（例如買火車票），貼入免費文字轉語音工具 <a class="inline-ext" href="https://www.naturalreaders.com/online/" target="_blank" rel="noopener">NaturalReader ↗</a>（可任選口音與聲音），
           搭配以下四步驟就能把單人閱讀變成高互動口說訓練：
         </p>
 
@@ -1392,15 +1646,15 @@ Adjust the vocabulary and sentence patterns to fit my level, and include Traditi
       <!-- Bonus skills strip + Honest Conclusion -->
       <div class="rules-strip">
         <div class="rule-pill violet">
-          <strong>✍️ 寫作校對補充｜Grammarly</strong>
+          <strong>✍️ 寫作校對｜Grammarly <a class="official-link violet" href="https://www.grammarly.com/" target="_blank" rel="noopener">官網 ↗</a></strong>
           <span>即時檢查英文文法、用字與語氣，適合 Email 與作文自修。</span>
         </div>
         <div class="rule-pill violet">
-          <strong>🎬 聽力理解補充｜YouTube &amp; VoiceTube</strong>
+          <strong>🎬 聽力理解｜YouTube &amp; VoiceTube <a class="official-link violet" href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube ↗</a> <a class="official-link violet" href="https://tw.voicetube.com/" target="_blank" rel="noopener">VoiceTube ↗</a></strong>
           <span>從有興趣的真實影音累積語感與文化脈絡。</span>
         </div>
         <div class="rule-pill violet">
-          <strong>📝 程度測驗｜Cambridge English</strong>
+          <strong>📝 程度測驗｜Cambridge English <a class="official-link violet" href="https://www.cambridgeenglish.org/test-your-english/" target="_blank" rel="noopener">免費測驗 ↗</a></strong>
           <span>先測出自己的 CEFR 分級，AI 產出的教材才不會太難或太簡單。</span>
         </div>
       </div>
@@ -1434,37 +1688,37 @@ Adjust the vocabulary and sentence patterns to fit my level, and include Traditi
           <tbody>
             <tr>
               <td><strong>生活沉浸、看圖記單字</strong></td>
-              <td class="col-chat"><strong>Gemini Live</strong></td>
+              <td class="col-chat"><a class="inline-ext" href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini Live ↗</a></td>
               <td class="col-gem">使用 Prompt #4 看圖學名詞＋3 個形容詞；用 Prompt #6 看電腦螢幕做新聞口頭總結</td>
             </tr>
             <tr>
               <td><strong>反應速度、不怕被插話</strong></td>
-              <td class="col-chat"><strong>Gemini Live</strong></td>
+              <td class="col-chat"><a class="inline-ext" href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini Live ↗</a></td>
               <td class="col-gem">使用 Prompt #5 魔鬼辯論，善用隨時打斷特性練習高壓即時應對</td>
             </tr>
             <tr>
               <td><strong>口說糾錯、句型升級</strong></td>
-              <td class="col-chat"><strong>ChatGPT（語音）</strong></td>
+              <td class="col-chat"><a class="inline-ext" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT（語音）↗</a></td>
               <td class="col-gem">依序走 Prompt #1 Native Friend → #2 Role-play → #3 Score &amp; Rewrite，改完立刻大聲複誦</td>
             </tr>
             <tr>
               <td><strong>分級劇本、精聽跟讀</strong></td>
-              <td class="col-chat"><strong>ChatGPT ＋ NaturalReader</strong></td>
-              <td class="col-gem">先測劍橋分級 → Prompt #7 產生適齡劇本 → NaturalReader 四步驟（聽→唸→跟讀→閉眼問答）</td>
+              <td class="col-chat"><a class="inline-ext" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT ↗</a> ＋ <a class="inline-ext" href="https://www.naturalreaders.com/online/" target="_blank" rel="noopener">NaturalReader ↗</a></td>
+              <td class="col-gem">先測<a class="inline-ext" href="https://www.cambridgeenglish.org/test-your-english/" target="_blank" rel="noopener">劍橋分級 ↗</a> → Prompt #7 產生適齡劇本 → NaturalReader 四步驟（聽→唸→跟讀→閉眼問答）</td>
             </tr>
             <tr>
               <td><strong>零碎時間單軌打底</strong></td>
-              <td class="col-chat"><strong>Duolingo / Memrise / Speak</strong></td>
+              <td class="col-chat"><a class="inline-ext" href="https://www.duolingo.com/" target="_blank" rel="noopener">Duolingo ↗</a> / <a class="inline-ext" href="https://www.memrise.com/" target="_blank" rel="noopener">Memrise ↗</a> / <a class="inline-ext" href="https://www.speak.com/" target="_blank" rel="noopener">Speak ↗</a></td>
               <td class="col-gem">三選一即可：養成習慣選 Duolingo、真實聽力選 Memrise、專練口說選 Speak</td>
             </tr>
             <tr>
               <td><strong>單字長期記憶與翻譯</strong></td>
-              <td class="col-chat"><strong>Anki ＋ DeepL</strong></td>
-              <td class="col-gem">Anki 每日固定清空複習字卡；查語境表達改用 DeepL 避免中式直譯</td>
+              <td class="col-chat"><a class="inline-ext" href="https://apps.ankiweb.net/" target="_blank" rel="noopener">Anki ↗</a> ＋ <a class="inline-ext" href="https://www.deepl.com/zh/translator" target="_blank" rel="noopener">DeepL ↗</a></td>
+              <td class="col-gem">Anki 每日固定清空複習字卡；查語境表達改用 DeepL 避免中式直譯（或直接使用上方查詢框）</td>
             </tr>
             <tr>
               <td><strong>寫作與影音聽力延伸</strong></td>
-              <td class="col-chat"><strong>Grammarly / YouTube / VoiceTube</strong></td>
+              <td class="col-chat"><a class="inline-ext" href="https://www.grammarly.com/" target="_blank" rel="noopener">Grammarly ↗</a> / <a class="inline-ext" href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube ↗</a> / <a class="inline-ext" href="https://tw.voicetube.com/" target="_blank" rel="noopener">VoiceTube ↗</a></td>
               <td class="col-gem">日常閱讀、寫作與真實語速影音輸入補充</td>
             </tr>
           </tbody>
@@ -1780,6 +2034,141 @@ Adjust the vocabulary and sentence patterns to fit my level, and include Traditi
     });
 
     loadTracker();
+
+    // Embedded Zh-to-En Quick Lookup + DeepL Direct Launch
+    const twInput = document.getElementById('twInput');
+    const twOutput = document.getElementById('twOutput');
+    const twAlts = document.getElementById('twAlts');
+    const twTranslateBtn = document.getElementById('twTranslateBtn');
+    const twDeeplBtn = document.getElementById('twDeeplBtn');
+    const twClearBtn = document.getElementById('twClearBtn');
+    const twCopyBtn = document.getElementById('twCopyBtn');
+    const twSpeakBtn = document.getElementById('twSpeakBtn');
+    let lastTranslatedText = '';
+
+    function buildDeeplUrl(text) {
+      const cleaned = (text || '').trim();
+      if (!cleaned) return 'https://www.deepl.com/zh/translator#zh/en-us/';
+      const encoded = encodeURIComponent(cleaned).replace(/%2F/g, '%5C%2F');
+      return `https://www.deepl.com/zh/translator#zh/en-us/${encoded}`;
+    }
+
+    function syncDeeplLink() {
+      twDeeplBtn.href = buildDeeplUrl(twInput.value);
+    }
+
+    async function runTranslate() {
+      const text = (twInput.value || '').trim();
+      syncDeeplLink();
+      if (!text) {
+        showToast('請先輸入要翻譯的中文句子');
+        twInput.focus();
+        return;
+      }
+      twOutput.classList.add('placeholder');
+      twOutput.textContent = '查詢中，請稍候…';
+      twAlts.innerHTML = '';
+      lastTranslatedText = '';
+      try {
+        const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=zh-TW|en-US`;
+        const resp = await fetch(url);
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        const data = await resp.json();
+        const main = (data && data.responseData && data.responseData.translatedText) ? data.responseData.translatedText.trim() : '';
+        if (!main) throw new Error('Empty result');
+        lastTranslatedText = main;
+        twOutput.classList.remove('placeholder');
+        twOutput.textContent = main;
+
+        const seen = new Set([main.toLowerCase()]);
+        const alts = [];
+        if (Array.isArray(data.matches)) {
+          for (const m of data.matches) {
+            const t = (m.translation || '').trim();
+            if (t && !seen.has(t.toLowerCase()) && alts.length < 3) {
+              seen.add(t.toLowerCase());
+              alts.push(t);
+            }
+          }
+        }
+        if (alts.length) {
+          const title = document.createElement('div');
+          title.style.fontWeight = '800';
+          title.style.color = 'var(--ink)';
+          title.textContent = '其他參考說法：';
+          twAlts.appendChild(title);
+          alts.forEach(alt => {
+            const row = document.createElement('div');
+            row.className = 'tw-alt-item';
+            const span = document.createElement('span');
+            span.textContent = alt;
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'tw-btn tw-btn-ghost';
+            b.style.padding = '2px 9px';
+            b.style.fontSize = '12px';
+            b.textContent = '複製';
+            b.addEventListener('click', async () => {
+              await copyText(alt);
+              showToast('已複製英文句');
+            });
+            row.appendChild(span);
+            row.appendChild(b);
+            twAlts.appendChild(row);
+          });
+        }
+      } catch (err) {
+        twOutput.classList.add('placeholder');
+        twOutput.textContent = '目前無法連線至頁內查詢引擎，請直接點擊左側「帶入字句直開 DeepL ↗」進行查詢。';
+      }
+    }
+
+    twInput.addEventListener('input', syncDeeplLink);
+    twInput.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        e.preventDefault();
+        runTranslate();
+      }
+    });
+    twTranslateBtn.addEventListener('click', runTranslate);
+    twClearBtn.addEventListener('click', () => {
+      twInput.value = '';
+      lastTranslatedText = '';
+      syncDeeplLink();
+      twOutput.classList.add('placeholder');
+      twOutput.textContent = '點上方範例或輸入中文後按「頁內即時中翻英」，結果會直接顯示在這裡。';
+      twAlts.innerHTML = '';
+      twInput.focus();
+    });
+    twCopyBtn.addEventListener('click', async () => {
+      if (!lastTranslatedText) {
+        showToast('尚無可複製的英文翻譯結果');
+        return;
+      }
+      await copyText(lastTranslatedText);
+      showToast('已複製英文翻譯結果！');
+    });
+    twSpeakBtn.addEventListener('click', () => {
+      if (!lastTranslatedText) {
+        showToast('請先查詢翻譯再點擊朗讀');
+        return;
+      }
+      if (!('speechSynthesis' in window)) {
+        showToast('此瀏覽器不支援語音朗讀');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(lastTranslatedText);
+      u.lang = 'en-US';
+      u.rate = 0.95;
+      window.speechSynthesis.speak(u);
+    });
+    document.querySelectorAll('.tw-sample').forEach(btn => {
+      btn.addEventListener('click', () => {
+        twInput.value = btn.dataset.tw;
+        runTranslate();
+      });
+    });
   </script>
 </body>
 </html>
